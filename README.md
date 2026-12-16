@@ -24,3 +24,7 @@ TeX ソース: [arithmetic-tensor-geometry-intro.tex](arithmetic-tensor-geometry
 クレジット: 岡本健太郎（Kentaro Okamoto）「数論的テンソル幾何入門（学習用）」 https://zeta-walker.github.io/math-notes/arithmetic-tensor-geometry-intro.pdf
 
 改変した場合は、改変したことを明記してください。本資料は査読前の原稿の解説であり、内容の正確さは保証しません。
+
+英語など、ほかの言語への翻訳も自由にしていただけます。翻訳にも、上のクレジットを入れてください。
+
+Translations into English or any other language are welcome. Please include the credit above.
