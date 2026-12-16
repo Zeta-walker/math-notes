@@ -14,3 +14,13 @@ PDF: https://zeta-walker.github.io/math-notes/arithmetic-tensor-geometry-intro.p
 | 2.0 | 2026-12-15 | 127 | 記号の説明の追加、ビール予想と多重ゼータ値の反映、文体の統一 |
 | 3.0 | 2026-12-16 | 167 | 章扉と付録A（アデール、イデール、ゼータ関数）の追加、証明の見出しと図の修正、定理名の整理 |
 | 4.0 | 2026-12-16 | 167 | 表題を（学習用）に変更 |
+
+TeX ソース: [arithmetic-tensor-geometry-intro.tex](arithmetic-tensor-geometry-intro.tex)
+
+### 利用条件
+
+この資料（PDF と TeX ソース）は、学習や教育のために自由に利用、共有、改変できます。利用するときは、次のクレジットを入れてください。
+
+クレジット: 岡本健太郎（Kentaro Okamoto）「数論的テンソル幾何入門（学習用）」 https://zeta-walker.github.io/math-notes/arithmetic-tensor-geometry-intro.pdf
+
+改変した場合は、改変したことを明記してください。本資料は査読前の原稿の解説であり、内容の正確さは保証しません。
