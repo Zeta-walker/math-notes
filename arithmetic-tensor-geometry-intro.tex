@@ -3,6 +3,7 @@
 % 日本語フォントは Windows の游書体、または原ノ味。別ファイル・外部画像は不要。
 \documentclass[11pt]{article}
 \usepackage[a4paper,left=21mm,right=21mm,top=22mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{longtable}
 \usepackage{xeCJK,amssymb,amsmath,caption,fancyhdr,enumitem,pifont,tcolorbox}
 \IfFontExistsTF{Yu Mincho}{\setCJKmainfont[BoldFont=Yu Gothic Bold]{Yu Mincho}\setCJKsansfont[BoldFont=Yu Gothic Bold]{Yu Gothic Medium}}{\setCJKmainfont[BoldFont=HaranoAjiGothic-Bold.otf]{HaranoAjiMincho-Regular.otf}\setCJKsansfont[BoldFont=HaranoAjiGothic-Bold.otf]{HaranoAjiGothic-Medium.otf}}
 \tcbuselibrary{skins,breakable}
@@ -23,6 +24,7 @@
 \setlength{\parskip}{4pt}
 \linespread{1.23}
 \setlist{nosep,leftmargin=2em}
+\setlist[enumerate,1]{nosep,leftmargin=2.4em,label=(\arabic*)}
 \raggedbottom
 \setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
@@ -681,17 +683,22 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 \newcommand{\figCities}{%
 \begin{figure}[!htb]\centering
 \diagstart\begin{tikzpicture}
-  \node[pt,label={[lab]left:都市 $x$}] (x) at (0,0) {};
-  \node[pt,label={[lab]right:都市 $y$}] (y) at (3,0) {};
-  \node[pt,label={[lab]above:都市 $z$}] (z) at (1.5,2.6) {};
-  \draw[dashed,gray] (x)--(y) node[midway,below,lab]{距離 1}; \draw[dashed,gray] (y)--(z); \draw[dashed,gray] (z)--(x);
-  \node[wkb=wkNavy,minimum width=46mm] at (1.5,-1.5) {3都市が\textbf{同じ $n$ ビット}を\\持ちたい};
-  \node[wkh=wkBlue,minimum width=62mm] at (9.2,2.75) {電線の費用 $=$ 長さ $\times$ 運ぶビット数};
-  \node[wkb=wkBlue,minimum width=62mm,minimum height=9mm] at (9.2,1.85) {案1：2辺に電線を引く　費用 $2n$};
-  \node[wkb=wkTeal,minimum width=62mm,minimum height=9mm] at (9.2,0.75) {問い：3辺を使えば $\tfrac32 n$ 未満にできるか};
-  \node[wkb=wkRed,minimum width=62mm,minimum height=13mm] at (9.2,-0.55) {\textbf{問い}：これより安くできるでしょうか。\\少しの誤差を許したらどうでしょうか。};
+  \coordinate (a) at (0,0); \coordinate (b) at (3.4,0); \coordinate (c) at (1.7,2.94);
+  \draw[wkBlue,line width=2pt] (a)--(b); \draw[wkBlue,line width=2pt] (a)--(c);
+  \draw[dashed,gray,thick] (b)--(c);
+  \fill[wkNavy] (a) circle (0.09); \fill[wkNavy] (b) circle (0.09); \fill[wkNavy] (c) circle (0.09);
+  \node[lab,left] at (-0.1,0) {都市A}; \node[lab,right] at (3.5,0) {都市B}; \node[lab,above] at (1.7,3.03) {都市C};
+  \node[lab,below,text=wkBlue] at (1.7,-0.08) {$n$ ビット};
+  \node[lab,text=wkBlue,anchor=east] at (0.75,1.6) {$n$ ビット};
+  \node[lab,text=gray,anchor=west] at (2.65,1.6) {使わない};
+  \node[lab] at (1.7,-0.75) {どの辺も長さ1};
+  \node[wkb=wkNavy,minimum width=58mm,minimum height=8mm] at (1.7,-1.6) {3都市が\textbf{同じ $n$ ビット}を共有したい};
+  \node[wkh=wkNavy,minimum width=84mm] at (10.2,3.1) {費用のルール：電線の費用 $=$ 長さ $\times$ 運ぶビット数};
+  \node[wkb=wkBlue,minimum width=84mm,minimum height=14mm,align=left,text width=79mm] at (10.2,1.95) {\textbf{案1}（図の太線）：辺ABと辺ACに $n$ ビットずつ\\費用は $1\times n+1\times n=2n$。この方法は確実に作れる};
+  \node[wkb=wkTeal,minimum width=84mm,minimum height=14mm,align=left,text width=79mm] at (10.2,0.3) {\textbf{案2}：3辺すべてに、およそ $\tfrac n2$ ビットずつ\\費用はおよそ $\tfrac32n$。$n$ が大きければ、ほぼこの費用で作れる};
+  \node[wkb=wkRed,minimum width=84mm,minimum height=14mm,align=left,text width=79mm] at (10.2,-1.35) {\textbf{問い}：$\tfrac32n$ より、さらに安くできるか。\\少しの誤差を許せば、安くできるか};
 \end{tikzpicture}\diagend
-\caption{道案内の問題。正三角形の頂点にある3都市が同じビット列を共有するとき、電線の総費用はどこまで下げられるでしょうか。}\label{fig:cities}
+\caption{道案内の問題。正三角形の頂点にある3都市が、同じ $n$ ビットを共有します。費用 $2n$ の作り方（太線）はすぐに見つかります。工夫すると、およそ $\frac32n$ まで下げられます。問題は、その先です。}\label{fig:cities}
 \end{figure}}
 
 \newcommand{\figRoadmapTable}{%
@@ -1877,7 +1884,7 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
   \draw[white,opacity=0.35,line width=0.4pt] (2.5,2.75)--(18.5,2.75);
   \node[anchor=south west,inner sep=0,text=white,font=\sffamily\fontsize{11}{14}\selectfont] at (2.5,1.95) {基礎編\quad 半周長コスト・二誤差評価\qquad 応用編\quad テンソル版の積公式と3つの応用};
   \node[anchor=south west,inner sep=0,text=white,font=\sffamily\fontsize{11}{14}\selectfont] at (2.5,1.3) {発展編\quad 計算・AI・量子情報・データ分析・数学アートへの広がり};
-  \node[anchor=south east,inner sep=0,text=cvSky,font=\sffamily\fontsize{10}{13}\selectfont] at (18.5,0.95) {2026年12月16日};
+  \node[anchor=south east,inner sep=0,text=cvSky,font=\sffamily\fontsize{10}{13}\selectfont] at (18.5,0.95) {2026年12月17日};
 \end{tikzpicture}
 \end{titlepage}
 \setcounter{page}{1}}
@@ -2016,7 +2023,7 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
   \node[wkb=wkBlue,minimum width=42mm,minimum height=15mm] (b) at (5.0,0) {同時アデール比較\\テンソル汎関数（162ページ）};
   \node[wkb=wkTeal,minimum width=42mm,minimum height=15mm] (c) at (10.2,0) {射影直線上の\\高さの不等式（207ページ）};
   \node[wkb=wkRed,minimum width=40mm,minimum height=15mm] (d) at (10.2,-2.4) {ビール予想\\（45ページ）};
-  \node[wkb=wkOrange,minimum width=42mm,minimum height=15mm] (e) at (5.0,-2.4) {冪の多い数の予想\\測定の積公式};
+  \node[wkb=wkOrange,minimum width=42mm,minimum height=15mm] (e) at (5.0,-2.4) {多冪数の予想\\測定の積公式};
   \node[wkb=wkGreen,minimum width=40mm,minimum height=15mm] (f) at (15.2,-2.4) {有限の探索\\（計算機）};
   \draw[wkar] (a)--(b); \draw[wkar] (b)--(c); \draw[wkar] (c)--(d); \draw[wkar] (b)--(e); \draw[wkar] (e)--(d); \draw[wkar] (f)--(d);
 \end{tikzpicture}\diagend
@@ -2123,6 +2130,518 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 \caption{ゼータ積分の仕組み。局所的な積分を掛け合わせるとゼータ関数になり、有理数がアデールの格子であることから関数等式が出ます。}\label{fig:tateflow}
 \end{figure}}
 
+\newcommand{\figSChain}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkb=wkRed,minimum width=36mm,minimum height=25mm] (a) at (0,0) {数論的テンソル幾何\\（104ページ）\\二誤差評価};
+  \node[wkb=wkTeal,minimum width=36mm,minimum height=25mm] (b) at (4.2,0) {アデール的比較\\（218ページ）\\定理A.1 $\to$ 定理H.1\\フィルトレーションの比較};
+  \node[wkb=wkNavy,minimum width=36mm,minimum height=25mm] (c) at (8.4,0) {周期のモノドロミー\\（125ページ）\\消える次数の\\平均の上界};
+  \node[wkb=wkOrange,minimum width=36mm,minimum height=25mm] (d) at (12.6,0) {Schanuel 予想\\（21ページ）\\数を積分と見て\\上の評価を当てる};
+  \draw[wkar] (a.east)--(b.west); \draw[wkar] (b.east)--(c.west); \draw[wkar] (c.east)--(d.west);
+  \node[wkh=wkBlue,minimum width=78mm] at (2.1,1.75) {テンソルの理論};
+  \node[wkh=wkBlue,minimum width=78mm] at (10.5,1.75) {周期と超越数の理論};
+\end{tikzpicture}\diagend
+\caption{4本の原稿の関係（いずれも査読前、2026年12月11日版）。Schanuel 予想の原稿そのものにテンソルの計算は現れません。テンソルが働くのは、2段手前の「比較」の部分です。}\label{fig:schain}
+\end{figure}}
+
+\newcommand{\figSPath}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \draw[gray!60,->] (-2.6,0)--(2.8,0); \draw[gray!60,->] (0,-2.3)--(0,2.4);
+  \draw[gray!50,dashed] (0,0) circle (1.8);
+  \draw[wkBlue,very thick,->] (1.8,0) arc (0:180:1.8);
+  \draw[wkOrange,very thick,->] (1.8,0) arc (0:-180:1.8);
+  \fill[wkNavy] (1.8,0) circle (0.08); \fill[wkNavy] (-1.8,0) circle (0.08); \fill[wkRed] (0,0) circle (0.07);
+  \node[lab,below right] at (1.8,0) {$1$}; \node[lab,below left] at (-1.8,0) {$-1$}; \node[lab,below right] at (0,0) {$0$};
+  \node[lab,wkBlue] at (1.9,1.75) {上まわり}; \node[lab,wkOrange] at (1.9,-1.75) {下まわり};
+  \node[wkb=wkBlue,minimum width=70mm,minimum height=13mm] at (8.2,1.5) {上まわり：$\displaystyle\int\frac{du}u=i\pi$};
+  \node[wkb=wkOrange,minimum width=70mm,minimum height=13mm] at (8.2,-0.1) {下まわり：$\displaystyle\int\frac{du}u=-i\pi$};
+  \node[wkb=wkRed,minimum width=70mm,minimum height=13mm] at (8.2,-1.7) {差は、0のまわりを1周する積分 $2\pi i$};
+\end{tikzpicture}\diagend
+\caption{同じ終点 $-1$ でも、道が違うと積分の値が違います。差は、原点を1周する道の積分 $\theta=2\pi i$ の整数倍です。}\label{fig:spath}
+\end{figure}}
+
+\newcommand{\figSOrder}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkh=wkBlue,minimum width=70mm] at (3.3,3.5) {直線全体で見たとき};
+  \foreach \ii/\hh in {0/0.0,1/0.4,2/0.8,3/1.2,4/1.6,5/2.0,6/2.4}{
+    \fill[wkBlue!45] ({\ii*0.9+0.2},0) rectangle ({\ii*0.9+0.8},{\hh+0.04});
+    \node[lab] at ({\ii*0.9+0.5},-0.3) {$t^{\ii}$};}
+  \node[lab] at (3.3,-0.95) {消える次数は $0,1,\ldots,d$。平均は $d/2$};
+  \node[wkh=wkRed,minimum width=70mm] at (11.7,3.5) {1点に制限して見たとき};
+  \foreach \ii in {1,2,3,4,5,6}{
+    \fill[wkRed!45] ({\ii*0.9+8.6},0) rectangle ({\ii*0.9+9.2},2.9);
+    \node[lab] at ({\ii*0.9+8.9},-0.3) {$t^{\ii}$};}
+  \fill[wkRed!45] (8.6,0) rectangle (9.2,0.04); \node[lab] at (8.9,-0.3) {$t^{0}$};
+  \draw[dashed] (8.4,2.9)--(15.2,2.9); \node[lab,anchor=west] at (15.25,2.9) {$n$};
+  \node[lab] at (11.7,-0.95) {定数以外はすべて「恒等的に0」。平均はほぼ $n$};
+\end{tikzpicture}\diagend
+\caption{消える次数の平均（$d=6$ の場合）。関数を見る場所が小さすぎると、ほとんどの関数が恒等的に0になり、打ち切りの値 $n$ まで次数が跳ね上がります。}\label{fig:sorder}
+\end{figure}}
+
+\newcommand{\figSSqueeze}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \draw[thick,->] (0,0)--(15,0); \node[lab,anchor=west] at (15.1,0) {平均の次数};
+  \draw[wkTeal,very thick] (6.0,0)--(6.0,1.0); \node[lab,below,wkTeal] at (6.0,-0.15) {$Cd$};
+  \fill[wkTeal!20] (0,0.05) rectangle (6.0,0.7);
+  \draw[wkRed,very thick] (11.5,0)--(11.5,1.0); \node[lab,below,wkRed] at (11.5,-0.15) {$Ld-O(1)$};
+  \fill[wkRed!20] (11.5,0.05) rectangle (14.8,0.7);
+  \node[wkb=wkTeal,minimum width=62mm,minimum height=17mm] at (3.6,2.2) {上界（数論の側）\\テンソルの比較定理から。\\$C$ は $d$ にも $L$ にもよらない};
+  \node[wkb=wkRed,minimum width=62mm,minimum height=17mm] at (12.0,2.2) {下界（幾何の側）\\像が群を含まないなら、\\平均は $Ld$ 近くまで上がる};
+  \node[lab] at (8.75,0.4) {$L>C$ なら両立しない};
+\end{tikzpicture}\diagend
+\caption{証明の要所の勘定。打ち切りの倍率 $L$ を $C$ より大きくとると、上界と下界が両立しません。よって「像が群を含まない」という仮定が誤りです。}\label{fig:ssqueeze}
+\end{figure}}
+
+\newcommand{\figMapApps}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkh=wkNavy,minimum width=37mm] at (1.85,1.25) {数論の問い};
+  \node[wkh=wkBlue,minimum width=37mm] at (5.95,1.25) {テンソルの言葉では};
+  \node[wkh=wkTeal,minimum width=37mm] at (10.05,1.25) {使う定理};
+  \node[wkh=wkOrange,minimum width=37mm] at (14.15,1.25) {主張されている結論};
+  % RH
+  \node[wkb=wkNavy,minimum width=37mm,minimum height=23mm] (a1) at (1.85,-0.2) {素数の個数の\\公式の誤差は\\どこまで小さいか};
+  \node[wkb=wkBlue,minimum width=37mm,minimum height=23mm] (b1) at (5.95,-0.2) {素数を重複度つきで\\数える。桁を「別々に\\持つ」と値が増える};
+  \node[wkb=wkTeal,minimum width=37mm,minimum height=23mm] (c1) at (10.05,-0.2) {アデール的比較定理\\（素数ごとの値引きの\\合計）と半周長の計算};
+  \node[wkb=wkOrange,minimum width=37mm,minimum height=23mm] (d1) at (14.15,-0.2) {拡張リーマン予想};
+  % abc
+  \node[wkb=wkNavy,minimum width=37mm,minimum height=23mm] (a2) at (1.85,-2.9) {$a+b=c$ のとき、\\$c$ は素因数の積より\\どれだけ大きいか};
+  \node[wkb=wkBlue,minimum width=37mm,minimum height=23mm] (b2) at (5.95,-2.9) {$a,b,c$ それぞれに\\都合のよい3つの行列を\\1つのテンソルにまとめる};
+  \node[wkb=wkTeal,minimum width=37mm,minimum height=23mm] (c2) at (10.05,-2.9) {アデール的比較定理\\（場所ごとに別の\\見方をしてよい）};
+  \node[wkb=wkOrange,minimum width=37mm,minimum height=23mm] (d2) at (14.15,-2.9) {abc予想\\（定数を明示した形）};
+  % transcendence
+  \node[wkb=wkNavy,minimum width=37mm,minimum height=23mm] (a3) at (1.85,-5.6) {$\pi$ や $\zeta(3)$ などの\\あいだに、代数的な\\関係式はあるか};
+  \node[wkb=wkBlue,minimum width=37mm,minimum height=23mm] (b3) at (5.95,-5.6) {関数が消える次数の\\平均を、2つの見方で\\比べる};
+  \node[wkb=wkTeal,minimum width=37mm,minimum height=23mm] (c3) at (10.05,-5.6) {定理H.1（周期の比較）\\$\to$ 周期のモノドロミー\\軌道の評価};
+  \node[wkb=wkOrange,minimum width=37mm,minimum height=23mm] (d3) at (14.15,-5.6) {Schanuel 予想\\多重ゼータ値の次元予想\\奇数ゼータ値の独立性};
+  % Beal
+  \node[wkb=wkNavy,minimum width=37mm,minimum height=23mm] (a4) at (1.85,-8.3) {冪どうしの和が冪に\\なるのはいつか。冪の\\多い数は3つ続くか};
+  \node[wkb=wkBlue,minimum width=37mm,minimum height=23mm] (b4) at (5.95,-8.3) {素数ごとの「ランクの\\落ち方」を、すべての\\素数で同時に合計する};
+  \node[wkb=wkTeal,minimum width=37mm,minimum height=23mm] (c4) at (10.05,-8.3) {同時アデール比較\\$\to$ 高さの不等式\\$\to$ 大きさの上界};
+  \node[wkb=wkOrange,minimum width=37mm,minimum height=23mm] (d4) at (14.15,-8.3) {ビール予想\\Erd\H{o}s-Mollin-Walsh\\の予想（有限の探索へ）};
+  \draw[wkar] (a1.east)--(b1.west); \draw[wkar] (b1.east)--(c1.west); \draw[wkar] (c1.east)--(d1.west);
+  \draw[wkar] (a2.east)--(b2.west); \draw[wkar] (b2.east)--(c2.west); \draw[wkar] (c2.east)--(d2.west);
+  \draw[wkar] (a3.east)--(b3.west); \draw[wkar] (b3.east)--(c3.west); \draw[wkar] (c3.east)--(d3.west);
+  \draw[wkar] (a4.east)--(b4.west); \draw[wkar] (b4.east)--(c4.west); \draw[wkar] (c4.east)--(d4.west);
+\end{tikzpicture}\diagend
+\caption{4つの応用の入り方。どの行も、数論の問いをテンソルの値の問題に言い換え、素数や読み方ごとの情報を足し合わせて、矛盾や上界を導く形をしています。右端の結論は、どれも査読前の原稿の主張です。}\label{fig:mapapps}
+\end{figure}}
+
+\newcommand{\figMapAll}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  % 段の見出し
+  \node[wkb=wkBlue,minimum width=36mm,minimum height=15mm] (r) at (1.8,-0.25) {行列のランク\\表の込み入り具合\\（2、3章）};
+  \node[wkb=wkBlue,minimum width=36mm,minimum height=15mm] (p) at (5.93,-0.25) {テンソルを点に置く\\切断ランク\\（4、5章）};
+  \node[wkb=wkBlue,minimum width=36mm,minimum height=15mm] (s) at (10.07,-0.25) {スペクトル点と距離\\（6章）};
+  \node[wkb=wkBlue,minimum width=36mm,minimum height=15mm] (w) at (14.2,-0.25) {値の体系\\半周長、和の法則\\（7、8章）};
+  \draw[wkar] (r.east)--(p.west); \draw[wkar] (p.east)--(s.west); \draw[wkar] (s.east)--(w.west);
+  % 中心
+  \node[wkb=wkRed,minimum width=100mm,minimum height=15mm] (m) at (8,-3.15) {二誤差評価（主定理）\\小さい誤差と割り切れる誤差を同時に許しても、\\共有の値は本質的に下がらない};
+  \draw[wkar] (w.south)--(14.2,-3.15)--(m.east);
+  \draw[wkar] (r.south)--(1.8,-3.15)--(m.west);
+  \node[lab] at (1.3,-2.75) {行列版};
+  % 橋
+  \node[wkb=wkTeal,minimum width=70mm,minimum height=13mm] (t) at (5.2,-5.95) {数体とトレース、移送定理\\ある読み方で近いと、他の読み方では安くなれない};
+  \draw[wkar] (5.2,-3.92)--(t.north);
+  \draw[wkGrayFrame,dashed,thick,rounded corners=2pt] (0.1,-9.55) rectangle (10.7,-6.95);
+  \node[lab,anchor=north east] at (10.65,-6.95) {同じ原稿（査読前）};
+  \node[wkb=wkTeal,minimum width=46mm,minimum height=13mm] (a) at (2.9,-8.25) {アデール的比較定理\\（定理A.1、テンソル版の積公式）};
+  \node[wkb=wkTeal,minimum width=42mm,minimum height=13mm] (hh) at (8.1,-8.25) {定理H.1\\周期の比較};
+  \draw[wkar] (t.south)--(5.2,-7.3)--(2.9,-7.3)--(a.north);
+  \draw[wkar] (5.2,-7.3)--(8.1,-7.3)--(hh.north);
+  \node[wkb=wkTeal,minimum width=42mm,minimum height=13mm] (sm) at (13.7,-8.25) {同時アデール比較\\（12月14日の原稿）};
+  \draw[wkar] (12.6,-3.92)--(12.6,-5.2)--(13.7,-5.2)--(sm.north);
+  % 中間
+  \node[wkb=wkNavy,minimum width=42mm,minimum height=12mm] (mo) at (8.1,-10.35) {周期のモノドロミー\\軌道の評価};
+  \node[wkb=wkNavy,minimum width=36mm,minimum height=12mm] (ht) at (12.2,-10.35) {射影直線上の\\高さの不等式};
+  \draw[wkar] (hh.south)--(mo.north);
+  \draw[wkar] (sm.south)--(13.7,-9.3)--(12.2,-9.3)--(ht.north);
+  % 応用
+  \node[wkb=wkOrange,minimum width=30mm,minimum height=21mm] (rh) at (1.5,-13.1) {リーマン予想\\（拡張版）\\13章};
+  \node[wkb=wkOrange,minimum width=30mm,minimum height=21mm] (abc) at (4.75,-13.1) {abc予想\\（有効版）\\14章};
+  \node[wkb=wkOrange,minimum width=30mm,minimum height=21mm] (tr) at (8.1,-13.1) {超越数\\Schanuel 予想\\多重ゼータ値\\15章};
+  \node[wkb=wkOrange,minimum width=30mm,minimum height=21mm] (be) at (11.35,-13.1) {ビール予想\\16章};
+  \node[wkb=wkOrange,minimum width=30mm,minimum height=21mm] (pw) at (14.6,-13.1) {多冪数\\の予想\\16章};
+  \draw[wkar] (a.south)--(2.9,-9.95)--(1.5,-9.95)--(rh.north);
+  \draw[wkar] (2.9,-9.95)--(4.75,-9.95)--(abc.north);
+  \draw[wkar] (mo.south)--(tr.north);
+  \draw[wkar] (ht.south)--(12.2,-11.25)--(11.35,-11.25)--(be.north);
+  \draw[wkar] (13.7,-9.3)--(15.0,-9.3)--(15.0,-12.05);
+  \node[wkh=wkBlue,minimum width=160mm] at (8,0.95) {入口と幾何\quad （2章から8章）};
+  \node[wkh=wkRed,minimum width=160mm] at (8,-1.95) {中心\quad （9、10章。証明の解説は付録B、C）};
+  \node[wkh=wkTeal,minimum width=160mm] at (8,-4.85) {数論への橋\quad （11、12章）};
+  \node[wkh=wkOrange,minimum width=160mm] at (8,-11.6) {応用\quad （13章から16章。どれも査読前の主張）};
+\end{tikzpicture}\diagend
+\caption{全体図。矢印は「使う」向きです。赤の「二誤差評価」が全体の要で、上の青い部分はそれを述べるための準備、下の緑と橙の部分はそれを数論に運ぶ道です。}\label{fig:mapall}
+\end{figure}}
+
+\newcommand{\figMapDict}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkh=wkNavy,minimum width=66mm] at (3.3,1.1) {整数と行列で成り立つこと};
+  \node[wkh=wkRed,minimum width=66mm] at (12.7,1.1) {テンソルに広げたもの};
+  \node[wkb=wkNavy,minimum width=66mm,minimum height=15mm] (a1) at (3.3,0) {ランクは、加工しても増えない。\\積では掛け算になる};
+  \node[wkb=wkBlue,minimum width=66mm,minimum height=15mm] (b1) at (12.7,0) {点に置いたテンソルの「値」\\（スペクトル点、値の体系）};
+  \node[wkb=wkNavy,minimum width=66mm,minimum height=15mm] (a2) at (3.3,-2.0) {2種類の誤差を許しても、\\行列のランクはほとんど下がらない};
+  \node[wkb=wkRed,minimum width=66mm,minimum height=15mm] (b2) at (12.7,-2.0) {二誤差評価\\（主定理）};
+  \node[wkb=wkNavy,minimum width=66mm,minimum height=15mm] (a3) at (3.3,-4.0) {積公式：0でない整数は、大きさと\\割り切れ方の両方では小さくなれない};
+  \node[wkb=wkTeal,minimum width=66mm,minimum height=15mm] (b3) at (12.7,-4.0) {アデール的比較定理\\$\sum_p\bigl(H(U)-B_p(U)\bigr)\le\log\|U\|_F$};
+  \node[wkb=wkNavy,minimum width=66mm,minimum height=15mm] (a4) at (3.3,-6.0) {整数の行列は、多くの素数で同時に\\ランクを大きく落とせない（単因子）};
+  \node[wkb=wkTeal,minimum width=66mm,minimum height=15mm] (b4) at (12.7,-6.0) {同時アデール比較\\（すべての素数で同時に値を比べる）};
+  \draw[wkar] (a1.east)--(b1.west); \draw[wkar] (a2.east)--(b2.west); \draw[wkar] (a3.east)--(b3.west); \draw[wkar] (a4.east)--(b4.west);
+  \node[lab] at (8,0.3) {添字を点に置く}; \node[lab] at (8,-1.7) {切断1つから平面へ}; \node[lab] at (8,-3.7) {数からテンソルへ}; \node[lab] at (8,-5.7) {行列からテンソルへ};
+  \draw[wkar,wkRed,very thick] (b1.south)--(b2.north); \draw[wkar,wkRed,very thick] (b2.south)--(b3.north);
+  \draw[wkar,wkRed,very thick] (b2.east)--(16.5,-2.0)--(16.5,-6.0)--(b4.east);
+\end{tikzpicture}\diagend
+\caption{左の列は、行列と整数についての、比較的よく知られた種類の事実です。右の列は、それをテンソルに広げたものです。右の列の中では、上のものが下のものの証明に使われます（赤の矢印）。}\label{fig:mapdict}
+\end{figure}}
+
+\newcommand{\figMapBridge}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkb=wkBlue,minimum width=48mm,minimum height=19mm] (a) at (2.4,0) {数体の上のテンソル $T$\\読み方（埋め込み）ごとに\\別のテンソルに見える};
+  \node[wkb=wkBlue,minimum width=48mm,minimum height=19mm] (b) at (8,0) {トレース\\すべての読み方について足す\\$\to$ 成分が整数、$2^q$ の倍数};
+  \node[wkb=wkRed,minimum width=48mm,minimum height=19mm] (c) at (13.6,0) {二誤差分解\\$Y=Z+G+L$\\ができあがる};
+  \draw[wkar] (a.east)--(b.west); \draw[wkar] (b.east)--(c.west);
+  \node[wkb=wkOrange,minimum width=48mm,minimum height=17mm] (d) at (2.4,-2.6) {ある読み方では\\目標 $Y$ に近い\\$\to$ 小さい誤差 $L$};
+  \node[wkb=wkOrange,minimum width=48mm,minimum height=17mm] (e) at (8,-2.6) {他の読み方では\\安いテンソルに近い\\$\to$ $Z$ が安くなる};
+  \node[wkb=wkRed,minimum width=48mm,minimum height=17mm] (f) at (13.6,-2.6) {二誤差評価：\\$Z$ は安くなれない\\$\to$ 両立しない};
+  \draw[wkar] (d.north)--(a.south); \draw[wkar] (e.north)--(b.south); \draw[wkar] (c.south)--(f.north);
+  \node[wkb=wkTeal,minimum width=160mm,minimum height=11mm] (g) at (8,-4.7) {移送定理 $\to$ すべての場所について足し合わせる $\to$ アデール的比較定理（テンソル版の積公式）};
+  \draw[wkar] (f.south)--(13.6,-4.12);
+\end{tikzpicture}\diagend
+\caption{二誤差評価が数論に届く仕組み。割り切れる誤差 $G$ は、トレースをとったときに自然に現れます。「小さい誤差」と「割り切れる誤差」の両方を許す評価が必要になるのは、このためです。}\label{fig:mapbridge}
+\end{figure}}
+
+\newcommand{\figVMap}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkh=wkRed,minimum width=40mm] at (0,2.2) {付録B（この付録）};
+  \node[wkb=wkRed,minimum width=40mm,minimum height=19mm] (a) at (0,1.05) {行列の場合\\原論文 2章\\切断1つについての評価};
+  \node[wkh=wkNavy,minimum width=40mm] at (4.6,2.2) {準備（既存の理論）};
+  \node[wkb=wkNavy,minimum width=40mm,minimum height=19mm] (b) at (4.6,1.05) {スペクトル汎関数と距離\\原論文 3章、4章\\和の法則を与える};
+  \node[wkh=wkBlue,minimum width=40mm] at (9.2,2.2) {付録C};
+  \node[wkb=wkBlue,minimum width=40mm,minimum height=19mm] (c) at (9.2,1.05) {2つの誤差を許す比較\\原論文 5章から8章\\格子に並べて境界に縮める};
+  \node[wkh=wkTeal,minimum width=40mm] at (13.8,2.2) {付録C};
+  \node[wkb=wkTeal,minimum width=40mm,minimum height=19mm] (d) at (13.8,1.05) {平坦な空間の存在\\原論文 9章から15章\\次元についての帰納法};
+  \node[wkb=wkGreen,minimum width=86mm,minimum height=10mm] (e) at (9.2,-1.0) {主定理：二誤差評価（原論文 定理1.1）};
+  \draw[wkar] (b.south)--(e.north west);
+  \draw[wkar] (c.south)--(e.north);
+  \draw[wkar] (d.south)--(e.north east);
+  \draw[wkar,dashed] (a.south)--(0,-1.0)--(e.west);
+  \node[lab] at (2.3,-1.35) {考え方の原型};
+\end{tikzpicture}\diagend
+\caption{主定理の証明の組み立て。付録Bは、左端の「行列の場合」を完全に証明します。主定理はここから直接には出ません（\ref{sec:vwhy}章）。}\label{fig:vmap}
+\end{figure}}
+
+\newcommand{\figVFlat}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \foreach \kk/\cc in {0/wkBlue, 1/wkTeal, 2/wkOrange}{
+    \fill[\cc!14] ({\kk*1.6},0) rectangle ({\kk*1.6+1.6},1.6);
+    \draw[\cc,thick] ({\kk*1.6},0) rectangle ({\kk*1.6+1.6},1.6);
+    \node[lab] at ({\kk*1.6+0.4},1.2) {1}; \node[lab] at ({\kk*1.6+1.2},1.2) {0};
+    \node[lab] at ({\kk*1.6+0.4},0.4) {0}; \node[lab] at ({\kk*1.6+1.2},0.4) {1};
+    \pgfmathtruncatemacro{\kp}{\kk+1}
+    \node[lab,text=\cc!80!black] at ({\kk*1.6+0.8},2.0) {$k=\kp$};}
+  \node[lab,anchor=east] at (-0.2,1.2) {$i=1$}; \node[lab,anchor=east] at (-0.2,0.4) {$i=2$};
+  \node[lab] at (2.4,-0.4) {列は $(i',k)$ の組。$k$ ごとに単位行列 $I_2$ が1つ};
+  \node[wkb=wkNavy,minimum width=58mm,minimum height=20mm] at (9.3,0.9) {ブロックは3個、どれも $I_2$。\\ランクは $r=2$。\\1の個数は $2\times3=6$ で、\\$\|Y\|_F^2=r\times(\text{ブロックの個数})$};
+\end{tikzpicture}\diagend
+\caption{例題\ref{ex:vflat}の平坦化。0だけの列を除くと、単位行列が横に並びます。}\label{fig:vflat}
+\end{figure}}
+
+\newcommand{\figVSqueeze}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \draw[thick,gray,-{Stealth[length=2mm]}] (0,0)--(13.4,0);
+  \node[lab,anchor=west] at (13.5,0) {$|D|$};
+  \draw[thick] (0,-0.12)--(0,0.12); \node[lab] at (0,-0.4) {0};
+  \draw[wkBlue,very thick] (3.6,-0.2)--(3.6,0.2);
+  \draw[wkRed,very thick] (9.2,-0.2)--(9.2,0.2);
+  \draw[wkGreen,line width=2.2pt] (3.6,0)--(9.2,0);
+  \node[wkb=wkBlue,minimum width=48mm,minimum height=13mm] at (3.6,1.15) {割り切れ方からの下界\\$2^{q(s-R)-bR}$};
+  \node[wkb=wkRed,minimum width=48mm,minimum height=13mm] at (9.2,1.15) {大きさからの上界\\$\bigl(1+\epsilon\sqrt{r/s}\bigr)^s$};
+  \node[lab,text=wkGreen!70!black] at (6.4,-0.45) {$D$ はこの範囲にある};
+  \node[lab] at (6.4,-1.25) {$R$ が小さいと左の印が右へ動き、右の印を追い越して矛盾します。};
+\end{tikzpicture}\diagend
+\caption{証明の核心。0でない小行列式 $D$ を、下からは2での割り切れ方で、上からは成分の大きさで挟みます。}\label{fig:vsqueeze}
+\end{figure}}
+
+\newcommand{\figVLine}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \draw[gray,thick] (0,0)--(6,0);
+  \foreach \xx/\tq in {0/0, 3/1, 6/2}{\fill[wkNavy] (\xx,0) circle (0.09); \node[lab] at (\xx,-0.4) {\tq};}
+  \draw[wkBlue,line width=1.8pt] (0,0.35)--(3,0.35); \node[lab,text=wkBlue] at (1.5,0.85) {共有 $A$（大きさ $d$）};
+  \draw[wkOrange,line width=1.8pt] (3,-0.85)--(6,-0.85); \node[lab,text=wkOrange!80!black] at (4.5,-1.35) {共有 $B$（大きさ $d$）};
+  \draw[wkRed,dashed,thick] (1.5,-1.5)--(1.5,0.55); \draw[wkRed,dashed,thick] (4.5,-1.05)--(4.5,1.2);
+  \node[wkb=wkNavy,minimum width=66mm,minimum height=24mm] at (11.2,-0.2) {切断ランクを積分した量\\$A$ だけ：$\log_2d$\quad $B$ だけ：$\log_2d$\\直和 $A\oplus B$：$2\log_2(d+1)$\\和の法則なら：$\log_2d+2$ 以下のはず};
+\end{tikzpicture}\diagend
+\caption{切断ランクの積分が和の法則を満たさない例。$d>1$ なら $2\log_2(d+1)>\log_2d+2$ です。}\label{fig:vline}
+\end{figure}}
+
+
+\newcommand{\figVPos}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkh=wkGreen,minimum width=62mm] at (4.9,0.9) {主定理（原論文 定理1.1）};
+  \node[wkh=wkRed,minimum width=62mm] at (11.4,0.9) {この付録の定理（原論文 定理2.1）};
+  \foreach \ii/\hd/\ta/\tb in {
+    0/{何について}/{平面の点に置いた\\テンソルそのもの}/{同じテンソルを、切断1つで\\行列に開いたもの},
+    1/{何で測る}/{値 $\mathcal P$\\（和の法則を満たす測り方）}/{行列のランク\\（切断ランク）},
+    2/{何を言う}/{2種類の誤差を許しても\\値はほとんど下がらない}/{2種類の誤差を許しても\\ランクはほとんど下がらない},
+    3/{証明}/{約60ページ。\\付録Cで扱う}/{初等的。\\この付録で最後まで示す}}{
+    \node[wkb=wkNavy,minimum width=24mm,minimum height=12.5mm] at (0.3,{-0.2-\ii*1.45}) {\hd};
+    \node[wkb=wkGreen,minimum width=62mm,minimum height=12.5mm] at (4.9,{-0.2-\ii*1.45}) {\ta};
+    \node[wkb=wkRed,minimum width=62mm,minimum height=12.5mm] at (11.4,{-0.2-\ii*1.45}) {\tb};}
+\end{tikzpicture}\diagend
+\caption{2つの定理の立ち位置。どちらも「2種類の誤差を許しても、あまり下がらない」という主張です。違いは、何を測るかです。}\label{fig:vpos}
+\end{figure}}
+
+\newcommand{\figVCutPic}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  % tensor
+  \node[wkh=wkGreen,minimum width=42mm] at (1.5,3.0) {テンソル $Y$};
+  \coordinate (X) at (0,0.2); \coordinate (Yp) at (3,0.2); \coordinate (Zp) at (2.4,2.2);
+  \draw[wkBlue,line width=1.5pt] (X)--(Yp); \draw[wkOrange,line width=1.5pt] (Yp)--(Zp);
+  \foreach \pp/\tq/\an in {X/{$x$}/below, Yp/{$y$}/below, Zp/{$z$}/left}{\fill[wkNavy] (\pp) circle (0.09); \node[lab,\an=2pt] at (\pp) {\tq};}
+  \draw[wkRed,dashed,thick] (0.75,-0.5)--(0.75,2.6);
+  \node[lab,text=wkRed] at (0.75,-0.8) {切断};
+  \draw[wkar] (3.6,1.2)--(5.0,1.2);
+  \node[lab] at (4.3,1.55) {行列に開く};
+  % matrix
+  \node[wkh=wkRed,minimum width=50mm] at (7.7,3.0) {行列（平坦化）};
+  \foreach \kk in {0,1,2}{
+    \draw[gray,fill=wkBlue!8] ({5.6+\kk*1.4},0.5) rectangle ({5.6+\kk*1.4+1.4},1.9);
+    \node[lab] at ({5.6+\kk*1.4+0.35},1.55) {1}; \node[lab] at ({5.6+\kk*1.4+1.05},1.55) {0};
+    \node[lab] at ({5.6+\kk*1.4+0.35},0.85) {0}; \node[lab] at ({5.6+\kk*1.4+1.05},0.85) {1};}
+  \draw[wkar] (10.1,1.2)--(11.5,1.2);
+  \node[lab] at (10.8,1.55) {ランク};
+  \node[wkh=wkNavy,minimum width=30mm] at (13.2,3.0) {1つの数};
+  \node[wkb=wkNavy,minimum width=30mm,minimum height=14mm] at (13.2,1.2) {$r=2$};
+  % braces
+  \draw[decorate,decoration={brace,amplitude=5pt,mirror},thick,wkGreen] (-0.3,-1.25)--(3.3,-1.25);
+  \node[lab,text=wkGreen!70!black] at (1.5,-1.85) {主定理は、ここを直接測る\\（切断をしない）};
+  \draw[decorate,decoration={brace,amplitude=5pt,mirror},thick,wkRed] (5.6,-1.25)--(14.7,-1.25);
+  \node[lab,text=wkRed] at (10.15,-1.85) {この付録の定理は、切断を1つ決めたあとの\\行列のランクを測る};
+\end{tikzpicture}\diagend
+\caption{テンソルを切断で行列に開くと、ランクという1つの数が決まります。この付録の定理は右側の話、主定理は左側の話です。}\label{fig:vcutpic}
+\end{figure}}
+
+\newcommand{\figVErr}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}[x=0.72cm]
+  \draw[thick,gray,-{Stealth[length=2mm]}] (-9,0)--(11.2,0);
+  \foreach \xx in {-8,-7,...,10}{\draw[gray] (\xx,-0.07)--(\xx,0.07);}
+  \foreach \xx in {-8,-4,0,4,8}{\node[lab,text=gray] at (\xx,-0.4) {\xx};}
+  \foreach \xx in {-7,-3,1,5,9}{
+    \fill[wkGreen!35] ({\xx-0.3},-0.16) rectangle ({\xx+0.3},0.16);
+    \fill[wkGreen!60!black] (\xx,0) circle (0.07);}
+  \node[lab,text=wkRed] at (1,0.55) {目標の値 1};
+  \draw[wkBlue,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (1,1.05)--(5,1.05);
+  \node[lab,text=wkBlue] at (3,1.4) {$G$：4の倍数だけずれてよい};
+  \draw[wkOrange,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (-7.3,-0.75)--(-6.7,-0.75);
+  \node[lab,text=wkOrange!80!black] at (-7,-1.1) {$L$：少しだけずれてよい};
+\end{tikzpicture}\diagend
+\caption{2種類の誤差。目標の値が1で、$q=2$（$G$ は4の倍数）のとき、近似 $Z$ は緑の帯のどれかに入っていればよい、という条件になります。}\label{fig:verr}
+\end{figure}}
+
+\newcommand{\figVGrid}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}[x=0.6cm]
+  \draw[thick,gray,-{Stealth[length=2mm]}] (-10.5,0)--(11.5,0);
+  \foreach \xx in {-8,-4,0,4,8}{\fill[wkBlue] (\xx,0) circle (0.09); \node[lab] at (\xx,-0.4) {\xx};}
+  \node[lab,text=wkBlue,anchor=west] at (11.6,0) {$2^2\ZZ$};
+  \draw[wkRed,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (0,0.5)--(4,0.5);
+  \node[lab,text=wkRed] at (2,0.85) {幅 $2^2=4$};
+  \node[wkb=wkNavy,minimum width=92mm,minimum height=10mm] at (0,-1.4) {0でない目盛りは、0から少なくとも1目盛りぶん離れている};
+\end{tikzpicture}\diagend
+\caption{$2^m\ZZ$ は、幅 $2^m$ の目盛りです（図は $m=2$）。命題\ref{prop:vbasic}(4) は、この図のとおりの主張です。}\label{fig:vgrid}
+\end{figure}}
+
+\newcommand{\figVArea}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \draw[fill=wkBlue!12,draw=wkBlue,thick] (0,0)--(3.4,0.5)--(4.5,2.5)--(1.1,2.0)--cycle;
+  \draw[wkRed,very thick,-{Stealth[length=2mm]}] (0,0)--(3.4,0.5) node[midway,below=3pt,sloped,lab,text=wkRed]{$m_1$};
+  \draw[wkTeal,very thick,-{Stealth[length=2mm]}] (0,0)--(1.1,2.0) node[midway,above=3pt,sloped,lab,text=wkTeal]{$m_2$};
+  \node[lab] at (2.3,1.25) {面積 $=|\det M|$};
+  \node[wkb=wkNavy,minimum width=66mm,minimum height=22mm] at (9.6,1.2) {平行四辺形の面積は、\\2辺の長さの積以下。\\等しくなるのは、2辺が直交するとき\\（長方形のとき）だけ};
+\end{tikzpicture}\diagend
+\caption{アダマールの不等式の意味（2次の場合）。行列式の絶対値は、行ベクトルが作る平行四辺形の面積です。}\label{fig:varea}
+\end{figure}}
+
+\newcommand{\figXBox}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \foreach \ix in {0,...,5}{\foreach \iy in {0,...,5}{
+    \pgfmathtruncatemacro{\bd}{(\ix==0)||(\ix==5)||(\iy==0)||(\iy==5)}
+    \ifnum\bd=1 \fill[wkOrange!35] ({\ix*0.6},{\iy*0.6}) rectangle ({\ix*0.6+0.6},{\iy*0.6+0.6});
+    \else \fill[wkBlue!18] ({\ix*0.6},{\iy*0.6}) rectangle ({\ix*0.6+0.6},{\iy*0.6+0.6});\fi
+    \draw[gray!70] ({\ix*0.6},{\iy*0.6}) rectangle ({\ix*0.6+0.6},{\iy*0.6+0.6});}}
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (0,-0.2)--(3.6,-0.2);
+  \node[lab] at (1.8,-0.65) {1辺に $R$ 個};
+  \node[wkb=wkBlue,minimum width=62mm,minimum height=17mm] at (8.4,2.75) {コピー（タイル）の総数は\\$R^2$ 個（体積）。\\誤差の評価は、この数で効く};
+  \node[wkb=wkOrange,minimum width=62mm,minimum height=17mm] at (8.4,0.75) {外に出る添字は\\境界のおよそ $4R$ 個ぶん（表面）。\\費用は、この数でしか増えない};
+\end{tikzpicture}\diagend
+\caption{コピーを箱に並べる（図は平面の場合）。$R$ を大きくすると、体積は表面よりずっと速く増えます。この差が、誤差を押さえ込みます。}\label{fig:xbox}
+\end{figure}}
+
+\newcommand{\figXTerms}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[lab,anchor=east] at (-0.3,1.2) {1つの項};
+  \foreach \ii/\tq/\cc in {0/Z/wkGreen, 1/Z/wkGreen, 2/L/wkOrange, 3/Z/wkGreen, 4/G/wkBlue, 5/Z/wkGreen, 6/Z/wkGreen, 7/G/wkBlue}{
+    \node[wkb=\cc,minimum width=9mm,minimum height=9mm] at ({\ii*1.05+0.3},1.2) {$\tq$};}
+  \node[lab] at (4.0,0.35) {$n=8$ 個のコピーのそれぞれで、$Z$、$L$、$G$ のどれかを選ぶ（全部で $3^n$ 通り）};
+  \node[wkb=wkOrange,minimum width=50mm,minimum height=19mm] at (0.9,-1.35) {$L$ が多すぎる項\\合計が小さいので捨てる\\（境目は割合 $\alpha$）};
+  \node[wkb=wkBlue,minimum width=50mm,minimum height=19mm] at (6.2,-1.35) {$G$ が多すぎる項\\よく割り切れるので捨てる\\（境目は割合 $\beta$）};
+  \node[wkb=wkGreen,minimum width=50mm,minimum height=19mm] at (11.5,-1.35) {残る項\\$Z$ の割合が\\$1-\alpha-\beta$ 以上};
+\end{tikzpicture}\diagend
+\caption{$(Z+G+L)^{\otimes n}$ を展開した項の仕分け。捨てた項は、あらためて「小さい誤差」と「割り切れる誤差」になります。}\label{fig:xterms}
+\end{figure}}
+
+\newcommand{\figXRankOne}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \foreach \ii in {0,1,2,3}{\foreach \jj in {0,1,2,3}{
+    \pgfmathtruncatemacro{\df}{\ii-\jj}
+    \ifnum\df=0 \fill[wkGreen!25] ({\jj*1.25},{-\ii*0.8}) rectangle ({\jj*1.25+1.25},{-\ii*0.8+0.8}); \fi
+    \ifnum\df>0 \fill[wkBlue!18] ({\jj*1.25},{-\ii*0.8}) rectangle ({\jj*1.25+1.25},{-\ii*0.8+0.8}); \fi
+    \ifnum\df<0 \fill[wkOrange!22] ({\jj*1.25},{-\ii*0.8}) rectangle ({\jj*1.25+1.25},{-\ii*0.8+0.8}); \fi
+    \draw[gray!70] ({\jj*1.25},{-\ii*0.8}) rectangle ({\jj*1.25+1.25},{-\ii*0.8+0.8});
+    \ifnum\df=0 \node[lab] at ({\jj*1.25+0.62},{-\ii*0.8+0.4}) {$1$};\else
+    \node[lab] at ({\jj*1.25+0.62},{-\ii*0.8+0.4}) {$\Lambda^{\df}$};\fi}}
+  \node[wkb=wkGreen,minimum width=62mm,minimum height=9mm] at (9.6,0.35) {対角：目標の単位行列と同じ};
+  \node[wkb=wkBlue,minimum width=62mm,minimum height=9mm] at (9.6,-0.85) {対角より下：$\Lambda$ の倍数（割り切れる誤差）};
+  \node[wkb=wkOrange,minimum width=62mm,minimum height=9mm] at (9.6,-2.05) {対角より上：$1/\Lambda$ 以下（小さい誤差）};
+\end{tikzpicture}\diagend
+\caption{ランク1の行列 $A_{ij}=\Lambda^{i-j}$。2種類の誤差を使うと、単位行列に「見える」ことができます。代償は、分母がとても大きいことです。}\label{fig:xrankone}
+\end{figure}}
+
+\newcommand{\figYLadder}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkb=wkTeal,minimum width=30mm,minimum height=15mm] (a) at (0,0) {1次元\\（直線）がある};
+  \node[wkb=wkTeal,minimum width=30mm,minimum height=15mm] (b) at (5.0,0) {2次元\\（平面）がある};
+  \node[wkb=wkTeal,minimum width=30mm,minimum height=15mm] (c) at (10.0,0) {3次元がある};
+  \node[lab] at (13.0,0) {$\cdots$};
+  \draw[wkar] (a.east)--(b.west); \draw[wkar] (b.east)--(c.west);
+  \node[wkh=wkNavy,minimum width=30mm] at (0,1.15) {出発点};
+  \node[wkb=wkOrange,minimum width=34mm,minimum height=13mm] (s1) at (2.5,-2.1) {1次元での二誤差評価\\（付録Bの定理で足りる）};
+  \node[wkb=wkOrange,minimum width=34mm,minimum height=13mm] (s2) at (7.5,-2.1) {2次元での二誤差評価};
+  \draw[wkar] (s1.north)--(2.5,-0.15); \draw[wkar] (s2.north)--(7.5,-0.15);
+  \node[wkb=wkGreen,minimum width=40mm,minimum height=13mm] (m) at (5.0,2.3) {主定理（平面の場合）};
+  \draw[wkar] (b.north)--(m.south);
+\end{tikzpicture}\diagend
+\caption{次元についての帰納法。$k$ 次元の平坦な空間があれば、$k$ 次元での二誤差評価が使えます。それを使って $k+1$ 次元の平坦な空間の存在を示します。主定理に必要なのは平面です。}\label{fig:yladder}
+\end{figure}}
+
+\newcommand{\figYWall}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \draw[thick,->] (0,0)--(15,0);
+  \node[lab,anchor=west] at (15.1,0) {値};
+  \draw[thick] (13.5,0.15)--(13.5,-0.15); \node[lab,below] at (13.5,-0.2) {$2E$};
+  \fill[wkGreen!25] (11.6,0.05) rectangle (13.5,0.6);
+  \draw[wkGreen,very thick] (11.6,0)--(11.6,0.9);
+  \node[lab,above,wkGreen] at (11.6,0.95) {壁：$2E-O(\log h)$};
+  \fill[wkRed] (5.0,0) circle (0.1);
+  \node[lab,below,wkRed] at (5.0,-0.2) {$2E-\frac{d_*}{2}E$};
+  \node[wkb=wkRed,minimum width=58mm,minimum height=13mm] at (5.0,1.5) {$k+1$ 次元がないと仮定して\\作ったテンソル $C$ の値の上界};
+  \draw[wkar] (5.0,0.8)--(5.0,0.15);
+  \node[wkb=wkGreen,minimum width=52mm,minimum height=13mm] at (11.6,2.4) {$I$ のよい近似の値は\\この右側になければならない};
+\end{tikzpicture}\diagend
+\caption{最後の矛盾。$E$ が大きいとき、$\frac{d_*}{2}E$ は $O(\log h)$ よりずっと大きいので、$C$ は壁の左側に落ちてしまいます。}\label{fig:ywall}
+\end{figure}}
+
+\newcommand{\figYPipe}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkb=wkBlue,minimum width=35mm,minimum height=22mm] (a) at (0,0) {段階1\\配線を圧縮する\\（原稿10章）};
+  \node[wkb=wkBlue,minimum width=35mm,minimum height=22mm] (b) at (4.3,0) {段階2\\計算を検査し、\\並べ替えに帰着\\（原稿11章）};
+  \node[wkb=wkBlue,minimum width=35mm,minimum height=22mm] (c) at (8.6,0) {段階3\\並べ替えの経路を\\短くして繰り返す\\（原稿12章から14章）};
+  \node[wkb=wkRed,minimum width=35mm,minimum height=22mm] (d) at (12.9,0) {段階4\\自分自身に\\実行させる\\（原稿15章）};
+  \draw[wkar] (a.east)--(b.west); \draw[wkar] (b.east)--(c.west); \draw[wkar] (c.east)--(d.west);
+  \node[wkh=wkTeal,minimum width=78mm] at (4.3,1.6) {加速定理：大きなネットワークを小さく作り直す};
+  \node[wkh=wkRed,minimum width=35mm] at (12.9,1.6) {対角線論法};
+\end{tikzpicture}\diagend
+\caption{帰納法の1段の中身。段階1から3で「加速定理」を示し、段階4でそれを $I$ の近似に変えます。}\label{fig:ypipe}
+\end{figure}}
+
+\newcommand{\figEMWMap}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkh=wkNavy,minimum width=44mm] at (0,2.75) {出発点};
+  \node[wkb=wkNavy,minimum width=44mm,minimum height=13mm] (a) at (0,1.85) {$n-d,\ n,\ n+d$ が\\すべて多冪数};
+  \node[wkh=wkBlue,minimum width=44mm] at (5.2,2.75) {素数ごとの情報};
+  \node[wkb=wkBlue,minimum width=44mm,minimum height=13mm] (b) at (5.2,1.85) {$x=n/d$ が $0,\pm1$ に\\$p$ 進的にどれだけ近いか};
+  \node[wkh=wkTeal,minimum width=44mm] at (10.4,2.75) {高さの不等式};
+  \node[wkb=wkTeal,minimum width=44mm,minimum height=13mm] (c) at (10.4,1.85) {スペクトル不等式\\（原論文 定理3.5）};
+  \node[wkh=wkRed,minimum width=44mm] at (10.4,0.25) {数論的テンソル幾何};
+  \node[wkb=wkRed,minimum width=44mm,minimum height=13mm] (g) at (10.4,-0.65) {窓の積公式\\（原論文 定理6.6）};
+  \node[wkh=wkOrange,minimum width=44mm] at (5.2,0.25) {中央の数の上限};
+  \node[wkb=wkOrange,minimum width=44mm,minimum height=13mm] (e) at (5.2,-0.65) {$ns^3<2^{112.15}$ など\\（原論文 定理15.4）};
+  \node[wkh=wkGreen,minimum width=44mm] at (0,0.25) {有限個の検査};
+  \node[wkb=wkGreen,minimum width=44mm,minimum height=13mm] (f) at (0,-0.65) {格子の探索で候補を列挙\\（原論文 命題16.1）};
+  \draw[wkar] (a.east)--(b.west);
+  \draw[wkar] (b.east)--(c.west);
+  \draw[wkar] (g.north)--(c.south);
+  \draw[wkar] (c.south west)--(e.north east);
+  \draw[wkar] (e.west)--(f.east);
+\end{tikzpicture}\diagend
+\caption{証明の流れ。数論的テンソル幾何は、赤の箱のところで使われます。素数ごとに得た情報を1本の不等式にまとめる役です。}\label{fig:emwmap}
+\end{figure}}
+
+\newcommand{\figEMWWire}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  % wire
+  \node[wkh=wkBlue,minimum width=52mm] at (1.6,2.55) {ワイヤ};
+  \fill[wkNavy] (0,0.9) circle (0.09); \fill[wkNavy] (3.2,0.9) circle (0.09);
+  \draw[wkBlue,line width=1.6pt] (0,0.9)--(3.2,0.9);
+  \node[lab] at (0,1.3) {点 $a$}; \node[lab] at (3.2,1.3) {点 $b$};
+  \node[lab] at (1.6,0.5) {大きさ $q$ の共有};
+  \node[wkb=wkBlue,minimum width=52mm,minimum height=9mm] at (1.6,-0.5) {値は $\|a-b\|\log q$};
+  % tap
+  \node[wkh=wkTeal,minimum width=56mm] at (8.2,2.55) {タップ};
+  \fill[wkNavy] (6.2,0.5) circle (0.09); \fill[wkNavy] (10.2,0.5) circle (0.09); \fill[wkNavy] (8.4,1.9) circle (0.09);
+  \draw[wkTeal,thick,fill=wkTeal!8] (6.2,0.5)--(10.2,0.5)--(8.4,1.9)--cycle;
+  \fill[wkRed] (8.3,0.95) circle (0.09);
+  \node[lab,text=wkRed] at (8.3,1.3) {コピー};
+  \node[wkb=wkTeal,minimum width=56mm,minimum height=9mm] at (8.2,-0.5) {タップの凸包の中に置いた\\コピーは値を変えない};
+  % depth
+  \node[wkh=wkOrange,minimum width=50mm] at (14.6,2.55) {深さ};
+  \draw[thick,gray] (12.9,0.4)--(12.9,2.1);
+  \foreach \yy/\tq in {0.55/{深さ0}, 1.2/{深さ $a$}, 1.85/{深さ $h$}}{\draw[gray] (12.8,\yy)--(13.0,\yy); \node[lab,anchor=west] at (13.1,\yy) {\tq};}
+  \draw[wkar,wkOrange] (15.2,1.2)--(15.2,1.85);
+  \node[lab,anchor=west] at (15.3,1.52) {増分};
+  \node[wkb=wkOrange,minimum width=50mm,minimum height=9mm] at (14.6,-0.5) {$q$ 通りのラベルなら\\$(h-a)\log q$（角度あたり）};
+\end{tikzpicture}\diagend
+\caption{原論文5章の3つの道具。ワイヤは本文と同じものです。タップと深さは、測定をテンソルで表すために加わった道具です。}\label{fig:emwwire}
+\end{figure}}
+
+\newcommand{\figEMWBalance}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkh=wkBlue,minimum width=81mm] at (0,1.75) {有限素点の側（素数ごと）};
+  \foreach \ii/\tq in {0/{$p=2$ での損失}, 1/{$p=3$ での損失}, 2/{$p=5$ での損失}}{
+    \node[wkb=wkBlue,minimum width=25mm,minimum height=11mm] at ({-2.8+\ii*2.8},0.8) {\tq};}
+  \node[lab] at (0,-0.05) {$\cdots$ を重みをつけて合計};
+  \node[lab,font=\sffamily\Large] at (4.9,0.8) {$\le$};
+  \node[wkh=wkRed,minimum width=52mm] at (8.6,1.75) {無限素点の側（ふつうの大きさ）};
+  \node[wkb=wkRed,minimum width=52mm,minimum height=11mm] at (8.6,0.8) {測定値の2乗の平均などで\\決まる補正};
+\end{tikzpicture}\diagend
+\caption{窓の積公式（原論文 定理6.6）の形。素数ごとに失う量の合計は、ふつうの大きさで決まる量を超えません。}\label{fig:emwbalance}
+\end{figure}}
+
+
 \begin{document}
 \coverpage
 \makelecturetitle
@@ -2130,7 +2649,13 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 本資料では、Arithmetic tensor geometry を「数論的テンソル幾何学」と訳しています。Arithmetic には「算術的」という訳もありますが、本理論では整数の割り切れ方や数体、素数ごとの絶対値など、数論的な性質が重要な役割を果たすため、この名称を採用しています。
 \end{note}
 \begin{tryit}{最初の問い　同じ「赤」と「青」を、何通りに数える？}
-3人がそれぞれ赤か青の札を1枚出します。順番を区別すると、出し方は $2\times2\times2=8$ 通り。「3人とも同じ色」のときだけ1点、あとは0点とします。得点表には1がいくつあるでしょう。
+この資料では、次の\textbf{札のゲーム}を何度も使います。ルールは3つです。
+\begin{enumerate}
+  \item A、B、Cの3人が、それぞれ赤か青の札を1枚ずつ、同時に出します。
+  \item 3人とも同じ色（全員が赤、または全員が青）なら、得点は1点です。
+  \item 1人でも色が違えば、得点は0点です。
+\end{enumerate}
+札の出し方は、Aが2通り、Bが2通り、Cが2通りなので、全部で $2\times2\times2=8$ 通りあります。出し方ごとの得点を並べた表を\textbf{得点表}と呼びます。下の表では、縦の1列が1つの出し方で、丸が赤、四角が青です。得点表には1がいくつあるでしょう。
 \begin{center}
 \begin{tikzpicture}
 \foreach \i/\x/\y/\z in {0/0/0/0,1/0/0/1,2/0/1/0,3/0/1/1,4/1/0/0,5/1/0/1,6/1/1/0,7/1/1/1}{
@@ -2143,7 +2668,9 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 \node at (-1,-1.52){得点};
 \end{tikzpicture}
 \end{center}
-両端の2通りだけです。この8個の得点を、A、B、Cの札をそれぞれ添字にして並べたのが3階テンソルです。赤を0、青を1と書けば、1点をとるのは $000$ と $111$。色は2種類なので、共有する番号は1ビットで表せます。
+両端の2通り（全員が赤、全員が青）だけです。
+
+この得点表は、「Aの札、Bの札、Cの札」という\textbf{3つの番号}を決めると、数が1つ決まる表です。番号を2つ決めると数が決まる表が行列でした。番号を3つ使う表を、\textbf{3階テンソル}といいます。表のマスを指定する番号のことを\textbf{添字}といいます。赤を0、青を1と書けば、1点をとるのは $000$ と $111$ です。0か1かの2択を\textbf{1ビット}といいます。このゲームで3人がそろえているのは、1ビットの番号です。
 \end{tryit}
 \textbf{初めて読む方へ}\quad まず第\ref*{sec:intro}～\ref*{sec:cut}章で「札の出し方を表に書き、二組に分けて読む」ところまで進みましょう。青い「具体例」を読み、答えの行を紙で隠して確認問題を解きます。式が難しければ、証明は二度目に回して大丈夫です。
 \begin{note}[最初の目標]\textbf{札の出し方は8通り、全員一致は2通りです。} この二つの数を、表のどこから読み取れるでしょう。第\ref*{sec:prep}章では紙を2枚に分けて、第\ref*{sec:cut}章では横長の表1枚にして確かめます。
@@ -2159,13 +2686,13 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 \textbf{\color{wkTeal}読み始める前のミニ問題}\par
 1人だけ札を増やして、Aは赤・青・黄、BとCは赤・青のままとします。表の大きさと、得点が1になる場所の数はどう変わるでしょうか。
 \par
-\textbf{答え}\quad 表の大きさは $3\times2\times2=12$。黄はBとCが選べないので、全員一致は2通りのままです。\ref*{sec:main}章の主定理では、0点の場所も数える「表の大きさ」と、1点の場所だけが寄与する「ノルム」の両方が登場します。
+\textbf{答え}\quad 表の大きさは $3\times2\times2=12$。黄はBとCが選べないので、全員一致は2通りのままです。\ref*{sec:main}章の主定理では、0点の場所も数える「表の大きさ」（マスの総数）と、0でない数だけが効く「ノルム」（全部のマスの数を2乗して足し、平方根をとったもの。\ref*{sec:two}章で定義します）の両方が登場します。
 \vspace{2mm}
 \lecturetoc
 \clearpage
 
 % =====================================================================
-\chapopener{PART I\quad 基礎編}{01}{第 1 章}{はじめに}{何を目指すのか}{行列のランクから、平面に置いたテンソルのコストへ。この資料がどこから出発してどこへ向かうのか、全体の地図を先に確かめます。}{3}{1.1\quad この資料の読み方\par 1.2\quad 出発点となる問い\par 1.3\quad 道案内の問題：3つの都市でビットを共有する\par 1.4\quad スタートとゴール\par 1.5\quad 全体のロードマップ\par 1.6\quad 本資料の位置づけ}
+\chapopener{PART I\quad 基礎編}{01}{第 1 章}{はじめに}{何を目指すのか}{行列のランクから、平面に置いたテンソルのコストへ。この資料がどこから出発してどこへ向かうのか、全体の地図を先に確かめます。}{3}{1.1\quad この資料の読み方\par 1.2\quad 出発点となる問い\par 1.3\quad 道案内の問題：3つの都市でビットを共有する\par 1.4\quad スタートとゴール\par 1.5\quad 全体のロードマップ\par 1.6\quad 全体図：行列のランクから数論の予想まで\par 1.7\quad 記号と用語の早見表\par 1.8\quad 本資料の位置づけ}
 \section{はじめに：何を目指すのか}\label{sec:intro}\label{idx1584}
 \subsection{この資料の読み方}\label{idx1585}
 \begin{note}[基礎編の各章は二段構えです]
@@ -2184,16 +2711,26 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 \end{itemize}
 証明が長い定理は、結果だけを述べて、見出しに出典（原論文の定理番号など）を記しました。「査読前」とあるものは、専門家による検証がまだ終わっていない主張です。そこは「そういうことが主張されている」と受け取って先へ進んで大丈夫です。
 
+巻末の付録には、本文を補う内容を置きました。付録\ref{sec:appadele}はアデールとゼータ関数、付録\ref{sec:appB}と付録\ref{sec:appC}は主定理の証明の解説、付録\ref{sec:appD}は多冪数の定理の解説です。
+
 読む順序は目的に合わせて選べます。数論に関心のある方は\ref{sec:two}章から\ref{sec:beal}章を、AIやデータ分析で試してみたい方は\ref{sec:la}章から\ref{sec:cut}章のあと、\ref{sec:comp}章と\ref{sec:wide}章へ進むとよいでしょう。
 
 \subsection{出発点となる問い}\label{idx1594}
+\begin{note}[札のゲームのルールと、この先の約束]
+\begin{itemize}
+  \item \textbf{ルール}\quad A、B、Cの3人が、赤か青の札を1枚ずつ出します。3人とも同じ色なら1点、1人でも違えば0点です（冒頭の「最初の問い」と同じゲームです）。
+  \item \textbf{色の番号}\quad この先は、赤を1番、青を2番と呼びます。行列の「1行目、2行目」に合わせるためです。0と1で呼ぶこともありますが、どちらで呼んでも、区別しているのは2色だけです。
+  \item \textbf{得点の書き方}\quad Aが $i$ 番、Bが $j$ 番、Cが $k$ 番の札を出したときの得点を $T_{ijk}$ と書きます。右下の小さな数字 $ijk$ は、得点表の中の「マスの住所」です。
+  \item \textbf{ルールを変えるとき}\quad あとの章では、人数や得点のルールを変えたゲームも使います。そのときは、新しいルールを得点表（マスに得点を書いた表）として、その場で示します。
+\end{itemize}
+\end{note}
 \begin{tcolorbox}[basic=wkBlue,unbreakable,title={具体例 01\quad 札の色を番号にする}]
-赤を1、青を2と呼びましょう。A、B、Cの順に赤・青・赤なら、出し方は $(1,2,1)$。真ん中だけ違うので得点は0です。これを $T_{121}=0$ と短く書きます。左の小さな数字はマスの住所、右の0はそこに入る得点です。
+赤を1、青を2と呼びましょう。A、B、Cの順に赤・青・赤なら、出し方は $(1,2,1)$ です。真ん中のBだけ色が違うので、ルールから得点は0です。これを $T_{121}=0$ と短く書きます。左の小さな数字はマスの住所、右の0はそこに入る得点です。
 \tcblower
 \textbf{\color{wkTeal}確認 01}\enspace $(2,2,2)$ は何色の組？\par
 \textbf{\color{wkTeal}確認 02}\enspace $T_{112}$ はいくつ？\par
 \anssep
-{\small\textbf{\color{wkOrange}答え 01}\enspace 全員が青。青を2と呼んでも得点は1。\par
+{\small\textbf{\color{wkOrange}答え 01}\enspace 全員が青。全員が同じ色なので、得点は1。つまり $T_{222}=1$。\par
 \textbf{\color{wkOrange}答え 02}\enspace 赤・赤・青なので0。最後の2はCの札を表します。}
 \end{tcolorbox}
 数を縦横に並べた表を行列といいます。行列には\kw{ランク}という数があり、その表がどれくらい込み入っているかを表します。ランクは便利です。ある表 $B$ が別の表 $A$ から「行や列を足したり引いたり何倍かしたりする操作」で作れるかどうかは、ランクの大小だけで判定できます。
@@ -2212,7 +2749,7 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 結論から言うと、1つの数では足りません。しかし、表の添字に持ち主を決めて\textbf{平面の点に置く}と、ランクの役割を果たす「コスト」が現れ、しかもそのコストが点と点の距離や、三角形の周の長さで表されます。これが今回扱う理論の出発点です。
 
 \subsection{道案内の問題：3つの都市でビットを共有する}\label{idx1619}
-抽象的な話に入る前に、講義全体を引っ張る具体的な問題を1つ挙げておきます。1辺の長さが1の正三角形の頂点に、3つの都市があります。3都市は、同じ $n$ ビットの列（0と1を $n$ 個並べたもの）を共有したいとします。使えるのは都市どうしを結ぶ電線で、費用は「長さ $\times$ 運ぶビット数」です（図\ref{fig:cities}）。
+抽象的な話に入る前に、講義全体を引っ張る具体的な問題を1つ挙げておきます。1辺の長さが1の正三角形の頂点に、3つの都市A、B、Cがあります。3都市は、同じ $n$ ビットの列（0と1を $n$ 個並べたもの）を共有したいとします。使えるのは都市どうしを結ぶ電線です。電線1本は、両端の2都市に同じビット列を持たせます。費用は「長さ $\times$ 運ぶビット数」です（図\ref{fig:cities}）。図に出てくる $2n$ と $\frac32n$ がどこから来るかは、このあと順に説明します。
 \figCities
 \begin{tcolorbox}[basic=wkBlue,unbreakable,title={具体例 03\quad 1ビットから2ビットへ}]
 電線1本で区別したい札が赤と青なら、0と1を割り当てます。これで1ビット。札が4色なら $00,01,10,11$ と2桁にします。長さ1の電線で2ビットを扱う費用は $1\times2=2$。
@@ -2227,15 +2764,45 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 ここでは配線図を使って、数表から別の数表を作ります。各都市が加工できるのは、手元にある番号に対応する部分だけです。メッセージの送信順序や所要時間は考えません。たとえば2本の辺 $AB,AC$ に番号 $i,j$ を用意すると、Aは両方を見て、不一致の項をゼロにできます。残るのは $i=j$ の項だけで、BとCの番号もそろいます。この作り方を\ref*{sec:place}章で式にします。
 \end{note}
 \begin{tcolorbox}[basic=wkBlue,unbreakable,title={具体例 04\quad Aで番号をそろえるとは}]
-辺ABと辺ACの番号を順に書くと、候補は $00,01,10,11$。たとえば $01$ ならBは0、Cは1を持ちます。Aはこの組の係数を0にします。$00$ のときはAも0を出し、3人の番号は $000$ になります。
+AとBが辺ABで1ビットの番号 $i$ を、AとCが辺ACで1ビットの番号 $j$ を、それぞれ共有しているとします（ここでは番号を0と1で書きます）。$i$ と $j$ を順に並べて書くと、候補は $00,01,10,11$ の4通りです。たとえば $01$ なら、Bは0、Cは1を持っています。BとCの番号が違うので、Aはこの場合を捨てます（式の上では、その項に0を掛けます）。$00$ のときは、Aも0を出し、3人の番号は $000$ にそろいます。
 \tcblower
-\textbf{\color{wkTeal}確認 07}\enspace $10$ は残す？\par
+\textbf{\color{wkTeal}確認 07}\enspace $10$ の場合は残す？\par
 \textbf{\color{wkTeal}確認 08}\enspace 各辺の候補が0、1、2なら何組中何組が残る？\par
 \anssep
 {\small\textbf{\color{wkOrange}答え 07}\enspace Bが1、Cが0で異なるので消します。\par
 \textbf{\color{wkOrange}答え 08}\enspace $3\times3=9$ 組のうち $00,11,22$ の3組。残す規則は同じです。}
 \end{tcolorbox}
-2辺を使うと費用 $2n$ で作れます。では、3辺に分散すれば、たとえば $1.4n$ まで減らせるでしょうか。\ref*{sec:cut}章で、誤差なしではこれが不可能だと示します。\ref*{sec:main}章で、近似まで許したときに何が残るかを調べます。ここで3つの疑問がわきます。
+\textbf{費用 $2n$ はどこから来るか}\quad 辺ABに $n$ ビットの電線を、辺ACにも $n$ ビットの電線を引きます。これでAとB、AとCが、それぞれ $n$ ビットを共有します。次に、Aが具体例04の方法で2本の番号をそろえます。すると、BとCの番号もそろい、3都市が同じ $n$ ビットを持ちます。どちらの辺も長さ1なので、費用は
+\[
+  1\times n+1\times n=2n
+\]
+です。辺BCは使いません。これが図\ref{fig:cities}の案1です。
+
+\textbf{工夫すると、$\frac32n$ まで下げられる}\quad 案1は、辺BCを使っていません。3辺を全部使って、負担を分け合えば、もっと安くならないでしょうか。たとえば、3辺に $\frac n2$ ビットずつ電線を引くと、費用は
+\[
+  1\times\frac n2+1\times\frac n2+1\times\frac n2=\frac32n
+\]
+で、案1の $2n$ より安くなります。ただし、この配線から「3都市が同じ $n$ ビットを持つ」状態を本当に作れるかどうかは、すぐにはわかりません。案1のような単純な作り方がないからです。
+
+実は、これは\textbf{ほぼできる}ことが知られています。$n$ が大きいとき、3辺にうまく分散させると、費用を $\frac32n$ にいくらでも近い割合まで下げられます（Strassen による結果です。証明は難しいので、本資料では扱いません）。これが図\ref{fig:cities}の案2です。$2n$ かかると思っていたものが、$\frac32n$、つまり4分の3の費用で済みます。
+
+\textbf{では、$\frac32n$ より安くできるか}\quad ここで自然な疑問がわきます。もっと工夫すれば、$\frac32n$ よりさらに安くできるのではないでしょうか。答えは「できない」です。理由は、次の勘定でわかります。
+
+辺AB、BC、CAで運ぶビット数を、それぞれ $a,b,c$ とします。費用は $a+b+c$ です。都市Aに注目します。Aがほかの都市と $n$ ビットを共有するには、Aにつながる2本の電線（辺ABと辺CA）が、合わせて $n$ ビット以上を運んでいなければなりません。電線が運べる量より多くは共有できないからです。つまり $a+c\ge n$ です。都市B、都市Cについても同じで、
+\[
+  a+c\ge n,\qquad a+b\ge n,\qquad b+c\ge n
+\]
+です。3つの式を足すと、左辺では $a,b,c$ がちょうど2回ずつ現れるので、$2(a+b+c)\ge3n$ です。したがって
+\[
+  \text{費用}=a+b+c\ \ge\ \frac32n
+\]
+となります。たとえば $n=10$ なら、費用15未満の配線はありえません。「電線が運べる量より多くは共有できない」ことの正確な意味と証明は、\ref*{sec:cut}章で扱います（切断ランク）。
+
+つまり $\frac32n$ は、「ほぼそこまでは下げられて、それより下には下げられない」という本当の境目です。この $\frac32$ は、正三角形の周の長さ3の半分です。これは偶然ではありません。\ref*{sec:width}章で、共有の費用の境目が、いつも「点を囲む輪ゴムの長さの半分」になることを見ます。
+
+\textbf{少しの誤差を許したら}\quad 最後に残る疑問は、「完全に正確でなくてもよいなら、$\frac32n$ より安くできるのではないか」です。これがこの資料の中心の問いで、\ref*{sec:main}章で答えます。
+
+ここで3つの疑問がわきます。
 \begin{itemize}
   \item 「共有する」「費用」を、数学としてどう定義すればよいか（\ref{sec:la}章から\ref{sec:sum}章）。
   \item $\frac32 n$ より安くする方法はないのか（\ref{sec:width}章と\ref{sec:sum}章）。
@@ -2267,9 +2834,70 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 \figRoadmapTableB
 \ref{sec:la}章以降では、各章の冒頭に「いまどの段階にいるか」を示す帯と、「この章の問い」を置きました。章を読み終えたら、問いに自分の言葉で答えられるかを確かめてみてください。
 
+\clearpage
+\subsection{全体図：行列のランクから数論の予想まで}\label{sub:overview}
+ロードマップは、章を読む順番を示したものでした。ここでは、内容どうしが\textbf{どうつながっているか}を1枚の図にまとめます（図\ref{fig:mapall}）。矢印は「使う」向きです。初めて読むときは、細部がわからなくてもかまいません。章を読み進めながら、この図に戻って現在地を確かめてください。
+\figMapAll
+全体図は、上から下へ4つの層に分かれています。
+\begin{enumerate}
+  \item \textbf{入口と幾何（青）}\quad 行列のランクは、数の表の込み入り具合を数えます。添字が3つ以上あるテンソルでは、添字を平面の点に置き、「どの点とどの点が何を共有しているか」を測ります。その測り方が値の体系で、共有の値は半周長（点の集合の周の長さの半分）で決まります。
+  \item \textbf{中心（赤）}\quad 二誤差評価は、「近似しても、共有の値は本質的に下がらない」という定理です。近似の誤差として、ふつうの意味で小さい誤差と、2の高いべきで割り切れる誤差の両方を許します。行列のランクについての同じ形の事実が、その原型です。
+  \item \textbf{数論への橋（緑）}\quad 数論で現れるテンソルは、数の「読み方」ごとに違って見えます。すべての読み方について足し合わせると、2種類の誤差が自然に現れます。そこに二誤差評価を当てたものが移送定理で、それを全部の場所について合計したものがアデール的比較定理です。
+  \item \textbf{応用（橙）}\quad リーマン予想とabc予想は、アデール的比較定理（定理A.1）から入ります。超越数の話は、同じ原稿の定理H.1から、周期の理論を経由して入ります。ビール予想と多冪数の予想は、別の原稿の「同時アデール比較」から入ります（多冪数は、どの素因数も2回以上含む正の整数のことで、英語では powerful number といいます）。応用ごとの入り方は、\ref{sub:appsmap}節の図\ref{fig:mapapps}にまとめてあります。
+\end{enumerate}
+\textbf{行列の事実を、テンソルに広げる}\quad この理論の定理は、どれも「整数や行列では知られている種類の事実を、テンソルに広げたもの」と読めます。対応を並べると、図\ref{fig:mapdict}のようになります。
+\figMapDict
+\textbf{二誤差評価は、なぜ数論に届くのか}\quad 要になるのは、図\ref{fig:mapbridge}の流れです。
+\figMapBridge
+$\sqrt2$ のような数は、$+\sqrt2$ と読むことも、$-\sqrt2$ と読むこともできます。$a+b\sqrt2$ と $a-b\sqrt2$ を足すと $2a$ になり、整数に戻ります。これがトレースです。テンソルでも同じことをすると、成分が整数になり、うまく調整すれば $2^q$ の倍数にできます。割り切れる誤差 $G$ は、ここから生まれます。くわしくは\ref{sec:field}章で扱います。
+\begin{note}[全体図についての注意]
+応用の層は、査読前の原稿の主張です。原稿どうしの矢印は、各原稿の序文と案内文にもとづきます。図\ref{fig:mapall}で「同時アデール比較」に向かう矢印は、「数論的テンソル幾何の原稿を使う」という意味で、二誤差評価のどの形を使うかまでは確認していません。
+\end{note}
+
+\subsection{記号と用語の早見表}\label{sub:symbols}
+この資料でよく使う記号と用語を、最初に現れる場所とともにまとめます。読んでいて記号の意味を忘れたら、ここに戻ってください。いまは眺めるだけでかまいません。
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{p{0.20\linewidth}|p{0.56\linewidth}|p{0.14\linewidth}}
+\kw{記号、用語}&\kw{意味}&\kw{場所}\\\hline\endhead
+札のゲーム & 3人が赤か青の札を出し、全員同じ色なら1点、それ以外は0点 & 冒頭、\ref{sec:intro}章\\
+得点表 & 札の出し方ごとの得点を並べた表。数の表（行列、テンソル）のたとえ & \ref{sec:intro}章\\
+添字 & 表のマスを指定する番号。$a_{ij}$ の $i,j$ & \ref{sec:la}章\\
+ビット & 0か1かの2択。$d$ 通りの番号は $\log_2d$ ビット & \ref{sec:prep}章\\
+$K$ & 表に書く数の範囲。ふつうは実数全体 & \ref{sec:prep}章\\
+$K^d$、$e_i$ & 成分が $d$ 個のベクトル全体。$e_i$ は $i$ 番目だけが1のベクトル & \ref{sec:prep}章\\
+$I_r$ & $r$ 次の単位行列（対角線に1、ほかは0）& \ref{sec:la}章\\
+$\rk A$ & 行列 $A$ のランク & 定義\ref{def:lrank}\\
+$A\oplus B$、$A\otimes B$ & 直和（斜めに並べる）と、テンソル積（Kronecker 積）& 定義\ref{def:lmatops}\\
+$e_i\otimes e_j$ & $(i,j)$ のマスだけが1の表 & \ref{sec:prep}章\\
+$T=(t_{ijk})$ & 3階テンソル。番号を3つ決めると数が1つ決まる表 & 定義\ref{def:ltensor}\\
+$X\le Y$ & 制限。$Y$ から、各因子の加工だけで $X$ が作れる & 定義\ref{def:lrest}\\
+$R(T)$、$Q(T)$ & テンソルのランクと部分ランク & 定義\ref{def:ltrank}、\ref{def:lsub}\\
+$\ut r$ & 単位テンソル。全員が同じ番号（$r$ 通り）を持つ表 & 定義\ref{def:lunit}\\
+$W$ & 3階の特別なテンソル。$\ut2$ と比べられない例 & 定義\ref{def:lW}\\
+$S$、点 $x,y,z$ & 添字の持ち主の集合と、その元。はじめは単なる名前で、\ref{sec:width}章からは平面の点 & 定義\ref{def:lplaced}\\
+$D_I(d)$ & $I$ の点が共有する $d$ 値の添字。2点ならワイヤ & 定義\ref{def:lshared}\\
+$r_1(T)$、$\rk_{S_1|S_2}$ & 切断ランク。因子を2組に分けて行列と見たときのランク & 定義\ref{def:lcut}\\
+$F$ & スペクトル点。ランクの4つの性質を満たす測り方 & 定義\ref{def:lspec}\\
+$\widetilde R(T)$ & 漸近ランク & 定義\ref{def:lasym}\\
+$\Delta(S)$ & 平均幅。凸包の周の長さの半分（半周長）& 定義\ref{def:lwidth}\\
+$w(Y)$ & 共有添字の積の重み。半周長 $\times$ ビット数の合計 & 定義\ref{def:lw}\\
+$P(T)$ & 大域的な値。すべての値の体系での値の上限 & 定義\ref{def:lP}\\
+$v_2(n)$、$|n|_2$ & $n$ が2で割り切れる回数と、2進絶対値 $2^{-v_2(n)}$ & 定義\ref{def:lv2}\\
+$\|T\|_F$ & フロベニウスノルム。成分の2乗の和の平方根 & \ref{sec:two}章\\
+$Y=Z+G+L$ & 二誤差分解。$Z$ は近似、$G$ は割り切れる誤差、$L$ は小さい誤差 & 定義\ref{def:ldecomp}\\
+$\alpha$、$\beta$、$b$、$q$ & 二誤差分解の誤差の大きさを表す量 & 定義\ref{def:ldecomp}\\
+$D_Y$、$\mathrm{diam}(S)$ & $Y$ の成分の総数と、$S$ の2点間の距離の最大値 & \ref{sec:main}章\\
+$\sigma$、トレース & 数の読み方（埋め込み）と、すべての読み方についての和 & \ref{sec:field}章\\
+$v_p$、$|\cdot|_p$ & 素数 $p$ で割り切れる回数と、$p$ 進絶対値 & \ref{sec:adelic}章\\
+$\mathrm{rad}(n)$ & 根基。$n$ を割る素数を1回ずつ掛けた数 & 定義\ref{def:rad}\\
+$\log_2$、$\log$ & 2を底とする対数と、自然対数（応用編）& \ref{sec:prep}章\\
+\end{longtable}}
+\end{center}
+
 \subsection{本資料の位置づけ}\label{idx1671}
 \begin{note}[出典と現状]
-基礎編は、2026年12月に公開されたプレプリント「Arithmetic tensor geometry」（OpenAI 名義、12月11日版、104ページ）と、その前提である同年11月24日公開の「Euclidean geometry in the asymptotic spectrum of tensors」（86ページ）にもとづきます。応用編は、同じ12月に公開された続編（アデール的比較、拡張リーマン予想、abc予想、Schanuel 予想、多重ゼータ値、ビール予想の各論文）の序論と概略にもとづきます。いずれも\textbf{2026年12月時点では査読を受けていない}という点に注意してください。本資料では、定義と初等的な命題は自己完結で証明し、深い定理は、見出しに出典（原論文の定理番号など）を記して、証明なしで使います。この区別を図\ref{fig:status}に示します。
+基礎編は、2026年12月に公開されたプレプリント「Arithmetic tensor geometry」（OpenAI 名義、12月11日版、104ページ）と、その前提である同年11月24日公開の「Euclidean geometry in the asymptotic spectrum of tensors」（86ページ）にもとづきます。応用編は、同じ12月に公開された続編（アデール的比較、拡張リーマン予想、abc予想、Schanuel 予想、多重ゼータ値、ビール予想の各論文）の序論と概略にもとづきます。いずれも\textbf{2026年12月時点では査読を受けていない}という点に注意してください。本資料では、定義と初等的な命題は自己完結で証明し、深い定理は、見出しに出典（原論文の定理番号など）を記して、証明なしで使います。主定理については、行列の場合の証明を付録\ref{sec:appB}に、残りの部分の要約を付録\ref{sec:appC}に置きました。この区別を図\ref{fig:status}に示します。
 \end{note}
 \clearpage
 \begin{note}[公開にあたって]
@@ -2277,7 +2905,7 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
   \item 本資料は、公開されている原稿を読んで学ぶための解説です。原稿の著者や公開元が作成したものでも、監修したものでもありません。
   \item 本資料は、原稿の主張が正しいことを保証しません。応用編は各原稿の序論と概略にもとづく紹介で、証明の検証は行っていません。
   \item 数値例と図は、本資料で説明のために作成したものです。
-  \item 内容は2026年12月16日時点のものです。原稿はその後に改訂されることがあります。
+  \item 内容は2026年12月17日時点のものです。原稿はその後に改訂されることがあります。
 \end{itemize}
 \end{note}
 \figStatus
@@ -2474,7 +3102,7 @@ $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ では $ad-bc=4-6=-2$ なので、$A^{-
 \mathband
 \begin{note}[「数学として述べる」部分の記号と前提]
 \begin{itemize}
-  \item 数の範囲を $K$ と書きます。とくに断らなければ実数全体です。有理数全体や複素数全体でも、同じように成り立ちます。
+  \item 表に書く数がどの範囲の数かを決めておきます。この\textbf{数の範囲}を $K$ と書きます。とくに断らなければ、$K$ は実数全体です。有理数全体や複素数全体でも、同じように成り立ちます。この先、$K$ はいつもこの意味で使います（\ref{sec:field}章以降では、とくに「数体」と呼ばれる範囲を $K$ と書きます）。
   \item $K^d$ は、成分が $d$ 個の縦ベクトル全体です。$e_1,\dots,e_d$ は標準基底（$e_i$ は第 $i$ 成分だけが1のベクトル）、$I_r$ は $r$ 次の単位行列です。
   \item $K^d$ の部分集合で、和と定数倍について閉じているものを\kw{部分空間}といいます。部分空間のベクトルをすべて一次結合で表せる、一次独立なベクトルの組を\kw{基底}といい、その本数を\kw{次元}といいます。次元は基底のとり方によりません。
   \item 逆行列をもつ正方行列を\kw{正則}行列といいます。
@@ -2611,7 +3239,7 @@ $A=\begin{pmatrix}4&7&9\\2&5&8\end{pmatrix}$ で $a_{23}$ を探しましょう�
 \end{tcolorbox}
 以下では、添字がいくつあっても、まとめて「テンソル」と呼ぶことにします。行列は添字が2つのテンソルです。
 \begin{tcolorbox}[basic=wkBlue,unbreakable,title={具体例 10\quad 立体の表を紙に広げる}]
-札のゲームでCの札を固定します。行をA、列をB、赤を1、青を2とすると、得点表は次の2枚になります。$$C=1:\ \begin{pmatrix}1&0\\0&0\end{pmatrix}\qquad C=2:\ \begin{pmatrix}0&0\\0&1\end{pmatrix}$$ $T_{122}$ は右の紙の1行2列だから0です。
+札のゲーム（3人とも同じ色なら1点、それ以外は0点）で、Cの札を固定します。行をAの札、列をBの札とし、赤を1、青を2とすると、得点表は次の2枚の紙に分かれます。$$C=1:\ \begin{pmatrix}1&0\\0&0\end{pmatrix}\qquad C=2:\ \begin{pmatrix}0&0\\0&1\end{pmatrix}$$ $T_{122}$ は右の紙の1行2列だから0です。
 \tcblower
 \textbf{\color{wkTeal}確認 19}\enspace $T_{221}$ はどこ？\par
 \textbf{\color{wkTeal}確認 20}\enspace Cだけ黄も使えると、何枚目に何を書く？\par
@@ -2710,7 +3338,7 @@ $e_1=(1,0),e_2=(0,1)$ とします。$e_1\otimes e_2$ は上の行が $(0,1)$、
 \mathband
 \subsection{多重配列としてのテンソル}
 \begin{definition}{3階テンソル}{ltensor}
-正の整数 $d_1,d_2,d_3$ に対し、数 $t_{ijk}$（$1\le i\le d_1$、$1\le j\le d_2$、$1\le k\le d_3$）を並べた配列 $T=(t_{ijk})$ を、\kw{形 $(d_1,d_2,d_3)$ の3階テンソル}といいます。その全体を $K^{d_1}\otimes K^{d_2}\otimes K^{d_3}$ と書きます。成分ごとの和と定数倍によって、これは $d_1d_2d_3$ 次元のベクトル空間です。
+正の整数 $d_1,d_2,d_3$ に対し、数 $t_{ijk}$（$1\le i\le d_1$、$1\le j\le d_2$、$1\le k\le d_3$）を並べた配列 $T=(t_{ijk})$ を、\kw{形 $(d_1,d_2,d_3)$ の3階テンソル}といいます。その全体を $K^{d_1}\otimes K^{d_2}\otimes K^{d_3}$ と書きます（$K$ は、\ref{sec:prep}章の冒頭で決めた「数の範囲」で、ふつうは実数全体です）。成分ごとの和と定数倍によって、これは $d_1d_2d_3$ 次元のベクトル空間です。
 \end{definition}
 添字の1つ目、2つ目、3つ目を、それぞれ第1、第2、第3\kw{因子}の添字と呼びます。行列は、因子が2つの場合（2階テンソル）です。$k$ 階のテンソルも同じように定義します。以下では、記号を簡単にするために主に3階で述べますが、内容は何階でも同じです。
 \figLArray
@@ -2888,7 +3516,7 @@ $W\le\ut2$ は成り立ちません。また、$\ut2\le W$ も成り立たない
 \subsection{因子に名前を付ける：点に置いたテンソル}
 ここまでは因子を「第1、第2、第3」と番号で呼びました。この先は因子の個数を自由にし、因子に名前を付けます。
 \begin{definition}{$S$ 上のテンソル}{lplaced}
-$S$ を有限集合とし、その元を\kw{点}と呼びます。各点 $x\in S$ に正の整数 $d_x$ を決め、添字の組 $(i_x)_{x\in S}$（$1\le i_x\le d_x$）ごとに数を並べた配列を、\kw{$S$ 上のテンソル}、または\kw{$S$ に置かれたテンソル}といいます。$\bigotimes_{x\in S}K^{d_x}$ の元です。
+$S$ を有限集合とし、その元を\kw{点}と呼びます。各点 $x\in S$ に正の整数 $d_x$ を決め、添字の組 $(i_x)_{x\in S}$（$1\le i_x\le d_x$）ごとに数を並べた配列を、\kw{$S$ 上のテンソル}、または\kw{$S$ に置かれたテンソル}といいます。$\bigotimes_{x\in S}K^{d_x}$ の元です（$K$ は数の範囲で、ふつうは実数全体です）。
 \end{definition}
 $S=\{x,y,z\}$ なら、これは3階テンソルで、$x,y,z$ が第1、第2、第3因子です。ここまでの定義と結果は、因子の個数によらずそのまま成り立ちます。制限 $X\le Y$ は、各点 $x$ に行列 $A_x$ を掛けて $X=\bigl(\bigotimes_{x\in S}A_x\bigr)Y$ となることです。また、$d_p=1$ である点 $p$ を $S$ に付け加えても、配列そのものは変わりません。$S$ 上のテンソルは、$S\cup\{p\}$ 上のテンソルとも見なせます。
 \begin{definition}{共有添字とワイヤ}{lshared}
@@ -2926,7 +3554,9 @@ $S=\{x,y,z\}$ のとき、$D_S(r)$ は単位テンソル $\ut r$ です。$D_S(1
 \textbf{灰色の線の文字}は、その人が選ぶ番号です。$i,j,k$ を添字と呼びます。\par
 \textbf{四角い箱}は得点表です。箱に集まる番号で、読むマスが決まります。
 \end{note}
-\textbf{まず1人の場合です。}\quad 赤なら2点、青なら5点をもらえるとします。得点表は $v=(2,5)$ です。Aさんが青を選ぶと、$i=2$ なので $v_2=5$ と読みます。
+ここからは、人数や得点のルールをいろいろに変えます。どの場合も、ルールは\textbf{得点表}で与えます。得点表のマスに書いてある数が、その札の出し方での得点です。
+
+\textbf{まず1人の場合です。}\quad Aさんだけが札を出し、赤なら2点、青なら5点をもらえるとします。得点表は $v=(2,5)$ です。Aさんが青を選ぶと、$i=2$ なので $v_2=5$ と読みます。
 \begin{center}
 \begin{tikzpicture}
 \node[pt,label=left:{Aさん $x$}] (x) at (0,0){};
@@ -2945,7 +3575,7 @@ $S=\{x,y,z\}$ のとき、$D_S(r)$ は単位テンソル $\ut r$ です。$D_S(1
 \end{tryit}
 \Needspace{75mm}
 \subsection*{同じ2人で、得点のルールだけを変えてみましょう}\label{idx1833}
-行をAさん、列をBさんとします。どの表も、上から赤・青、左から赤・青の順です。まず右上のマスに注目してください。
+今度は、AさんとBさんの2人が札を出します。行をAさんの札、列をBさんの札とします。どの表も、上から赤・青、左から赤・青の順です。\textbf{マスに書いてある数が、その出し方での得点です。}たとえば左の表 $A$ では、Aさんが赤、Bさんが青なら、1行2列を見て3点です。3つの表は、同じ2人で得点のルールだけを変えたものです。まず右上のマス（赤・青）に注目してください。
 \begin{center}
 \renewcommand{\arraystretch}{1.35}
 \begin{tabular}{ccc}
@@ -2999,9 +3629,9 @@ D=2e_1\otimes e_1+5e_2\otimes e_2
 \draw[wire] (a)--node[above]{$w_1=3,\quad w_2=7$}(b);
 \end{tikzpicture}
 \end{center}
-（1）Aさんが青、Bさんが赤なら何点ですか。\\
-（2）2人とも青なら何点ですか。元の行列も書いてみましょう。\par
-\textbf{答え}\quad （1）番号が違うので0点です。（2）共通の番号は2なので7点です。左上には赤・赤の3を入れます。したがって、表は $\begin{pmatrix}3&0\\0&7\end{pmatrix}$ です。
+(1) Aさんが青、Bさんが赤なら何点ですか。\\
+(2) 2人とも青なら何点ですか。元の行列も書いてみましょう。\par
+\textbf{答え}\quad (1) 番号が違うので0点です。(2) 共通の番号は2なので7点です。左上には赤・赤の3を入れます。したがって、表は $\begin{pmatrix}3&0\\0&7\end{pmatrix}$ です。
 \end{tryit}
 \kw{重みを変えるのは誰ですか？}\quad Aさんが自分の担当する行を加工するだけで、単位行列から先ほどの対角行列 $D$ を作れます。
 \[
@@ -4271,7 +4901,7 @@ $S$ を平面の有限集合、$Y$ を $S$ 上の共有添字の積、$Y=Z+G+L$ 
 誤差の割合 $t$ を固定したままでは、$n$ を大きくしても下界は $\frac32$ に届きません（数値は、このあとの表にあります）。$t\to0$ として初めて、$\frac32$ に近づきます。系\ref{cor:lasymp}の仮定は、このためのものです。
 
 \subsection{証明について}
-原論文の証明は長く、この資料では扱いません。構成だけを述べます。
+原論文の証明は長いので、本文では構成だけを述べます。切断を1つ決めた行列の場合の証明を付録\ref{sec:appB}に、残りの部分の要約を付録\ref{sec:appC}に置きました。
 \begin{enumerate}
   \item 行列の場合（定理\ref{thm:lmat}）。行列式を、2進絶対値とふつうの絶対値の両方から評価します。
   \item 和の法則（命題\ref{prop:lPprop}(3)）。加法性をもつスペクトル点を使うことで、多数の項の和を扱います。
@@ -4408,7 +5038,7 @@ $x=\sqrt2-1$ とその2乗について、$x$ と $x'$ の値を求め、積を�
 \subsection{トレースが二誤差分解を生む}\label{idx2873}
 命題\ref{prop:conj}では積 $x\,x'$ を使いましたが、和 $x+x'=2a$ も整数になります。すべての読み方について足し合わせたものを\kw{トレース}といいます。テンソルでは、積よりも和のほうが扱いやすいので、トレースを使います。
 
-$K$ を $\QQ(\sqrt2)$ のような数の世界（\kw{数体}）とし、成分が $K$ に属するテンソル $T$ を考えます。埋め込み $\sigma$ ごとに、成分を読み替えたテンソル $\sigma(T)$ ができます。$K$ の数 $\xi$ を掛けて、すべての埋め込みについて足した
+$K$ を $\QQ(\sqrt2)$ のような数の世界（\kw{数体}）とします。基礎編の「数の範囲 $K$」を、このような世界にとる、ということです。そのうえで、成分が $K$ に属するテンソル $T$ を考えます。埋め込み $\sigma$ ごとに、成分を読み替えたテンソル $\sigma(T)$ ができます。$K$ の数 $\xi$ を掛けて、すべての埋め込みについて足した
 \[
   \Tr(\xi T)=\sum_{\sigma}\sigma(\xi)\,\sigma(T)
 \]
@@ -4581,6 +5211,13 @@ $\begin{pmatrix}1&1\\1&4\end{pmatrix}$ の各成分は3で割ると余り1。と
 積公式が「すべての場所について掛け合わせると1」と言えるのは、この一覧に漏れがないからです。本文の定理\ref{thm:adelic}が素数すべてについて和をとるのも同じ理由によります。測り方を全部並べてはじめて、収支の合計に意味が生まれます。
 \end{yomoyama}
 
+\subsection{応用編の見取り図：4つの応用への入り方}\label{sub:appsmap}
+次の章から、アデール的比較定理とその仲間が、4つの問題にどう使われるかを見ていきます。先に全体を並べておきます（図\ref{fig:mapapps}）。
+\figMapApps
+\begin{keypoint}
+4つの応用に共通するのは、鉄則\ref{rule:integer}の考え方、つまり\textbf{0でない整数は、ふつうの大きさと割り切れ方の両方で同時には小さくなれない}ということです。数論的テンソル幾何は、これを整数からテンソルに広げます。テンソルにすると、「場所ごとに別の見方をして、得を取り出してよい」という自由が加わります。その自由を保証しているのが、二誤差評価と移送定理です。各章では、(1) 数論の問いをどんなテンソルの値の問題に言い換えるか、(2) どの定理を当てるか、(3) 何と何が衝突するか、の3点に注目してください。
+\end{keypoint}
+
 % =====================================================================
 \chapopener{PART II\quad 応用編}{13}{第 13 章}{リーマン予想への応用}{素数に何度も署名させる}{全員に何度も署名させて人数を数える。有限体上の曲線で成功した方法を整数に移すとき、なぜテンソルが必要になるのかを追います。}{3}{13.1\quad Stepanov の方法：全員に何回も署名させる\par 13.2\quad 整数への翻訳\par 13.3\quad 例：Vandermonde 行列式\par 13.4\quad 証明の骨格：重複度を上げて主要項を消す\par 13.5\quad なぜテンソルが必要か}
 \section{リーマン予想への応用：素数に何度も署名させる}\label{sec:rh}\label{idx3047}
@@ -4707,6 +5344,15 @@ $0\le u<q^m$、$0\le v<q$、$0\le b<q$ を動かし、$y=u+q^mv$ とおきます
 最終的な証明は、あるテンソル $T$ に対して「出力1つあたりの超過」$e(T)$ という量を定め、2通りに評価します（図\ref{fig:twobounds}）。
 \figTwoBounds
 数論の側では、定理\ref{thm:adelic}を使って素数ごとの値引きを足し合わせます。幾何の側では、半周長コストの計算によって、余分な桁が実際に値を増やすことを示します。
+\begin{keypoint}
+\textbf{この章での数論的テンソル幾何の使われ方}
+\begin{itemize}
+  \item \textbf{言い換え}\quad 「素数に重複度 $m$ で署名させる」ことを、テンソルの添字を平面の別々の点に置き、桁を「別々に持つ」ことで表します。行列のランクでは、この区別ができません。
+  \item \textbf{当てる定理}\quad アデール的比較定理（定理\ref{thm:adelic}）。素数ごとの値引きの合計を、高さで抑えます。
+  \item \textbf{衝突するもの}\quad 数論の側の上界 $(m+A)\log q$ と、幾何の側の下界 $m(\log q+\varepsilon)$。主要項が消えて $m\varepsilon\le A\log q$ が残ります。
+  \item \textbf{二誤差評価の役割}\quad 定理\ref{thm:adelic}の証明の中で、「ある場所で値引きを得たテンソルは、他の場所で安くなれない」ことを保証します。
+\end{itemize}
+\end{keypoint}
 
 \begin{note}[現状についての注意]
 ここで追ったのは、拡張リーマン予想に関する論文の序論の筋書きです。小さな行列の計算から、ゼータ関数の零点についての結論が直接出るわけではありません。
@@ -4771,7 +5417,7 @@ $c$ が根基を超える組（2行目と4行目）は実際にあります。�
 $c=3^{2^j}$、$a=1$、$b=c-1$ とします。$c/\mathrm{rad}(abc)\ge2^{j+1}/3$ を示してみましょう。
 \end{example}
 \kaitou $3^2-1=8$ は $2^3$ で割り切れます。奇数 $x$ について $x-1$ が $2^k$ で割り切れるなら、$x^2-1=(x-1)(x+1)$ は $2^{k+1}$ で割り切れます。これを繰り返します。よって $b=3^{2^j}-1$ は $2^{j+2}$ で割り切れ、$\mathrm{rad}(b)\le2b/2^{j+2}$ です。$\mathrm{rad}(abc)=3\,\mathrm{rad}(b)\le3b/2^{j+1}$ から結論を得ます。\qedbox
-この例から、$\varepsilon=0$ では定数 $K$ をどう選んでも予想は成り立ちません。指数 $1+\varepsilon$ はぎりぎりの線です。
+この例から、$\varepsilon=0$ では定数 $K_\varepsilon$ をどう選んでも予想は成り立ちません。指数 $1+\varepsilon$ はぎりぎりの線です。
 
 \subsection{多項式では定理になる}\label{idx3207}
 整数を多項式に取り替えると、同じ形の主張が短く証明できます。次数が「大きさ」、相異なる根の個数が「根基」の役をします。
@@ -4819,6 +5465,15 @@ $f,g,h$ を複素数係数の多項式で、どの2つも共通の根をもた�
 $\log b$ と $\log c$ はほぼ $H$ なので、合計は $\frac12(R-H)$ 程度になります。もし $R\le(1-\eta)H$ なら、これは負であり、0でない整数の積公式（収支ゼロ）に反します。
 
 実際には、3通りの表示は1つの整数ではなく、3つの別々の整数行列（原論文では\kw{プローブ}と呼ぶ）として実現されます。個々の行列は積公式を満たします。場所ごとに一番都合のよいものを選ぶと合計が負になるだけなので、これだけでは矛盾しません。3つを1つのテンソルにまとめ、定理\ref{thm:adelic}を当てることで、はじめて矛盾に持ち込めます。ここでも「場所ごとに別の見方をしてよい」という\ref*{sec:adelic}章の要点が働いています。
+\begin{keypoint}
+\textbf{この章での数論的テンソル幾何の使われ方}
+\begin{itemize}
+  \item \textbf{言い換え}\quad $a,b,c$ のそれぞれに都合のよい3つの整数行列（プローブ）を、1つのテンソルにまとめます。
+  \item \textbf{当てる定理}\quad アデール的比較定理（定理\ref{thm:adelic}）。$a$ を割る素数では $a$ 用の見方、$b$ を割る素数では $b$ 用の見方、というように、場所ごとに別の見方で値引きを取り出します。
+  \item \textbf{衝突するもの}\quad 値引きの合計（$a,b,c$ の重複した素因数の分）と、テンソルの高さ（$\log c$ の定数倍）。根基が小さすぎると、値引きが高さを超えてしまいます。
+  \item \textbf{なぜ行列では足りないか}\quad 行列1つずつでは、積公式がそれぞれ成り立つだけで、場所ごとの「いいとこ取り」は許されません。1つのテンソルにまとめて初めて、取り出した値引きを合算できます。
+\end{itemize}
+\end{keypoint}
 
 原論文はさらに、別の経路として、3点 $0,1,\infty$ に印をつけた直線上の高さの不等式（Vojta の予想の有効版）からもabc予想を導き、次の明示的な形を主張しています。
 \begin{theorem}{有効な abc 定理（原論文 定理A、査読前）}{effabc}
@@ -4862,10 +5517,10 @@ $\frac23$ & $(\frac5{13},\frac{12}{13})$ & $5^2+12^2=13^2$
 \end{yomoyama}
 
 % =====================================================================
-\chapopener{PART II\quad 応用編}{15}{第 15 章}{超越数への応用（紹介）}{}{$e$ と $\pi$ のあいだに代数的な関係はあるでしょうか。周期と多重ゼータ値について主張されている内容を、位置づけとともに紹介します。}{5}{15.1\quad 多重ゼータ値と Zagier の次元予想（紹介）}
+\chapopener{PART II\quad 応用編}{15}{第 15 章}{超越数への応用（紹介）}{}{$e$ と $\pi$ のあいだに代数的な関係はあるでしょうか。周期と多重ゼータ値について主張されている内容を、位置づけとともに紹介します。}{5}{15.1\quad Schanuel 予想の証明（紹介）\par 15.2\quad 消える次数の平均\par 15.3\quad 多重ゼータ値と Zagier の次元予想（紹介）}
 \section{超越数への応用（紹介）}\label{sec:trans}\label{idx3274}
 \whereami{11}{$e$ と $\pi$ のあいだに、代数的な関係はあるでしょうか。}
-最後に、定理H.1（図\ref{fig:chain}の下の枝）から出る応用を、主張だけ紹介します。この章は証明の骨格にも立ち入りません。
+最後に、定理H.1（図\ref{fig:chain}の下の枝）から出る応用を紹介します。証明の全体には立ち入りませんが、数論的テンソル幾何がどこでどう使われるかは、\ref{sub:schproof}節、\ref{sub:schmean}節（Schanuel 予想）と\ref{sub:mzv}節（多重ゼータ値）で説明します。
 
 数 $x_1,\dots,x_k$ が、有理数係数の0でない多項式の関係式 $F(x_1,\dots,x_k)=0$ をまったく満たさないとき、\kw{代数的に独立}であるといいます（図\ref{fig:algindep}）。1つの数の場合は、その数が超越数であることを意味します。
 \figAlgIndep
@@ -4912,8 +5567,200 @@ $\pi^2+e^2$ & $f(\pi^2+e^2)=0$ & $f(x^2+y^2)=0$
  \int_{\text{この道}}\frac{du}{u}=\int_0^1\frac{u'(t)}{u(t)}\,dt=\int_0^1z\,dt=z .
 \]
 $z=i\pi$ なら道は単位円の上半分。$z=-i\pi$ なら下半分で、終点は同じ $-1$ でも積分値が異なります。数を積分で表すときに「道」も指定する理由がここにあります。これ以降、周期の関係を制限する段階が関連論文の核心です。
-$e+\pi$ や $e\pi$ が無理数かどうかさえ、確立した結果としては知られていません。原論文は Schanuel 予想を証明したと主張しており、そこから $e$、$\pi$、$\log\pi$、$e^\pi$、$\pi^e$ の5つが代数的に独立であることなどが従います。証明は、$z$ を「$1$ から $e^z$ までの道に沿った $du/u$ の積分」という\kw{周期}と見なし、周期のあいだの関係を調べます。そこで\ref*{sec:adelic}章の定理H.1の系統の結果が使われます。同じ系統から、$\pi,\zeta(3),\zeta(5),\dots$ の代数的独立性なども主張されています。
+$e+\pi$ や $e\pi$ が無理数かどうかさえ、確立した結果としては知られていません。原論文は Schanuel 予想を証明したと主張しており、そこから $e$、$\pi$、$\log\pi$、$e^\pi$、$\pi^e$ の5つが代数的に独立であることなどが従います。証明は、$z$ を「$1$ から $e^z$ までの道に沿った $du/u$ の積分」という\kw{周期}と見なし、周期のあいだの関係を調べます。そこで\ref*{sec:adelic}章の定理H.1の系統の結果が使われます。その仕組みは、次の2つの節で説明します。同じ系統から、$\pi,\zeta(3),\zeta(5),\dots$ の代数的独立性なども主張されています。
 
+
+\subsection{Schanuel 予想の証明（紹介）：数を積分と見て、微分に言い換える}\label{sub:schproof}
+Schanuel 予想の原稿（21ページ）の証明で、数論的テンソル幾何がどう使われるのかを、2つの節に分けて紹介します。もとにしたのは、この原稿の序文と証明の概略、それが依存する原稿「Monodromy and algebraic relations among periods」（125ページ）の序文です。どちらも査読前で、証明の本体は検証していません。
+\figSChain
+\begin{keypoint}
+結論を先に述べます。Schanuel 予想の証明で、数論的テンソル幾何が担うのは\textbf{1つの不等式}です。「ある関数の空間で、関数が1点で消える次数の平均は、次数 $d$ の定数倍以下である」という上界です（\ref{sub:schmean}節）。この上界は、同じ関数の空間を、数の読み方（埋め込み）を変えて何通りにも眺め、その結果を比べることで得られます。比べるための道具が、\ref{sec:adelic}章のアデール的比較定理（定理A.1）と、そこから導かれる定理H.1です。一方、幾何の側の議論は、「もし予想が成り立たないなら、平均の次数はいくらでも大きくできる」ことを示します。この2つが衝突します。
+\end{keypoint}
+\ref{sec:rh}章では、「素数ごとの値引きの合計は高さ以下」という上界と、「余分な桁が値を増やす」という下界を比べました。ここでは、「値引き」にあたるものが「消える次数」です。
+
+\textbf{道の選び方と $2\pi i$}\quad 上の「積分への入口」で見たとおり、同じ終点 $-1$ でも、道が違うと積分の値は $i\pi$ と $-i\pi$ に分かれます。差は、原点を1周する道の積分 $\theta=2\pi i$ です（図\ref{fig:spath}）。原稿は、$\theta$ を最初から仲間に加えて考えます。
+\figSPath
+\textbf{ガロア群は、道を動かす}\quad 
+終点 $y=e^z$ が代数的数であるとします。$y$ の $2^n$ 乗根は $2^n$ 個ありますが、道を1つ決めると、そのうちの1つ $e^{z/2^n}$ が選ばれます。道を $\theta$ の $k$ 倍だけ変えると、選ばれる根は
+\[
+  e^{(z+2\pi ik)/2^n}=e^{z/2^n}\cdot e^{2\pi ik/2^n}
+\]
+となり、1の $2^n$ 乗根が掛かります。ガロア群は、$y$ の $2^n$ 乗根を別の $2^n$ 乗根に移します。これは、道に $\theta$ の整数倍を足すことにあたります。$n$ をどこまでも大きくして、2進数の世界でこの作用を記録します。
+
+こうして、\textbf{数の対称性（ガロア群）が、道の取り替えとして働きます}。原稿の言葉では、ガロア群は「1周の道を定数倍し、ほかの道に1周の道の何倍かを足す」という形で作用します。定数倍と平行移動なので、1次式 $x\mapsto ax+b$ のなす群（アフィン群）の中での話になります。
+
+\textbf{体の上の微分}\quad 
+複素数全体 $\CC$ の上の\kw{微分}（導分）とは、写像 $\delta:\CC\to\CC$ で、
+\[
+  \delta(x+y)=\delta x+\delta y,\qquad\delta(xy)=x\,\delta y+y\,\delta x
+\]
+を満たすものです。連続であることは求めません。関数の微分とは別物で、「和と積の規則だけを満たす、数から数への写像」です。
+\begin{proposition}{代数的数は、微分で消える}{sderiv}
+$\delta$ を $\CC$ の上の微分とします。
+\begin{enumerate}
+  \item 有理数 $r$ について $\delta r=0$ です。
+  \item 代数的数 $y$ について $\delta y=0$ です。
+\end{enumerate}
+\end{proposition}
+\shoumei \step{1は消える} $\delta(1)=\delta(1\cdot1)=\delta1+\delta1$ なので $\delta1=0$ です。
+
+\step{有理数は消える} 和の規則から、整数 $n$ について $\delta n=0$ です。$r=p/q$ なら $qr=p$ で、積の規則から $q\,\delta r+r\,\delta q=\delta p=0$ です。$\delta q=0$ なので $\delta r=0$ です。
+
+\step{代数的数は消える} $y$ の最小多項式を $P(X)=\sum_ka_kX^k$（$a_k$ は有理数）とします。積の規則から $\delta(y^k)=k\,y^{k-1}\delta y$ です。$P(y)=0$ に $\delta$ を当てると
+\[
+  0=\sum_ka_k\,k\,y^{k-1}\,\delta y=P'(y)\,\delta y
+\]
+です。最小多項式は重根をもたないので $P'(y)\ne0$ で、$\delta y=0$ です。\qedbox
+一方、超越数の上では、微分の値をかなり自由に決められることが知られています。たとえば、$\delta e=1$ となる微分が存在します。
+
+\textbf{指数関数と微分のずれを測る}\quad 
+関数の微分なら、$(e^z)'=e^z\cdot z'$ です。体の上の微分 $\delta$ は、この規則（連鎖律）を守るとは限りません。そこで、守らなさを測る量
+\[
+  W_\delta(z)=\delta z-\frac{\delta(e^z)}{e^z}
+\]
+を考えます。
+\begin{proposition}{$W_\delta$ は足し算を保つ}{sadd}
+$W_\delta(z+z')=W_\delta(z)+W_\delta(z')$ です。また、有理数 $r$ について $W_\delta(rz)=r\,W_\delta(z)$ です。
+\end{proposition}
+\shoumei \step{指数法則に微分を当てる} $e^{z+z'}=e^ze^{z'}$ に積の規則を使うと、$\delta(e^{z+z'})=e^z\,\delta(e^{z'})+e^{z'}\,\delta(e^z)$ です。両辺を $e^{z+z'}$ で割ると
+\[
+  \frac{\delta(e^{z+z'})}{e^{z+z'}}=\frac{\delta(e^{z'})}{e^{z'}}+\frac{\delta(e^z)}{e^z}
+\]
+です。$\delta(z+z')=\delta z+\delta z'$ と合わせて、第1の主張を得ます。
+
+\step{有理数倍} 第1の主張から、整数 $n$ について $W_\delta(nz)=n\,W_\delta(z)$ です。$z=q\cdot\frac zq$ に使うと $W_\delta(z/q)=\frac1qW_\delta(z)$ で、合わせて有理数倍について成り立ちます。\qedbox
+\begin{example}{2つの例}{sW}
+$W_\delta(1)$ と $W_\delta(i\pi)$ を計算してみましょう。
+\end{example}
+\kaitou $W_\delta(1)=\delta1-\dfrac{\delta e}e=-\dfrac{\delta e}e$ です。$W_\delta(i\pi)=\delta(i\pi)-\dfrac{\delta(-1)}{-1}=\delta(i\pi)$ です。終点 $e^{i\pi}=-1$ が有理数なので、第2項が消えます。一般に、終点が代数的数なら $W_\delta(z)=\delta z$ です。\qedbox
+
+\textbf{微分の独立性}\quad 
+\begin{theorem}{微分の独立性（Schanuel 予想の原稿 定理1.5 の主張、査読前）}{sdiff}
+複素数 $z_1,\dots,z_m$ が有理数上で線形独立なら、どんな複素数 $c_1,\dots,c_m$ についても、$\CC$ の上の微分 $\delta$ で
+\[
+  W_\delta(z_j)=c_j\qquad(j=1,\dots,m)
+\]
+を満たすものが存在します。
+\end{theorem}
+$z$ のあいだに一次関係がない限り、「連鎖律からのずれ」を、好きなように指定できる、という主張です。原稿は、Schanuel 予想をこの形で証明します。この定理から予想が出ることは、初等的に確かめられます。
+\begin{proposition}{微分の独立性から Schanuel 予想が出る}{simplies}
+定理\ref{thm:sdiff}が成り立つなら、有理数上で線形独立な $z_1,\dots,z_m$ について、体 $K=\QQ(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})$ の超越次数は $m$ 以上です。
+\end{proposition}
+\shoumei \step{記号} $K$ の超越次数を $n$ とし、$K$ の中から代数的に独立な $t_1,\dots,t_n$ を選びます。$K$ の元はどれも、$\QQ(t_1,\dots,t_n)$ の上で代数的です。
+
+\step{微分の値は、$t_i$ での値で決まる} $\delta$ を微分とします。$t_i$ の有理式 $a$ について、$\delta a$ は和、積、商の規則から、$\delta t_1,\dots,\delta t_n$ の一次式で書けます。$x\in K$ が $\QQ(t)$ 係数の最小多項式 $P(X)=\sum_ka_kX^k$ の根なら、命題\ref{prop:sderiv}と同じ計算で
+\[
+  0=\sum_k\delta(a_k)\,x^k+P'(x)\,\delta x
+\]
+となり、$\delta x=-\dfrac1{P'(x)}\sum_k\delta(a_k)x^k$ です。これも $\delta t_1,\dots,\delta t_n$ の一次式です。係数は $\delta$ によりません。
+
+\step{$W_\delta$ も一次式} $z_j$ と $e^{z_j}$ は $K$ の元なので、$W_\delta(z_j)=\delta z_j-\delta(e^{z_j})/e^{z_j}$ は、$\delta t_1,\dots,\delta t_n$ の一次式です。つまり、$m$ 行 $n$ 列の行列 $M$（$\delta$ によらない）があって
+\[
+  \bigl(W_\delta(z_1),\dots,W_\delta(z_m)\bigr)=M\,(\delta t_1,\dots,\delta t_n)
+\]
+です。
+
+\step{次元を比べる} 定理\ref{thm:sdiff}から、左辺は $\CC^m$ のすべてのベクトルになれます。右辺は行列 $M$ の像の中にあり、その次元は $n$ 以下です。よって $m\le n$ です。\qedbox
+\begin{keypoint}
+この証明の最後の1行は、本資料の最初の話題に戻っています。「$m$ 行 $n$ 列の行列の像の次元は $n$ 以下」、つまり\textbf{行列のランク}の話です。超越次数という難しそうな量が、微分を使うと、行列のランクの勘定に変わります。
+\end{keypoint}
+\begin{example}{$e$ と $i\pi$}{sepi}
+定理\ref{thm:sdiff}を $z=(1,i\pi)$ に使うと、何が言えるでしょうか。
+\end{example}
+\kaitou 例題\ref{ex:sW}から、$W_\delta(1)=-\delta e/e$、$W_\delta(i\pi)=\delta(i\pi)$ です。定理は、この2つを好きな値にできると言います。つまり、$\delta e$ と $\delta(i\pi)$ を独立に指定できます。もし $e$ と $i\pi$ のあいだに関係式 $F(e,i\pi)=0$ があれば、微分を当てて $F_X\,\delta e+F_Y\,\delta(i\pi)=0$ という制約が生まれ、独立には指定できません（$F$ を次数最小にとれば、$F_X$ と $F_Y$ が同時に0になることはありません）。よって関係式はありません。\qedbox
+
+\subsection{消える次数の平均：数論的テンソル幾何の出番}\label{sub:schmean}
+\textbf{消える次数とは}\quad 
+1変数の多項式 $f(t)$ が $t=0$ で\kw{消える次数}とは、$f$ を割り切る $t$ の最大のべきです。$f(t)=t^3-2t^5$ なら3です。次数 $d$ 以下の多項式の空間（$d+1$ 次元）で、基底 $1,t,\dots,t^d$ の消える次数は $0,1,\dots,d$ で、平均は $\dfrac d2$ です。
+
+平均は、関数の「見方」によって変わります。変数 $t$ を $t^m$ に取り替えると、同じ空間の基底が $1,t^m,\dots,t^{md}$ になり、平均は $\dfrac{md}2$ に跳ね上がります。\textbf{平均の次数が $d$ の定数倍で抑えられる}というのは、決して当たり前のことではありません。
+
+\textbf{下界：見る場所が小さいと、平均は大きくなる}\quad 
+\figSOrder
+\begin{proposition}{1点に制限したときの平均（下界の模型）}{slower}
+次数 $d$ 以下の多項式を、1点 $t=0$ だけに制限します。制限が恒等的に0である関数の次数を、打ち切りの値 $n$ とします。このとき、基底 $1,t,\dots,t^d$ の次数の平均は
+\[
+  \frac{nd}{d+1}
+\]
+です。とくに $n=Ld$ なら、平均は $Ld-L$ 以上です。
+\end{proposition}
+\shoumei \step{次数を数える} $1$ は $t=0$ で値1をとるので、次数0です。$t,t^2,\dots,t^d$ は $t=0$ で0なので、1点への制限は恒等的に0で、次数は $n$ です。
+
+\step{平均} 合計は $nd$、個数は $d+1$ なので、平均は $\dfrac{nd}{d+1}$ です。$n=Ld$ なら $\dfrac{Ld^2}{d+1}=Ld-\dfrac{Ld}{d+1}\ge Ld-L$ です。\qedbox
+原稿の状況は、この模型の高次元版です。次元 $h$ の群 $H$ の上の、次数 $d$ 以下の多項式の空間を考えます。その次元は $\binom{d+h}h$ で、$d^h$ の大きさです。これを、$H$ と「局所的な像」の共通部分に制限します。もし像が $H$ を含まなければ、共通部分は次元が1つ以上小さく、次数 $j$ 未満のテイラー係数は $j^{h-1}$ の定数倍しかありません。$d^h$ 個の関数のほとんどは、その少ない係数では区別がつかず、打ち切りの値まで次数が上がります。結果として、平均は $Ld-O(1)$ 以上になります（原稿5章）。
+
+\textbf{上界：数論の側から}\quad 
+\begin{theorem}{平均の次数の上界（Schanuel 予想の原稿 命題6.1 の要点、査読前）}{smean}
+上の状況で、十分先の近似のすべてについて、平均の次数は $C\,d$ 以下です。定数 $C$ は、$d$ にも、打ち切りの倍率 $L$ にもよりません。
+\end{theorem}
+\figSSqueeze
+\begin{keypoint}
+$L$ を $C$ より大きくとり、$d$ を十分大きくすると、下界 $Ld-O(1)$ は上界 $Cd$ を超えます。したがって、「像が群 $H$ を含まない」という仮定が誤りです。像は $H$ を含みます。これが、証明の要所です。
+\end{keypoint}
+
+\textbf{上界は、どこから来るか}\quad ここが、数論的テンソル幾何の出番です。定理\ref{thm:smean}は、「周期のモノドロミー」の原稿の評価（命題7.1「平均の次数の上界」）を使って証明されます。その仕組みを、3つの段に分けて説明します。
+
+\textbf{第1段：同じ空間を、2つの側から見る}\quad 
+関数の空間には、2つの見方があります。
+\begin{itemize}
+  \item \textbf{微分の側}（de Rham 側）\quad 関数を、1点でのテイラー展開で見ます。「次数 $j$ 以上で消える関数の全体 $F^j$」が、入れ子の部分空間の列（\kw{フィルトレーション}）を作ります。平均の次数は $\bigl(\sum_{j\ge1}\dim F^j\bigr)/\dim Q$ です。次数 $l$ の基底ベクトルは、$F^1,\dots,F^l$ のちょうど $l$ 個に入るからです。
+  \item \textbf{道の側}（Betti 側）\quad 関数を、積分の道の上での値で見ます。こちらには整数の格子があり、\ref{sub:schproof}節で見たように、ガロア群が働きます。
+\end{itemize}
+「1点での値をとる」という操作は、道の側では、格子の上の1本の行ベクトル $e$ です。$e$ は、次数1以上の関数をすべて0にします。これをガロア群で動かした行 $eg_1,eg_2,\dots$ を考えます。動かした行は、もう次数1以上の関数を0にするとは限りません。
+
+\textbf{第2段：共役な点へ運んで、元に戻す}\quad 
+動かした行 $eg_i$ ごとに、もとの点と\textbf{共役な点}（同じ方程式を満たす別の解）で、道の運び方がちょうど $g_i$ になるものを探します。その点に運ぶと、$eg_i$ は $(eg_i)g_i^{-1}=e$、つまり「その点での値をとる」操作に戻ります。その点で消えるという条件が、$eg_i$ の像の大きさを抑えます。
+
+こうして、たくさんの行のそれぞれについて、像の大きさの評価が得られます。それを1つにまとめるのに、次の初等的な事実の類似を使います。
+\begin{proposition}{行ごとの像から、全体の大きさを抑える}{srows}
+$A$ を有限アーベル群、$f_1,\dots,f_r$ を $A$ からアーベル群への準同型とします。このとき
+\[
+  |A|\ \le\ |f_1(A)|\cdots|f_r(A)|\cdot\Bigl|\bigcap_i\ker f_i\Bigr|
+\]
+です。
+\end{proposition}
+\shoumei \step{まとめた写像を作る} $f(a)=(f_1(a),\dots,f_r(a))$ とおきます。$f$ は $A$ から $f_1(A)\times\cdots\times f_r(A)$ への準同型で、核は $\bigcap_i\ker f_i$ です。
+
+\step{数える} 準同型定理から $|A|=|f(A)|\cdot|\ker f|$ です。$f(A)$ は積 $f_1(A)\times\cdots\times f_r(A)$ の部分集合なので、$|f(A)|\le\prod_i|f_i(A)|$ です。\qedbox
+行をうまく選んで共通の核を小さくしておけば、各行の像が小さいことから、$A$ 全体が小さいことがわかります。ここで $A$ にあたるのは、フィルトレーションを格子の有限の商（2進の桁を区切ったもの）に写したものです。その「大きさ」が、$\sum_j\dim F^j$、つまり平均の次数の分子を与えます。
+
+\textbf{第3段：すべての行を、同じ見方で測る}\quad 
+命題\ref{prop:srows}を使うには、すべての $f_i$ が\textbf{同じ群 $A$} に働いていなければなりません。ところが、行ごとの評価は、行ごとに別の共役な点、つまり別の「数の読み方（埋め込み）」で得られています。読み方が違えば、フィルトレーションの見え方も違います。
+
+そこで必要になるのが、次の種類の定理です。
+\begin{theorem}{フィルトレーションの比較（周期のモノドロミーの原稿 定理5.5 の要点、査読前）}{scompare}
+適切な条件のもとで、あらかじめ決めた有限個の検査のすべてについて、別々の読み方で測ったフィルトレーションの大きさを、\textbf{1つの共通の読み方}で測った大きさと比べることができます。
+\end{theorem}
+この定理が、数論的テンソル幾何から来ます。「周期のモノドロミー」の原稿の序文は、次の道筋を述べています。
+\begin{enumerate}
+  \item 基底の取り替えを表す行列を、数体の上の\textbf{テンソル}と見ます。
+  \item \textbf{アデール的比較定理}（定理A.1）は、0でないテンソルについて、場所ごとの「期待される差」の重みつきの和を、比較のパラメータ $\lambda$ とテンソルの対数的な高さの積で抑えます。\ref{sec:adelic}章の言葉でいえば、「値引きの合計は高さ以下」です。
+  \item これを、ホッジ構造の族の基底の取り替えに当てると、\textbf{ホッジ・フィルトレーションの比較}（定理H.1）が得られます。2つの読み方をうまく選ぶと、あらかじめ決めた有限個の検査について、フィルトレーションのずれの極限が一致する、という主張です。
+  \item ホッジ・フィルトレーションと、「消える次数によるフィルトレーション」には、共通の性質があります。\textbf{微分すると、番号が高々1つ下がる}という性質です（グリフィスの横断性）。原稿は、この性質をもつフィルトレーションを、ホッジ・フィルトレーションから組み立てる方法を示し、比較を「消える次数」に移します。
+\end{enumerate}
+\begin{keypoint}
+まとめると、数論的テンソル幾何の役割は次のとおりです。
+
+\textbf{「同じ対象を、数の読み方を変えて何通りにも測った結果を、1つの読み方に揃えて合算してよい」ことを保証する。}
+
+これは、\ref{sec:field}章の移送定理（ある読み方で近いと、他の読み方では安くなれない）と、\ref{sec:adelic}章のアデール的比較定理が与えるものです。読み方ごとにばらばらに得た情報を合算できるので、平均の次数が $Cd$ 以下という、読み方によらない上界が出ます。
+\end{keypoint}
+
+\textbf{証明の残りの流れ}\quad 原稿の証明は、終点の種類で2つに分かれ、最後に留数の議論で締めくくられます。
+
+\textbf{終点が代数的数の場合}\quad 関係式があるとすると、道の側に、関係式が定める「直線」ができます。1点では微分の条件がないので、この直線の番号を好きなだけ大きい $n$ にとれます。すると平均は $n$ に比例して大きくなりますが、上界は $n$ によりません。矛盾です。これが「固定直線の判定」（周期のモノドロミーの原稿 系7.2）です。必要なのは、ガロア群で動かした行が全体を張ることで、これは\ref{sub:schproof}節で見た $2^n$ 乗根への作用から確かめます。
+
+\textbf{終点に超越数がある場合}\quad 超越数は方程式を満たさないので、ガロア群が直接には働きません。そこで、終点を、いま成り立っている関係式が定める代数多様体の上で動かします。もとの点の近くにある代数的な点で近似し、そこでの共役な点を使います。\ref{sub:schmean}節の上界と下界の比較は、この設定で行われます。結論は、「$z$ と終点の動きから決まる局所的な像が、アフィン群のある部分群を含む」ことです。
+
+\textbf{留数}\quad 最後に、反例があると仮定して、いちばん短い反例をとります。そこでは、微分の値のベクトルがある真の部分空間に入ります。最小性から、この部分空間は「第1成分が0の整数ベクトル」を含めません。一方、上で得た部分群の上で、$dy/y$ の形の微分形式の留数（極のまわりを1周した積分）をとると、まさにそのような整数ベクトルが作れます。留数が整数になるのは、$dy/y$ の留数が零点や極の位数だからです。これで矛盾します。
+
+\begin{note}[この2つの節の主張の位置づけ]
+\begin{itemize}
+  \item 命題\ref{prop:sderiv}、命題\ref{prop:sadd}、命題\ref{prop:simplies}、命題\ref{prop:slower}、命題\ref{prop:srows}と例題の計算は、本資料の中で証明が完結しています。
+  \item 定理\ref{thm:sdiff}、定理\ref{thm:smean}、定理\ref{thm:scompare}は、原稿の主張を、条件の一部を省いて要約したものです。証明は検証していません。
+  \item Schanuel 予想は、これまで未解決問題として扱われてきました。原稿は査読前で、専門家による検証を待つ段階にあります。
+\end{itemize}
+\end{note}
 
 \subsection{多重ゼータ値と Zagier の次元予想（紹介）}\label{sub:mzv}
 定理H.1の枝から出る応用を、もう1つ紹介します。公開元の原稿「Algebraic independence of odd zeta values」は、$\pi,\zeta(3),\zeta(5),\dots$ の代数的独立性と、\kw{多重ゼータ値}の次元に関する Zagier の予想を証明したと主張しています。本資料で確認したのは、この原稿と、それが依存する2本の原稿の序文と概略だけです。いずれも査読前です。
@@ -4990,13 +5837,13 @@ $d_0=1$、$d_1=0$、$d_2=1$ で、$w\ge3$ のとき
 \begin{note}[同じ系統で主張されているほかの結果]
 公開元の履歴（2026年12月12日の項）には、超越数の系統として、Schanuel 予想のほかに次の原稿が挙がっています。いずれも査読前で、本資料では題名と位置づけだけを記します。
 \begin{itemize}
-  \item $p$ 進 Schanuel 予想、および Leopoldt の予想と、Gross と Kuz'min の予想（数体の単数の $p$ 進対数に関する予想）
-  \item アーベル多様体の Mumford と Tate の予想
+  \item $p$ 進 Schanuel 予想、および Leopoldt の予想と、Gross と Kuz'min の予想（数体の単数の $p$ 進対数に関する予想）。Monodromy の原稿の序文によれば、有限素点での高さの検査と、根の取り替えの大きさを測る補題が、この証明に使われます。
+  \item アーベル多様体の Mumford と Tate の予想。同じ序文によれば、ガロア群の像の軌道についての評価（Monodromy の原稿の定理6.1）が使われます。\ref{sub:schmean}節で見た「動かした行が全体を張るか」を、定量的に判定する評価です。
 \end{itemize}
 \end{note}
 
 % =====================================================================
-\chapopener{PART II\quad 応用編}{16}{第 16 章}{ビール予想への応用（紹介）}{冪の和と共通の素因数}{冪どうしの和がまた冪になるとき、共通の素因数は必ずあるでしょうか。テンソルがどこで働くとされているのかを確かめます。}{6}{16.1\quad 予想の内容\par 16.2\quad abc予想から見えること\par 16.3\quad 原稿が述べる証明の筋書き\par 16.4\quad テンソル幾何はどこに効くのか\par 16.5\quad 冪の多い数\par 16.6\quad 確かさについて}
+\chapopener{PART II\quad 応用編}{16}{第 16 章}{ビール予想への応用（紹介）}{冪の和と共通の素因数}{冪どうしの和がまた冪になるとき、共通の素因数は必ずあるでしょうか。テンソルがどこで働くとされているのかを確かめます。}{6}{16.1\quad 予想の内容\par 16.2\quad abc予想から見えること\par 16.3\quad 原稿が述べる証明の筋書き\par 16.4\quad テンソル幾何はどこに効くのか\par 16.5\quad 多冪数\par 16.6\quad 確かさについて}
 \section{ビール予想への応用（紹介）：冪の和と共通の素因数}\label{sec:beal}
 \whereami{10}{$x^i+y^j=z^k$ が成り立つとき、$x,y,z$ のあいだに何が起こるでしょうか。}
 2026年12月14日、原論文の公開元に4本の原稿が追加されました。数論的テンソル幾何をさらに発展させて、\kw{ビール予想}などを証明したと主張するものです。この章では、予想の内容と、原稿が述べている証明の筋書きを紹介します。本資料で確認したのは、4本の原稿の序文と概要だけです。どの原稿も査読前で、独立した検証は終わっていません。
@@ -5072,12 +5919,28 @@ $1+2=3$ の両辺に $3^3$ を掛けると $3^3+2\cdot3^3=3^4$ です。左辺�
 \textbf{(2)}\quad $q=2$、$d_1=1$、$d_2=2$ です。$p=2$ では $|1|_2+|2|_2=1+\frac12=\frac32$ なので、項は $\log\frac2{3/2}=\log\frac43\approx0.288$ です。ほかの素数では $|1|_p+|2|_p=2$ で、項は $\log1=0$ です。左辺は約 $0.288$、右辺は $\log\sqrt{1^2+2^2}=\log\sqrt5\approx0.805$ で、不等式は成り立っています。\qedbox
 3方向以上のテンソルには、単因子にあたるものがありません。そこで原稿は、添字を平面の点に置いて「値」を測るという数論的テンソル幾何の方法を使い、「幾何的な値」と、素数ごとの「局所的な値」を、すべての素数で同時に比べる定理を主張します。本資料の言葉で言えば、鉄則\ref{rule:integer}（0でない整数は、ふつうの大きさと割り切れ方の両方で同時には小さくなれない）を、すべての素数とテンソルに広げたものです。\ref{sec:adelic}章の積公式の発展にあたります。
 
-\subsection{冪の多い数}
-同じ日に公開されたもう1本の原稿は、次の予想を扱います。どの素因数も2回以上含む正の整数を、\kw{冪の多い数}（powerful number）といいます。$8=2^3$ と $9=3^2$ のように、冪の多い数が2つ連続することはあります。$288=2^5\cdot3^2$ と $289=17^2$ もそうです。
+\begin{keypoint}
+\textbf{この章での数論的テンソル幾何の使われ方}
+\begin{itemize}
+  \item \textbf{言い換え}\quad 「どの素因数も3回以上含む」という条件を、素数ごとの「値の落ち方」が大きい、という条件に読み替えます。
+  \item \textbf{当てる定理}\quad 同時アデール比較。行列の単因子の不等式のテンソル版で、すべての素数での落ち方を同時に合計し、高さと比べます。そこから、射影直線上の高さの不等式が導かれます。
+  \item \textbf{衝突するもの}\quad 3つの項すべてが冪であることによる大きな落ち方の合計と、和 $A=B+C$ の大きさ。合計が高さを超えないためには、最大の項が $2^{57}$ 未満でなければなりません。
+  \item \textbf{そのあと}\quad 上界の範囲を計算機で調べます。テンソルの理論は「無限個の可能性を有限個に減らす」ところで働きます。
+\end{itemize}
+\end{keypoint}
+
+\subsection{多冪数}
+同じ日に公開されたもう1本の原稿は、次の予想を扱います。どの素因数も2回以上含む正の整数を、\kw{多冪数}（powerful number）といいます。$8=2^3$ と $9=3^2$ のように、多冪数が2つ連続することはあります。$288=2^5\cdot3^2$ と $289=17^2$ もそうです。
 \begin{note}[Erd\H{o}s、Mollin、Walsh の予想]
-冪の多い数が3つ連続することはありません。
+多冪数が3つ連続することはありません。
 \end{note}
-原稿は、この予想を証明したと主張しています。さらに、冪の多い3つの数 $n-d,\ n,\ n+d$ が等間隔に並ぶなら $d\ge3$ で、間隔 $d$ は $n$ に応じて大きくなければならない、という評価も述べています。
+原稿は、この予想を証明したと主張しています。さらに、3つの多冪数 $n-d,\ n,\ n+d$ が等間隔に並ぶなら $d\ge3$ で、間隔 $d$ は $n$ に応じて大きくなければならない、という評価も述べています。
+
+\textbf{数論的テンソル幾何はどう使われるか}\quad 証明の骨組みは次のとおりです。$x=n/d$ とおくと、3つの数の割り切れ方は、$x$ が $0$、$1$、$-1$ に $p$ 進的にどれだけ近いかで表せます。その近さの「測定」を平面に置いたテンソルで表し、アデール的比較定理を測定用に作り直した「窓の積公式」を当てます。素数ごとに得られる情報の合計が高さを超えられないことから、$n$ の大きさに上限が出て、残りは計算機による有限の探索になります。定義と数値例を含むくわしい説明は、付録\ref{sec:appD}にあります。
+\begin{keypoint}
+ここでも構図は同じです。「素数ごとに得られる情報の合計」が「高さ」を超えられない、という積公式のテンソル版が上界を与えます。多冪数は、素数ごとに得られる情報が多いので、大きくなりすぎると上界に反します。テンソルを使う理由は、中央の数と両隣とで\textbf{別の測り方}をし、それを合算するためです。
+\end{keypoint}
+
 
 \subsection{確かさについて}
 \begin{note}[この節の主張の位置づけ]
@@ -5834,7 +6697,7 @@ OpenAI 名義の公開資料（2026年12月15日参照）。下の題名から�
 \item 独立に書かれた入門ノート：\href{https://perelmanai.github.io/atg/book.pdf}{An Undergraduate Introduction: Arithmetic Tensor Geometry Done Right}（著者名はハンドル名のみ、約100ページ、査読なし）。学部生向けに、初等的な部分は証明し、原稿から引用した結果は色分けして区別しています。本資料の命題\ref{prop:ltree}（木で配る）と系\ref{cor:lcross}（切断を横切る共有添字の公式）は、このノートでも基本の道具として扱われています。
 \end{itemize}
 \subsection*{関連研究の文献}\label{idxrefs}
-発展編（\ref{sec:comp}章と\ref{sec:wide}章）と、応用編の補足で触れた資料です。「計算量」「数論」「ビール予想と冪の多い数」「多重ゼータ値」の項目は OpenAI 名義の公開資料で、査読前です。
+発展編（\ref{sec:comp}章と\ref{sec:wide}章）と、応用編の補足で触れた資料です。「計算量」「数論」「ビール予想と多冪数」「多重ゼータ値」の項目は OpenAI 名義の公開資料で、査読前です。
 \begin{itemize}
 \item 計算量：\href{https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}{The matrix multiplication exponent is nine fourths}、\href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026}{The logarithmic exponent of finite Fourier transforms}、\href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026}{The logarithmic exponent of integer multiplication on tapes}（いずれも11月24日版）。
 \item 数論：\href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{The extended Riemann hypothesis for Dedekind zeta functions}、\href{https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026}{The abc conjecture}、\href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{Vojta's conjecture and strong Bombieri-Lang}、\href{https://github.com/openai/math/tree/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026}{Effective Zilber-Pink for mixed Shimura varieties}（いずれも12月11日版）。
@@ -5844,7 +6707,804 @@ OpenAI 名義の公開資料（2026年12月15日参照）。下の題名から�
 \item テンソル分解の概説：Kolda, Bader（2009年）Tensor Decompositions and Applications.
 \item GPU内のデータ移動：Dao ほか（2022年）FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.
 \item 素数定理と誤差の式：Wolfram MathWorld, Prime Number Theorem.
-\item ビール予想と冪の多い数（2026年12月14日公開、査読前）：\href{https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}{Beal's conjecture and primes of order three} ／ \href{https://github.com/openai/math/tree/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026}{The Erd\H{o}s-Mollin-Walsh conjecture and gaps in powerful progressions} ／ \href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry} ／ \href{https://github.com/openai/math/tree/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}{Absolute spectral height inequalities on the projective line}
+\item ビール予想と多冪数（2026年12月14日公開、査読前）：\href{https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}{Beal's conjecture and primes of order three} ／ \href{https://github.com/openai/math/tree/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026}{The Erd\H{o}s-Mollin-Walsh conjecture and gaps in powerful progressions} ／ \href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry} ／ \href{https://github.com/openai/math/tree/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}{Absolute spectral height inequalities on the projective line}
 \item 多重ゼータ値（2026年12月公開、査読前）：\href{https://github.com/openai/math/tree/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026}{Algebraic independence of odd zeta values} ／ \href{https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}{Monodromy and algebraic relations among periods}
 \end{itemize}
+
+% =====================================================================
+\clearpage
+\chapopener{APPENDIX\quad 付録}{B}{付録 B}{主定理の証明をたどる（1）}{行列の場合}{主定理と同じ形の定理を、切断を1つ決めた行列について、行列式と割り切れ方だけを使って最後まで証明します。}{4}{}
+\section{主定理の証明をたどる（1）：行列の場合}\label{sec:appB}
+\setcounter{exercise}{0}
+\begin{note}[この付録について]
+付録Bと付録Cでは、主定理（二誤差評価、定理\ref{thm:lmain}）の証明を、原稿の順にたどります。付録Bは原稿の2章にあたり、\textbf{証明がこの付録の中で完結}します。原稿の残りの部分（3章から15章）は、付録Cで要約します。原稿は査読前です。
+\end{note}
+\begin{note}[この付録でできるようになること]\begin{itemize}
+  \item この付録で証明する定理が、主定理とどういう関係にあるかを説明できます。
+  \item 主定理（二誤差評価）の主張を、記号の意味を含めて正確に述べられます。
+  \item 2進付値と、$2^m$ の倍数全体の基本的な性質を使えます。
+  \item 行列式の3つの性質（行についての線形性、小行列式とランクの関係、大きさの上界）を説明できます。
+  \item 共有添字の積を切断で行列にしたとき、どんな形になるかを説明できます。
+  \item 行列の場合の二誤差評価（原論文 定理2.1）を、自分で証明できます。
+  \item この定理だけでは主定理に届かない理由を、例で説明できます。
+\end{itemize}\end{note}
+\subsection{この付録で証明する定理の立ち位置}\label{sec:vpos}
+\ref{sec:main}章の主定理（定理\ref{thm:lmain}）は、平面に置いたテンソルについての定理でした。この付録では、切断を1つ決めて行列にした場合に、同じ形の定理を\textbf{最後まで証明}します。2種類の誤差（小さい誤差 $L$ と割り切れる誤差 $G$）と二誤差分解 $Y=Z+G+L$ は、\ref{sec:two}章で定義したとおりです。切断と切断ランクは\ref{sec:cut}章のとおりです。この付録と続く付録では、大域的な値を $\mathcal P$ と書きます（本文の $P$ と同じものです）。
+
+\subsubsection{2つの定理を並べる}
+\figVPos
+図\ref{fig:vpos}のとおり、主定理とこの付録の定理は、同じ形の主張です。違いは「何で測るか」です。
+\begin{itemize}
+  \item \textbf{この付録の定理}は、切断を1つ決めて行列にし、そのランクを測ります。「行列版」と呼べますが、対象はテンソルのままです。テンソルを1つの切り口から見た版、というのが正確です。
+  \item \textbf{主定理}は、切断をせずに、テンソルそのものを値 $\mathcal P$ で測ります。$\mathcal P$ は本文8章の大域的な値で、和の法則を満たします。
+\end{itemize}
+\begin{keypoint}
+2つの定理の関係は、次の3点にまとめられます。
+\begin{enumerate}
+  \item \textbf{点が2つだけの場合}は、テンソルがそのまま行列です。このときは、この付録の定理が主定理に直接対応します。
+  \item \textbf{この付録の定理は、主定理の特別な場合ではありません。}別の方法で証明され、不等式もより具体的な形をしています。
+  \item \textbf{この付録の定理をすべての切断に使っても、主定理は出ません。}和の法則が足りないためです（\ref{sec:vwhy}節）。主定理の証明は、この付録の定理の\textbf{考え方}を、切断を使わない形に作り直すことで得られます。
+\end{enumerate}
+\end{keypoint}
+つまりこの付録は、主定理の証明でいちばん大事な考え方を、いちばん見やすい場面で学ぶためのものです。その考え方とは、「割り切れ方で下から、大きさで上から挟む」です。
+
+\subsection{主定理の証明の地図}\label{sec:vmain}
+主定理の主張は、定理\ref{thm:lmain}のとおりです。ここでは、その証明がどう組み立てられているかを見ます。
+\figVMap
+原稿の証明は、4つの部分からなります（図\ref{fig:vmap}）。
+\begin{enumerate}
+  \item \textbf{行列の場合（原稿2章）}\quad 切断を1つ決めて行列にし、そのランクが2種類の誤差でどこまで下がりうるかを評価します。この付録の主題です。
+  \item \textbf{スペクトル汎関数と距離（原稿3章、4章）}\quad 先行する原稿「Euclidean geometry in the asymptotic spectrum of tensors」の結果を呼び出します。本文の6章から8章にあたり、和の法則を与えます。
+  \item \textbf{2つの誤差を許す比較（原稿5章から8章）}\quad テンソルどうしの比べ方を、2種類の誤差を許すものに取り替えます。コピーを格子状に並べて境界に縮める議論で、下界を出します。
+  \item \textbf{平坦な空間の存在（原稿9章から15章）}\quad 3で使う値の体系が実際に存在することを、次元についての帰納法で示します。原稿の4割ほどを占めます。
+\end{enumerate}
+2から4は、付録Cで要約します。
+
+% =====================================================================
+\subsection{数論の準備：2で何回割り切れるか}\label{sec:vtwo}
+\begin{naze}{割り切れ方を測る}
+主定理の誤差 $G$ は「$2^q$ の倍数」という条件で縛られています。大きさではなく、割り切れ方の条件です。この条件から何が言えるかを、最初に整理します。使うのは、中学校で学ぶ素因数分解だけです。
+\end{naze}
+\begin{definition}{2進付値と2進有理数}{vval}
+0でない有理数 $x$ は、奇数 $u,v$ と整数 $m$ を使って $x=2^m\cdot\dfrac uv$ とただ1通りに書けます。この $m$ を $v_2(x)$ と書き、$x$ の\kw{2進付値}といいます。$v_2(0)=+\infty$ と約束します。
+
+整数 $m$ に対して、$2^m$ の整数倍の全体を $2^m\ZZ$ と書きます。$m\ge0$ なら $2^m$ の倍数である整数の全体、$m<0$ なら分母が $2^{-m}$ を割る分数の全体です。ある $m$ について $2^m\ZZ$ に入る数を\kw{2進有理数}といいます。
+\end{definition}
+たとえば $v_2(12)=2$、$v_2(7)=0$、$v_2\bigl(\frac38\bigr)=-3$ です。$\frac38$ は $2^{-3}\ZZ$ の元で、$12$ は $2^2\ZZ$ の元です。1から12までの整数では、次のようになります。
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|cccccccccccc}
+$n$ & 1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+$v_2(n)$ & 0&1&0&2&0&1&0&3&0&1&0&2
+\end{tabular}
+\end{center}
+$2^m\ZZ$ は、数直線の上に幅 $2^m$ で並んだ目盛りだと思うとわかりやすくなります（図\ref{fig:vgrid}）。$m$ が大きいほど目盛りは粗く、$m$ が負なら目盛りは細かくなります。
+\figVGrid
+\begin{proposition}{$2^m\ZZ$ の基本性質}{vbasic}
+$m,m'$ を整数とします。
+\begin{enumerate}
+  \item $x,y\in2^m\ZZ$ なら、$x+y$ も $x-y$ も $2^m\ZZ$ の元です。
+  \item $x\in2^m\ZZ$、$y\in2^{m'}\ZZ$ なら、$xy\in2^{m+m'}\ZZ$ です。
+  \item $m\le m'$ なら $2^{m'}\ZZ\subseteq2^m\ZZ$ です。
+  \item \textbf{0でない元は小さくなれない}\quad $x\in2^m\ZZ$ で $x\ne0$ なら、$|x|\ge2^m$ です。
+\end{enumerate}
+\end{proposition}
+\shoumei \step{整数倍として書く} $x=2^ma$、$y=2^mc$（$a,c$ は整数）と書くと、$x\pm y=2^m(a\pm c)$ です。これが (1) です。$y=2^{m'}c$ なら $xy=2^{m+m'}ac$ で、これが (2) です。
+
+\step{べきを取り替える} $m\le m'$ なら $2^{m'}c=2^m\cdot2^{m'-m}c$ で、$2^{m'-m}c$ は整数です。これが (3) です。
+
+\step{0でない整数の絶対値は1以上} $x=2^ma$ で $x\ne0$ なら $a\ne0$ です。$a$ は整数なので $|a|\ge1$、よって $|x|=2^m|a|\ge2^m$ です。これが (4) です。\qedbox
+\begin{keypoint}
+(4) が、この付録全体の出発点です。「たくさん割り切れる数は、0でない限り大きい」という事実です。大きさについての情報（上界）と、割り切れ方についての情報（下界）がぶつかると、矛盾が出ます。数論で「整数は0でなければ絶対値が1以上」を使う論法の、2進版にあたります。
+\end{keypoint}
+\begin{example}{割り切れ方と大きさがぶつかる}{vclash}
+ある数 $x$ が $2^5\ZZ$ の元で、$|x|\le20$ だとわかっているとします。$x$ は何でしょうか。
+\end{example}
+\kaitou $x\ne0$ なら命題\ref{prop:vbasic}(4) から $|x|\ge32$ で、$|x|\le20$ に反します。よって $x=0$ です。\qedbox
+
+% =====================================================================
+\subsection{線形代数の準備：行列式の3つの性質}\label{sec:vdet}
+行列の基本（積、ランク、行列式の定義）は、本文2章と3章の範囲です。ここでは、証明で使う3つの性質をまとめます。
+\begin{note}[行列式とランクの復習]
+2次の行列では $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$ です。その絶対値は、2つの行ベクトル $(a,b)$ と $(c,d)$ が作る平行四辺形の面積です。3次以上でも、行列式の絶対値は行ベクトルが作る図形の体積です。
+
+行列の\kw{ランク}は、一次独立な行の最大の本数です。たとえば $\begin{pmatrix}1&2\\2&4\end{pmatrix}$ は、2行目が1行目の2倍なのでランク1で、行列式は $1\cdot4-2\cdot2=0$ です。正方行列では、「行列式が0でない」ことと「ランクが行の数に等しい」ことは同じです。
+\end{note}$s$ 行 $s$ 列の行列 $M$ の行を $m_1,\dots,m_s$ と書き、$\det M=\det(m_1,\dots,m_s)$ と書きます。
+
+\subsubsection{行についての線形性}
+\begin{proposition}{行列式は各行について線形}{vmulti}
+\begin{enumerate}
+  \item ある行が2つのベクトルの和 $m_i=z_i+g_i$ なら、$\det(\dots,z_i+g_i,\dots)=\det(\dots,z_i,\dots)+\det(\dots,g_i,\dots)$ です。
+  \item ある行を $c$ 倍すると、行列式は $c$ 倍になります。
+  \item 行が一次従属なら、行列式は0です。
+\end{enumerate}
+\end{proposition}
+これらは行列式の定義から直接出る性質で、線形代数の教科書にあります。2次の場合に (1) を確かめると、
+\[
+  \det\begin{pmatrix}a+a'&b+b'\\c&d\end{pmatrix}=(a+a')d-(b+b')c=(ad-bc)+(a'd-b'c)
+\]
+で、たしかに2つの行列式の和です。(1) をすべての行に使うと、次が得られます。
+\begin{corollary}{2つの行列の和の行列式}{vexpand}
+$s$ 次の正方行列 $Z,G$ について、$\det(Z+G)$ は $2^s$ 個の行列式の和です。それぞれの項は、各行を $Z$ と $G$ のどちらから取るかを決めて作った行列の行列式です。
+\end{corollary}
+\begin{example}{2次の場合}{vexp2}
+$s=2$ のとき、$\det(Z+G)$ を展開してみましょう。
+\end{example}
+\kaitou $Z$ の行を $z_1,z_2$、$G$ の行を $g_1,g_2$ とすると、
+\[
+  \det(z_1+g_1,\;z_2+g_2)=\det(z_1,z_2)+\det(z_1,g_2)+\det(g_1,z_2)+\det(g_1,g_2)
+\]
+です。$Z$ から取る行の本数は、順に2本、1本、1本、0本です。\qedbox
+
+\subsubsection{小行列式とランク}
+行列からいくつかの行と同じ数の列を選んで作った正方行列の行列式を、\kw{小行列式}といいます。選んだ行の数を、その小行列式の次数といいます。
+\begin{proposition}{ランクと小行列式}{vminor}
+\begin{enumerate}
+  \item 行列のランクが $s$ なら、0でない $s$ 次の小行列式があります。
+  \item 行列のランクが $R$ なら、その行列からどのように $R+1$ 本以上の行を選んでも、一次従属です。行と列を選んで作った小さい行列でも同じです。
+\end{enumerate}
+\end{proposition}
+\shoumei \step{0でない小行列式を見つける} ランクが $s$ なら、一次独立な $s$ 本の行が選べます。その $s$ 本で作った行列のランクは $s$ なので、一次独立な $s$ 本の列が選べます。こうして選んだ $s$ 次の正方行列はランクが $s$ で、行列式は0ではありません。
+
+\step{多すぎる行は従属} ランクは一次独立な行の最大数なので、$R+1$ 本以上は一次従属です。列を一部だけ選んでも、もとの行のあいだの関係式はそのまま成り立ちます。\qedbox
+
+\subsubsection{行列式の大きさの上界}
+行列 $M$ の成分の2乗の和の平方根を $\|M\|_F$ と書き、\kw{フロベニウスノルム}といいます。行列の「大きさ」を1つの数で表すものです。たとえば $M=\begin{pmatrix}1&2\\2&0\end{pmatrix}$ なら $\|M\|_F=\sqrt{1+4+4+0}=3$ です。行ベクトル $m_i$ の長さを $\|m_i\|$ と書くと、$\|M\|_F^2=\sum_i\|m_i\|^2$ です。
+
+次の命題は、「成分が小さい行列は、行列式も小さい」ことを式にしたものです（図\ref{fig:varea}）。
+\figVArea
+\begin{proposition}{アダマールの不等式と、その帰結}{vhad}
+$s$ 次の実正方行列 $M$ について、次が成り立ちます。
+\begin{enumerate}
+  \item $|\det M|\le\|m_1\|\,\|m_2\|\cdots\|m_s\|$
+  \item $|\det M|\le\Bigl(\dfrac{\|M\|_F}{\sqrt s}\Bigr)^{s}$
+\end{enumerate}
+\end{proposition}
+\begin{example}{上界を確かめる}{vhadex}
+$M=\begin{pmatrix}1&2\\2&0\end{pmatrix}$ について、命題\ref{prop:vhad}の2つの不等式を確かめてみましょう。
+\end{example}
+\kaitou $\det M=1\cdot0-2\cdot2=-4$ で、絶対値は4です。行の長さは $\sqrt5$ と $2$ なので、(1) の右辺は $2\sqrt5\approx4.47$ です。$\|M\|_F=3$、$s=2$ なので、(2) の右辺は $(3/\sqrt2)^2=4.5$ です。どちらも4以上です。\qedbox
+証明は次のとおりです。初めて読むときは、結果だけ認めて先へ進んでかまいません。
+
+\shoumei \step{行を直交させる} $m_2$ から $m_1$ 方向の成分を引き、$m_3$ から $m_1,m_2$ の張る平面への射影を引き、と順に続けます（グラム・シュミットの直交化）。ある行にほかの行の定数倍を足しても行列式は変わりません。こうして得た行 $m_1',\dots,m_s'$ は互いに直交し、射影を引いただけなので $\|m_i'\|\le\|m_i\|$ です。
+
+\step{直交する行の行列式は長さの積} 行が互いに直交する行列 $M'$ では、$M'{M'}^{\mathsf T}$ は対角成分が $\|m_i'\|^2$ の対角行列です。よって $(\det M')^2=\prod_i\|m_i'\|^2$ です。合わせて $|\det M|=\prod_i\|m_i'\|\le\prod_i\|m_i\|$ で、これが (1) です。
+
+\step{相加平均と相乗平均} $s$ 個の正の数 $\|m_i\|^2$ について、相乗平均は相加平均以下です。
+\[
+  \Bigl(\prod_i\|m_i\|^2\Bigr)^{1/s}\le\frac1s\sum_i\|m_i\|^2=\frac{\|M\|_F^2}s .
+\]
+両辺を $s/2$ 乗して (1) と合わせると (2) です。\qedbox
+最後に、ノルムについての2つの事実を確認します。(2) に出てくる\kw{正規直交基底}とは、長さが1で互いに直交するベクトルの組で、どのベクトルもその組の一次結合で書けるもののことです。$\RR^2$ なら $(1,0),(0,1)$ がそうですし、これを回転させた $\frac1{\sqrt2}(1,1),\frac1{\sqrt2}(1,-1)$ もそうです。(2) は、「行列の大きさは、どの正規直交基底で測っても同じ」という主張です。
+\begin{proposition}{フロベニウスノルムの性質}{vfrob}
+\begin{enumerate}
+  \item $\|A+B\|_F\le\|A\|_F+\|B\|_F$ です。
+  \item $r$ 次の正方行列 $E$ と、$\RR^r$ の正規直交基底 $u_1,\dots,u_r$ について、$\|E\|_F^2=\sum_{i=1}^r\|Eu_i\|^2$ です。
+\end{enumerate}
+\end{proposition}
+\shoumei \step{三角不等式} 行列の成分を1列に並べたベクトルと見れば、$\|\cdot\|_F$ はふつうの長さです。(1) はベクトルの長さの三角不等式です。
+
+\step{基底を取り替えても変わらない} $u_i$ を列に並べた行列 $U$ は直交行列で、$Eu_i$ は $EU$ の第 $i$ 列です。よって右辺は $\|EU\|_F^2$ です。$EU$ の各行は、$E$ の行に直交行列を掛けたもので、長さが変わりません。行の長さの2乗を足すと $\|EU\|_F^2=\|E\|_F^2$ です。\qedbox
+
+% =====================================================================
+\subsection{共有添字の積を行列にする}\label{sec:vflat}
+\begin{definition}{切断と平坦化}{vcut}
+$S$ を空でない2つの集合 $S_1,S_2$ に分けることを\kw{切断}といいます。$S_1$ に属する点の添字をまとめて行の番号、$S_2$ に属する点の添字をまとめて列の番号とすると、テンソルは行列になります。これを\kw{平坦化}といい、そのランクが切断ランクです（本文5章）。
+\end{definition}
+いちばん簡単な例は、点が2つの場合です。$Y=D_{\{x,y\}}(d)$ は、$x$ の添字と $y$ の添字が一致するとき1、そうでないとき0なので、$d$ 次の単位行列 $I_d$ そのものです。切断は $\{x\}\mid\{y\}$ の1つだけで、ランクは $d$ です。点が増えても、同じ形が繰り返し現れます。
+\begin{proposition}{共有添字の積の平坦化（原論文 2章の冒頭）}{vblock}
+$Y=\bigotimes_\nu D_{I_\nu}(d_\nu)$ とし、切断 $S_1,S_2$ を決めます。切断をまたぐ添字（$I_\nu$ が $S_1$ と $S_2$ の両方と交わるもの）の大きさの積を $r$ とします。$Y$ の平坦化は、0だけの行と列を除くと、単位行列 $I_r$ をいくつか並べた形になります。くわしくは次のとおりです。
+\begin{enumerate}
+  \item 残った行は「$S_1$ の内側の添字の値」と「またぐ添字の値」の組で、残った列は「$S_2$ の内側の添字の値」と「またぐ添字の値」の組で番号づけられます。
+  \item 内側の値の組を1つ決めるごとに、$I_r$ のブロックが1つあります。ブロックどうしは成分を共有しません。
+  \item 平坦化のランクは $r$ で、$\|Y\|_F^2=r\times(\text{ブロックの個数})$ です。
+\end{enumerate}
+\end{proposition}
+\shoumei \step{0でない成分の条件} $Y$ の成分は0か1です。1になるのは、どの共有添字についても、それを使う点の値がすべて一致するときです。片側の中ですでに値が食い違う行や列は、0だけなので除きます。
+
+\step{ブロックは単位行列} 残った行と列について、成分が1になるのは、またぐ添字の値が行と列で一致するときです。内側の値は成分に影響しません。よって、内側の値の組ごとに $I_r$ が現れます。
+
+\step{ランクとノルム} どのブロックも同じ $I_r$ なので、平坦化は「成分がすべて1の行列」と $I_r$ のテンソル積です。前者のランクは1なので、全体のランクは $r$ です。1の個数は $r$ とブロックの個数の積で、成分が0か1なので、それが $\|Y\|_F^2$ です。\qedbox
+\begin{example}{3点の場合}{vflat}
+3点 $x,y,z$ の上で $Y=D_{\{x,y\}}(2)\otimes D_{\{y,z\}}(3)$ とします。切断 $S_1=\{x\}$、$S_2=\{y,z\}$ での平坦化を求めてみましょう。
+\end{example}
+\kaitou 成分は $Y_{i,(i',k),k'}$ で、$i=i'$ かつ $k=k'$ のとき1です。$i,i'$ は2通り、$k,k'$ は3通りです。行は $x$ の添字 $i$ で2本です。列は $(i',k,k')$ で18本ありますが、$k\ne k'$ の列は0だけなので除き、$(i',k)$ の6本が残ります。切断をまたぐのは $\{x,y\}$ の添字だけで、$r=2$ です。$S_2$ の内側の添字 $k$ の値ごとに $I_2$ が1つ現れ、平坦化は $I_2$ を3つ横に並べた2行6列の行列です（図\ref{fig:vflat}）。ランクは2で、$\|Y\|_F^2=6$ です。\qedbox
+\figVFlat
+
+% =====================================================================
+\subsection{行列の場合の二誤差評価}\label{sec:vthm}
+\subsubsection{定理の主張}
+\begin{theorem}{ノルムの誤差と割り切れる誤差のもとでのランク（原論文 定理2.1、査読前）}{vrank}
+$Y$ を共有添字の積とし、
+\[
+  Y=Z+G+E,\qquad Z\text{ の成分は }2^{-b}\ZZ\text{ の元},\quad G\text{ の成分は }2^q\ZZ\text{ の元},\quad\|E\|_F\le\epsilon\|Y\|_F
+\]
+とします。$b\ge0$、$q\ge1$ は整数、$0\le\epsilon<1$ です。切断を1つ決め、$Y$ の平坦化のランクを $r$、$Z$ の平坦化のランクを $R$ とします。このとき
+\[
+  R\ \ge\ (1-\epsilon^2)\,r\cdot\frac{q-\log_2\bigl(1+\epsilon/\sqrt{1-\epsilon^2}\bigr)}{q+b}
+\]
+が成り立ちます。
+\end{theorem}
+ここでは小さい誤差を $E$ と書いています（主定理の $L$ にあたります）。右辺は3つの因子の積です。
+\begin{itemize}
+  \item $(1-\epsilon^2)$：小さい誤差がランクを直接削る分です。
+  \item $r$：もとのランクです。
+  \item 分数：分母の桁数 $b$ と割り切れる桁数 $q$ の比で決まる分です。$\epsilon=0$ なら $\dfrac q{q+b}=1-\beta$ で、主定理の $\beta$ が現れます。
+\end{itemize}
+\begin{example}{数値を入れてみる}{vnum}
+$r=100$ として、(1) $\epsilon=0$、$b=0$、$q=1$、(2) $\epsilon=0$、$b=5$、$q=45$、(3) $\epsilon=0.1$、$b=0$、$q=20$ の3つの場合に、下界を計算してみましょう。
+\end{example}
+\kaitou (1) $R\ge100\cdot\frac11=100$ です。成分が整数で、2を法として $Y$ と等しければ、切断ランクはまったく下がりません。
+
+(2) $R\ge100\cdot\frac{45}{50}=90$ です。分母を $2^5$ まで許すと、1割までは下がる余地が残ります。
+
+(3) $1-\epsilon^2=0.99$、$\epsilon/\sqrt{1-\epsilon^2}\approx0.1005$、$\log_2(1.1005)\approx0.138$ なので、$R\ge99\cdot\frac{20-0.138}{20}\approx98.3$ です。$R$ は整数なので $R\ge99$ です。\qedbox
+
+\subsubsection{まず、いちばん簡単な場合で考える}
+証明の考え方は、小さな例でほとんど見えます。
+\begin{example}{$I_2$ をランク1で近似できるか}{vtoyproof}
+$Y=I_2$、$b=0$、$q=3$、$E=0$ とします。つまり、成分が整数の行列 $Z$ で、$I_2-Z$ の成分がすべて8の倍数であるものを考えます。$Z$ のランクを1にできるでしょうか。
+\end{example}
+\kaitou できません。$Z$ のランクが1だと仮定して、$G=I_2-Z$ とおきます。$\det(Z+G)=\det I_2=1$ です。一方、例題\ref{ex:vexp2}のように4つの項に展開すると、次のようになります。
+\begin{itemize}
+  \item $\det(z_1,z_2)=0$ です。$Z$ のランクが1なので、2本の行は一次従属です。
+  \item $\det(z_1,g_2)$ と $\det(g_1,z_2)$ は8の倍数です。$G$ の行から8をくくり出せます。
+  \item $\det(g_1,g_2)$ は64の倍数です。
+\end{itemize}
+合計は8の倍数です。ところが合計は1のはずで、1は8の倍数ではありません。矛盾です。\qedbox
+この例では、行列式が「8の倍数で、0でない」ことと「1である」ことがぶつかりました。一般の場合も同じです。違いは、分母があること、小さい誤差があること、行列が大きいことの3点で、それぞれに1つずつ道具を当てます。
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|l}
+\kw{一般の場合に増えるもの}&\kw{使う道具}\\\hline
+$Z$ の成分に分母 $2^b$ がある & $2^m\ZZ$ の性質（命題\ref{prop:vbasic}）\\
+小さい誤差 $E$ があり、行列式が1とは限らない & 行列式の大きさの上界（命題\ref{prop:vhad}）\\
+行列が大きく、単位行列がたくさん並んでいる & 誤差の小さいブロックを1つ選ぶ（命題\ref{prop:vblock}）
+\end{tabular}
+\end{center}
+
+\subsubsection{証明}
+証明は、次の順に進みます。図\ref{fig:vsqueeze}が全体の構図です。
+\begin{enumerate}
+  \item 単位行列のブロックのうち、誤差が小さいものを1つ選びます。
+  \item そのブロックで、$Z+G$ のランク $s$ が大きいことを示します。
+  \item 0でない $s$ 次の小行列式 $D$ をとり、割り切れ方から下界を出します。
+  \item 同じ $D$ に、大きさから上界を出します。
+  \item 2つを比べて、$R$ の下界を得ます。
+\end{enumerate}
+\figVSqueeze
+\shoumei \step{誤差の小さいブロックを選ぶ} 命題\ref{prop:vblock}から、$Y$ の平坦化は $I_r$ のブロックを $N$ 個並べたもので、$\|Y\|_F^2=rN$ です。$E$ の平坦化をそれぞれのブロックの位置に制限したものを $E_1,\dots,E_N$ とします。ブロックは成分を共有しないので、
+\[
+  \sum_{k=1}^N\|E_k\|_F^2\le\|E\|_F^2\le\epsilon^2rN
+\]
+です。$N$ 個の平均が $\epsilon^2r$ 以下なので、$\|E_k\|_F^2\le\epsilon^2r$ となるブロックが少なくとも1つあります。それを選び、そこでの $E,Z,G$ の制限を $E_0,Z_0,G_0$ と書きます。どれも $r$ 次の正方行列で、
+\[
+  B:=Z_0+G_0=I_r-E_0,\qquad\|E_0\|_F^2\le\epsilon^2r
+\]
+です。
+
+\step{$B$ のランクは大きい} $B$ のランクを $s$ とします。$Bv=0$ となるベクトル $v$ の全体を $B$ の\kw{核}といいます。核の次元は $r-s$ です（行列の列の数からランクを引いたものが核の次元になる、という線形代数の基本定理です）。核の元 $v$ については $E_0v=v-Bv=v$ です。核の正規直交基底 $u_1,\dots,u_{r-s}$ をとり、これを $\RR^r$ の正規直交基底 $u_1,\dots,u_r$ に延ばします。命題\ref{prop:vfrob}(2) から
+\[
+  \epsilon^2r\ \ge\ \|E_0\|_F^2=\sum_{i=1}^r\|E_0u_i\|^2\ \ge\ \sum_{i=1}^{r-s}\|u_i\|^2=r-s
+\]
+です。よって
+\[
+  s\ \ge\ (1-\epsilon^2)\,r>0 .
+\]
+言葉で言えば、こうです。$B$ がつぶすベクトル（核の元）は、$E_0$ ではそのまま残ります。つぶす方向が多いほど $E_0$ は大きくなければなりません。$E_0$ は小さいので、つぶす方向は少なく、ランクは大きいままです。
+
+\step{$R>s$ の場合はすぐ終わる} $R>s$ なら、$R>s\ge(1-\epsilon^2)r$ です。定理の右辺の分数は $\dfrac q{q+b}$ 以下で、これは1以下なので、主張が成り立ちます。以下、$R\le s$ とします。
+
+\step{下界：割り切れ方から} 命題\ref{prop:vminor}(1) から、$B$ には0でない $s$ 次の小行列式 $D$ があります。その行と列で $Z_0,G_0$ から切り出した $s$ 次の行列を $Z',G'$ とすると、$D=\det(Z'+G')$ です。系\ref{cor:vexpand}でこれを $2^s$ 個の項に展開し、$Z'$ から $j$ 本、$G'$ から $s-j$ 本の行を取った項を考えます。
+\begin{itemize}
+  \item $j>R$ の項は0です。$Z'$ は $Z$ の平坦化の一部なので、命題\ref{prop:vminor}(2) から $R+1$ 本以上の行は一次従属で、命題\ref{prop:vmulti}(3) が使えます。
+  \item $j\le R$ の項は $2^{q(s-j)-bj}\ZZ$ の元です。$Z'$ から取った各行の成分は $2^{-b}\ZZ$ の元なので、各行から $2^{-b}$ をくくり出せます。$G'$ から取った各行からは $2^q$ をくくり出せます。残る行列は成分が整数で、行列式も整数です（命題\ref{prop:vmulti}(2)）。
+\end{itemize}
+指数 $q(s-j)-bj=qs-(q+b)j$ は $j$ が大きいほど小さく、$j\le R$ の範囲では $j=R$ のとき最小です。命題\ref{prop:vbasic}(3) と (1) から、0でない項はすべて、したがってその和 $D$ も、$2^{q(s-R)-bR}\ZZ$ の元です。$D\ne0$ なので、命題\ref{prop:vbasic}(4) から
+\[
+  |D|\ \ge\ 2^{\,q(s-R)-bR} .
+\]
+
+\step{上界：大きさから} $D$ は、$I_r-E_0$ から同じ行と列で切り出した行列 $M=I'-E'$ の行列式でもあります。$I'$ は単位行列の一部で、1の個数は $s$ 以下なので $\|I'\|_F\le\sqrt s$ です。$E'$ は $E_0$ の一部なので $\|E'\|_F\le\epsilon\sqrt r$ です。命題\ref{prop:vfrob}(1) から $\|M\|_F\le\sqrt s+\epsilon\sqrt r$ で、命題\ref{prop:vhad}(2) から
+\[
+  |D|\ \le\ \Bigl(\frac{\sqrt s+\epsilon\sqrt r}{\sqrt s}\Bigr)^{s}=\Bigl(1+\epsilon\sqrt{\frac rs}\Bigr)^{s}
+\]
+です。
+
+\step{2つを比べる} 下界と上界を並べて、2を底とする対数をとります。
+\[
+  q(s-R)-bR\ \le\ s\log_2\Bigl(1+\epsilon\sqrt{\frac rs}\Bigr)
+  \quad\text{すなわち}\quad
+  R\ \ge\ s\cdot\frac{q-\log_2\bigl(1+\epsilon\sqrt{r/s}\bigr)}{q+b} .
+\]
+$s\ge(1-\epsilon^2)r$ から $\sqrt{r/s}\le1/\sqrt{1-\epsilon^2}$ なので、右辺の分子は $c:=q-\log_2\bigl(1+\epsilon/\sqrt{1-\epsilon^2}\bigr)$ 以上です。$c>0$ なら、$s\ge(1-\epsilon^2)r$ をもう一度使って定理の不等式を得ます。$c\le0$ なら定理の右辺は0以下で、$R\ge0$ から主張は明らかです。\qedbox
+\begin{keypoint}
+証明の仕組みを振り返ります。$R$ が小さいとします。すると、行列式の展開で生き残る項は、$G$ の行をたくさん含みます。$G$ の行は $2^q$ で割り切れるので、$D$ は2で何度も割り切れます。0でない数が何度も割り切れるなら、その数は大きいはずです。ところが $D$ は単位行列に近い行列の行列式で、大きくなれません。この2つが両立する範囲で、$R$ の下界が決まります。
+\end{keypoint}
+\begin{example}{展開の様子を小さな例で見る}{vsmall}
+$s=2$、$R=1$、$b=1$、$q=2$ とします。$Z'=\begin{pmatrix}\frac12&\frac12\\[2pt]\frac12&\frac12\end{pmatrix}$、$G'=\begin{pmatrix}4&0\\0&4\end{pmatrix}$ について、$\det(Z'+G')$ がどれだけ2で割り切れるかを確かめてみましょう。
+\end{example}
+\kaitou 例題\ref{ex:vexp2}のとおり4つの項に分けます。$\det(z_1,z_2)=0$（$Z'$ のランクは1）、$\det(z_1,g_2)=\frac12\cdot4-\frac12\cdot0=2$、$\det(g_1,z_2)=4\cdot\frac12-0\cdot\frac12=2$、$\det(g_1,g_2)=16$ です。合計は $20$ で、直接計算した $\det\begin{pmatrix}4.5&0.5\\0.5&4.5\end{pmatrix}=20.25-0.25=20$ と一致します。証明の主張は「$2^{q(s-R)-bR}=2^{2-1}=2$ の倍数」で、たしかに $20$ は2の倍数です。$Z$ の行を1本含む項は $2^{q-b}=2$ の倍数、含まない項は $2^{2q}=16$ の倍数になっています。\qedbox
+
+\subsubsection{誤差が片方だけの場合}
+\begin{corollary}{2を法として等しければ、切断ランクは下がらない}{vmod2}
+$Z$ の成分が整数で、$Y-Z$ の成分がすべて偶数なら、どの切断についても $R\ge r$ です。
+\end{corollary}
+\shoumei \step{定理に当てはめる} $G=Y-Z$、$E=0$、$b=0$、$q=1$、$\epsilon=0$ として定理\ref{thm:vrank}を使うと、$R\ge r\cdot\frac{1-0}{1+0}=r$ です。\qedbox
+これは本文9章で、行列式の偶奇を使って直接証明した命題と同じ主張です。定理\ref{thm:vrank}は、その議論に「分母」と「小さい誤差」を持ち込んだものと言えます。
+\begin{corollary}{小さい誤差だけの場合}{vsmallonly}
+$G=0$ で、$\|Y-Z\|_F\le\epsilon\|Y\|_F$（$0\le\epsilon<1$）なら、どの切断についても $R\ge(1-\epsilon^2)\,r$ です。この場合、$Z$ の成分は任意の実数でかまいません。
+\end{corollary}
+\shoumei \step{証明の前半だけを使う} 定理\ref{thm:vrank}の証明の最初の2段階は、$Z$ や $G$ の成分についての条件を使っていません。$G=0$ なら $B=Z_0$ で、$R\ge\mathrm{rank}\,Z_0=s\ge(1-\epsilon^2)r$ です。\qedbox
+
+% =====================================================================
+\subsection{なぜ、これだけでは主定理に届かないか}\label{sec:vwhy}
+\subsubsection{切断ランクを積分するとコストになる}
+平面の向きを1つ決め、その向きに垂直な直線で $S$ を切ります。直線を動かしながら切断ランクの対数を積分し、さらに向きについて平均すると、共有添字の積 $Y$ ではちょうど $w(Y)$ が得られます。本文7章で、半周長が「幅の平均」として現れた計算です。
+
+定理\ref{thm:vrank}は、どの切断についても $Z$ のランクが $Y$ のランクからあまり下がらないことを示しています。積分すれば、$Z$ についての「切断ランクを積分した量」が、$w(Y)$ に近い値で下から抑えられます。ここまでは、行列の場合だけで言えます。
+
+\subsubsection{足りないのは和の法則}
+主定理の応用（原論文 系1.2 の後半、本文10章）では、$Z$ を「ワイヤの積を加工したもの」の\textbf{和}として作ります。そこで必要なのは、次の形の評価です。
+\[
+  \text{和の値}\ \le\ \text{項の値の最大}\ +\ \Delta(S)\log_2(\text{項の数})
+\]
+切断ランクを積分した量は、これを満たしません。
+\begin{example}{直線上の3点（原論文 2章の例）}{vline}
+直線上の点 $0,1,2$ を考えます。$0$ と $1$ を結ぶ大きさ $d$ の共有 $A$ と、$1$ と $2$ を結ぶ大きさ $d$ の共有 $B$ について、直和 $A\oplus B$ の「切断ランクを積分した量」を求め、和の法則と比べてみましょう。
+\end{example}
+\kaitou $A$ だけなら、$0$ と $1$ のあいだで切るとランク $d$、$1$ と $2$ のあいだで切るとランク1で、積分は $\log_2d$ です。$B$ も同じです。直和では、どちらの区間で切っても、一方の共有からランク $d$、もう一方からランク1が来て、合わせて $d+1$ です。積分は $2\log_2(d+1)$ です。
+
+和の法則が成り立つなら、項の数は2、$\Delta(S)=2$（両端の距離）なので、上界は $\log_2d+2\log_22=\log_2d+2$ のはずです。ところが $d=2$ でも $2\log_23\approx3.17>3$ で、$d$ が大きくなると差はいくらでも広がります（図\ref{fig:vline}）。\qedbox
+\figVLine
+原因は、切断ごとに「どちらの項が大きいか」が入れ替わることです。切断ごとの最大を積分したものは、積分の最大より大きくなりえます。
+\begin{keypoint}
+行列の場合の定理は、2種類の誤差を同時に扱う\textbf{考え方}（割り切れ方で下から、大きさで上から挟む）を与えます。しかし主定理には、和の法則を満たす測り方、つまりスペクトル汎関数が必要です。そこで原稿は、スペクトル汎関数そのものを「2種類の誤差を許す比較」に対応するように作り直します。これが原稿の5章以降です。
+\end{keypoint}
+
+% =====================================================================
+% =====================================================================
+\subsection{演習問題}\label{sec:vex}
+\toi $v_2(40)$、$v_2\bigl(\frac5{48}\bigr)$、$v_2(2^{10}-2^7)$ を求めてください。
+
+\toi $x\in2^3\ZZ$、$y\in2^{-1}\ZZ$ のとき、$xy$ と $x+y$ はそれぞれどの $2^m\ZZ$ に必ず入りますか。いちばん大きい $m$ を答えてください。
+
+\toi 3点 $x,y,z$ の上の $Y=D_{\{x,y,z\}}(4)$ について、切断 $\{x\}\mid\{y,z\}$ での平坦化の形と、$r$、ブロックの個数、$\|Y\|_F^2$ を求めてください。
+
+\toi $r=64$、$\epsilon=0$、$q=30$ のとき、定理\ref{thm:vrank}が $R\ge60$ を保証するのは、$b$ がいくつ以下のときですか。
+
+\toi 定理\ref{thm:vrank}で $Y=I_5$ とします。$Z$ を、$I_5$ の $(1,1)$ 成分だけを0に変えた行列とし、$G=0$、$E=Y-Z$ とします。$\epsilon$ と $R$ を求め、系\ref{cor:vsmallonly}の下界と比べてください。
+
+\subsubsection*{解答}
+{\small
+\toians{1} $40=2^3\cdot5$ なので3。$\frac5{48}=2^{-4}\cdot\frac53$ なので $-4$。$2^{10}-2^7=2^7(8-1)=2^7\cdot7$ なので7。
+
+\toians{2} $xy\in2^{2}\ZZ$ です（命題\ref{prop:vbasic}(2)）。$x\in2^3\ZZ\subseteq2^{-1}\ZZ$ なので、$x+y\in2^{-1}\ZZ$ です。たとえば $x=8$、$y=\frac12$ なら $xy=4$、$x+y=\frac{17}2$ で、これ以上大きい $m$ にはできません。
+
+\toians{3} 共有添字は1つで、切断をまたぐので $r=4$ です。行は $x$ の添字で4本です。列は $(j',j'')$ の16本のうち $j'=j''$ の4本が残ります。$S_1$ にも $S_2$ にも内側だけの添字はないので、ブロックは1個で、平坦化は $I_4$ です。$\|Y\|_F^2=4$ です。
+
+\toians{4} $64\cdot\frac{30}{30+b}\ge60$ を解くと $30+b\le32$、つまり $b\le2$ です。
+
+\toians{5} $E$ は $(1,1)$ 成分だけが1なので $\|E\|_F=1$、$\|Y\|_F=\sqrt5$ で、$\epsilon=1/\sqrt5$ です。$R=4$ です。系の下界は $(1-\frac15)\cdot5=4$ で、ちょうど一致します。小さい誤差についての評価 $R\ge(1-\epsilon^2)r$ は、これ以上よくできません。
+}
+
+\subsubsection*{出典}
+\begin{itemize}
+  \item OpenAI, Arithmetic tensor geometry, OpenAI Math Release preprint, 2026年12月11日版。\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{（GitHub の openai/math で公開）}この付録は、その2章にもとづきます。
+  \item OpenAI, Euclidean geometry in the asymptotic spectrum of tensors, 2026年11月24日版（原稿が3章、4章で引用）。
+\end{itemize}
+\begin{note}[確認できていること、いないこと]
+\begin{itemize}
+  \item 定理\ref{thm:vrank}の証明は、この付録の中で初等的に完結しています。原稿の証明の各段階を、行間を埋めて確かめました。数値例もこの付録で計算しています。
+  \item 主定理（定理\ref{thm:lmain}）そのものは査読前の主張で、その証明の全体は確認していません。
+\end{itemize}
+\end{note}
+
+% =====================================================================
+\clearpage
+\chapopener{APPENDIX\quad 付録}{C}{付録 C}{主定理の証明をたどる（2）}{残りの部分の要約}{和の法則、2つの誤差を許す比べ方、平坦な空間の存在。主定理の証明の残りの3つの部分を、要点にしぼって紹介します。}{5}{}
+\section{主定理の証明をたどる（2）：残りの部分の要約}\label{sec:appC}
+\begin{note}[この付録について]
+付録Bの図\ref{fig:vmap}で見たとおり、主定理の証明は4つの部分からなります。1つ目（行列の場合）は付録Bで証明しました。この付録では、残りの3つの部分（原稿の3章から15章、約90ページ）を要約します。
+
+ここに書くのは、原稿の主張と証明の筋道です。原稿の5章から9章と、各章の冒頭、定理の主張は読みましたが、証明の細部は検証していません。とくに10章から15章の証明の本体は通読していません。原稿は査読前で、専門家による検証を待つ段階にあります。
+\end{note}
+
+\subsection{残りの3つの部分}\label{sec:cparts}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{0.25\linewidth}|p{0.17\linewidth}|p{0.48\linewidth}}
+\kw{部分}&\kw{原稿での場所}&\kw{役割}\\\hline
+スペクトル汎関数と距離 & 3章、4章 & 和の法則を満たす測り方を用意する。本文の\ref{sec:spec}章から\ref{sec:sum}章にあたる\\
+2つの誤差を許す比較 & 5章から8章 & 比べ方を、2種類の誤差を許すものに取り替える。主定理の不等式を導く\\
+平坦な空間の存在 & 9章から15章 & 上で仮定した測り方が、実際に存在することを示す
+\end{tabular}
+\end{center}
+付録Bの定理は、切断を1つ決めたときの評価でした。それだけでは主定理に届かない理由は、\ref{sec:vwhy}節で見たとおり、切断ランクが\textbf{和の法則}をもたないことでした。残りの3つの部分は、和の法則をもつ測り方の上で、付録Bと同じ考え方（割り切れ方で下から、大きさで上から挟む）を実行するためのものです。
+
+\subsection{スペクトル汎関数と距離（原稿3章、4章）}\label{sec:cspec}
+この部分は、先行する原稿「Euclidean geometry in the asymptotic spectrum of tensors」の結果を呼び出すところで、本文の\ref{sec:spec}章から\ref{sec:sum}章で紹介した内容です。使われる事実は、次の2種類に分かれます。
+\begin{itemize}
+  \item \textbf{スペクトル点の4条件から、短く証明できるもの}\quad ワイヤ距離の三角不等式、「共有の値は、直径以上で、点を結ぶ木の長さ以下」という評価、添字を別の点に動かしたときの値の変化が移動距離で抑えられること、そして和の法則です。和の法則は、$m$ 個のテンソルの和の値が「項の値の最大 $+$ 点の広がり $\times\log_2m$」以下である、という主張でした（\ref{sec:sum}章）。
+  \item \textbf{先行する原稿の深い結果}\quad 平面の上に、ワイヤの値がユークリッド距離になり、共有の値がちょうど半周長になる値の体系が存在すること（定理\ref{thm:lexist}）、値が点の位置について凸であること、などです。
+\end{itemize}
+この段階では、2種類の誤差はまだ出てきません。測り方は、正確な加工（制限）について単調であるだけです。
+
+\subsection{2つの誤差を許す比較（原稿5章から8章）}\label{sec:cmod}
+\subsubsection{比べ方を取り替える}
+原稿5章は、テンソルの比べ方を、制限 $X\le Y$ から、次の $X\preceq_{\mathrm M}Y$ に取り替えます。
+\begin{quote}
+どんな小さな $\varepsilon>0$ とどんな大きな整数 $c$ についても、十分大きい $n$ で、$Y^{\otimes n}$ の $2^{\varepsilon n}$ 個以下のコピーを加工したもの $P_n$ があって、$X^{\otimes n}=P_n+G_n+L_n$ と書ける。ここで $G_n$ の成分は $2^{cn}$ の倍数、$L_n$ の成分の絶対値は $2^{-cn}$ 以下で、加工に使う行列の分母と成分の大きさは $2^{O(n)}$ 以下とする。
+\end{quote}
+制限を、コピーをたくさんとったうえで、2種類の誤差の分だけゆるめたものです。この比べ方についても単調なスペクトル点を、\kw{モジュラーなスペクトル点}といいます。切断ランクはその例です。これは、付録Bの定理から出ます。コピーを $n$ 個とって比べると、付録Bの定理が許す「定数倍の目減り」は、$n$ 乗根をとると消えるからです。
+
+主定理に必要なのは、モジュラーなスペクトル点だけからできた、平面の上の値の体系です。その存在（原稿の定理5.8）をいったん仮定して、先に進みます。
+
+\subsubsection{$\alpha$ と $\beta$ はどこから来るか}
+二誤差分解 $Y=Z+G+L$ があるとき、$Y$ のコピーを $n$ 個並べて $(Z+G+L)^{\otimes n}$ を展開すると、各コピーで $Z$、$G$、$L$ のどれかを選んだ $3^n$ 個の項が出ます（図\ref{fig:xterms}）。主定理の不等式に現れる3つの量は、この項についての3つの数え上げから来ます。
+\figXTerms
+\begin{itemize}
+  \item \textbf{$\alpha=\log_2(1+3\epsilon)$}\quad $L$ を $ln$ 個より多く含む項を全部足すと、その大きさは、二項定理から $\bigl[(1+3\epsilon)2^{-l}\bigr]^n\|Y\|_F^{\,n}$ 以下です。$l>\alpha$ なら、これは0に近づきます。$\alpha$ は、「$L$ の割合がこれを超える項は、まとめて小さい誤差として捨てられる」という境目です。
+  \item \textbf{$\beta=b/(b+q)$}\quad $G$ を $g$ 個含む項の成分は、$2^{\,qg-b(n-g)}$ の倍数です。$G$ のコピー1個が2のべきを $q$ 個かせぎ、ほかのコピー1個が最悪で $b$ 個失うからです。$g>\beta n$ なら指数が正で、$n$ に比例して大きくなります。$\beta$ は、「$G$ の割合がこれを超える項は、よく割り切れる誤差として捨てられる」という境目です。
+  \item \textbf{$\log_23$}\quad 残った項について、どのコピーで何を選んだかの選び方は、高々 $3^n$ 通りです。和の法則で足し合わせると、「点の広がり $\times\log_2$（項の数）」、つまりコピー1個あたり $\Delta(S)\log_23$ 以下の費用がかかります。
+\end{itemize}
+残った項では、$Z$ を選んだコピーの割合が $1-\alpha-\beta$ 以上です。主定理の左辺の係数は、ここから来ます。
+
+\subsubsection{箱に並べる：体積で稼ぎ、表面で払う}
+\figXBox
+ただし、コピーを1列に並べるだけでは足りません。誤差の指数が $n$ に比例してよくなっても、目標のテンソルの大きさも $n$ に比例して増えるからです。そこで原稿は、コピーを格子状の\textbf{箱}に並べ、隣どうしを内側でつなぎ合わせます（図\ref{fig:xbox}）。外に出る添字は、箱の表面にあるものだけです。誤差の指数はコピーの総数（体積）に比例し、外に出るビット数は表面に比例します。1辺を大きくすると、体積は表面よりずっと速く増えるので、境界から見た精度をいくらでも高くできます。
+
+原稿の6章と7章は、精度が十分高ければ、境界のテンソルの値は下がらないことを示します。これと上の3つの数え上げを合わせたものが、一般の次元での二誤差評価（原稿の定理8.1）です。平面の場合に、右辺を成分の総数 $D_Y$ と直径で書き直すと、主定理（定理\ref{thm:lmain}）になります。
+
+\subsubsection{分母の制限はなぜ必要か}
+主定理は、$\beta=b/(b+q)$ が小さいこと、つまり分母の桁数 $b$ が、割り切れる桁数 $q$ に比べて小さいことを求めます。この条件を外すと、定理は成り立ちません。原稿の例を見ます。$\Lambda$ を2のべきとし、$J$ 次の行列 $A$ を $A_{ij}=\Lambda^{\,i-j}$ で定めます（図\ref{fig:xrankone}）。
+\figXRankOne
+$A$ はランク1です。一方、対角成分は1、対角より下は $\Lambda$ の倍数、対角より上は $1/\Lambda$ 以下なので、単位行列 $I_J$ は「$A+$ 割り切れる誤差 $+$ 小さい誤差」と書けます。ランク $J$ の行列が、ランク1の行列で近似できてしまいました。からくりは分母で、$A$ の成分の分母は $\Lambda^{J-1}$ にもなります。$\Lambda=2^q$ なら $b=q(J-1)$ で、$\beta=\frac{J-1}J$ です。付録Bの定理の下界は $J\cdot\frac q{q+b}=1$ となり、ちょうど達成されています。
+
+\subsection{平坦な空間の存在（原稿9章から15章）}\label{sec:cflat}
+残るのは、上で仮定した値の体系が存在することです。原稿は、平面に限らず、どの次元 $k$ についても「モジュラーな $k$ 次元の平坦な空間」が存在することを、次元についての帰納法で示します（図\ref{fig:yladder}）。
+\figYLadder
+\subsubsection{帰納法の骨組み}
+出発点の直線（1次元）は、切断ランクから作れます。帰納法の1段は、次の背理法です。
+\begin{enumerate}
+  \item $k$ 次元はあり、$k+1$ 次元はないと仮定します。
+  \item $k$ 次元があるので、$k$ 次元での二誤差評価が使えます。これは、「向かい合う点を結ぶ $E$ 本のワイヤの積 $I$（値は $2E$）は、分母が大きすぎない近似で置き換えても、値が $2E$ からほとんど下がらない」という\textbf{壁}を与えます。
+  \item $k+1$ 次元がないと、「$(k+1)$ 次元の立方体の頂点の距離は、どの空間でも、近似的にすら実現できない」ことがわかります（立方体の排除）。空間が窮屈だ、ということです。
+  \item 窮屈な空間では、テンソルネットワークの配線を短く作り直せます。その結果、$I$ のよい近似でありながら、値が $2E$ より $E$ の定数倍も小さいテンソル $C$ が作れてしまいます。
+  \item これは壁に反します（図\ref{fig:ywall}）。
+\end{enumerate}
+\figYWall
+\subsubsection{テンソル $C$ の作り方}
+(4) の構成が、原稿のこの部分の大半を占めます。4つの段階からなります（図\ref{fig:ypipe}）。
+\figYPipe
+\begin{itemize}
+  \item \textbf{段階1}\quad 立方体の排除から、「配線を置き換えると、費用が一定の割合で減る」という不等式が出ます。これを繰り返して、配線を圧縮します。
+  \item \textbf{段階2}\quad 圧縮したものを、もう一度、単純な部品のつなぎ合わせに直します。計算が正しく行われたことの検査が必要で、とくに「記憶から読んだ値は、最後に書いた値と同じか」を、記録を番地の順に並べ替えて検査します。
+  \item \textbf{段階3}\quad 大きな並べ替えを小さな並べ替えに分け、その経路を短くします。ここでも立方体の排除が使われます。決まった回数の繰り返しで、ネットワークの大きさは、ほぼ最小まで下がります。
+  \item \textbf{段階4}\quad 部品として、どんな計算でも実行できる万能のものを選びます。そして、「小さく作り直した自分自身を実行し、それに $I$ を足す」という指示を与えます。これは自分自身に言及する対角線論法で、作り直したものがもとの部品より本当に小さいからこそ可能になります。結果として、$I=C+$誤差 が得られます。
+\end{itemize}
+\begin{keypoint}
+主定理（平面の場合）だけが目的なら、帰納法は直線から平面への1段で足ります。その1段で使う「壁」は、2点の場合の評価なので、付録Bの定理そのものです。付録Bの定理は、主定理の考え方の原型であるだけでなく、証明の中で実際に使われる部品でもあります。
+\end{keypoint}
+
+\subsection{まとめ}\label{sec:csummary}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{0.34\linewidth}|p{0.56\linewidth}}
+\kw{主定理の不等式の部分}&\kw{どこから来るか}\\\hline
+$\alpha=\log_2(1+3\epsilon)$ & 小さい誤差を多く含む項を、二項定理でまとめて捨てられる境目\\
+$\beta=b/(b+q)$ & 割り切れる誤差を多く含む項が、十分に割り切れる境目\\
+左辺の係数 $1-\alpha-\beta$ & 残った項の中で、近似 $Z$ が必ず占める割合\\
+右辺の $\Delta(S)\log_23$ & 3種類のどれを選んだかを、和の法則で足し合わせる費用\\
+右辺の $\mathrm{diam}(S)\log_2D_Y$ & 誤差の項 $L$、$G$ の値が、$Y$ の値をどれだけ超えうるかの上界
+\end{tabular}
+\end{center}
+\begin{note}[確認できていること、いないこと]
+\begin{itemize}
+  \item $\alpha$ と $\beta$ についての2つの数え上げと、ランク1の行列の例は、ここに書いた計算で確かめられます。
+  \item それ以外は、原稿の主張と筋道の要約です。証明は検証していません。平坦な空間の存在の証明（原稿9章から15章）は、同じ著者による先行する原稿の構成に大きく依存しており、そちらは確認していません。
+\end{itemize}
+\end{note}
+
+
+% =====================================================================
+\clearpage
+\chapopener{APPENDIX\quad 付録}{D}{付録 D}{多冪数の定理と数論的テンソル幾何}{}{16章で要約した「多冪数」の原稿を、定義と数値例つきでくわしく見ます。数論的テンソル幾何がどこでどう使われるかが主題です。}{3}{}
+\section{多冪数の定理と数論的テンソル幾何}\label{sec:appD}
+\setcounter{exercise}{0}
+\begin{note}[この付録について]
+この付録は、2026年12月14日版の原稿「The Erd\H{o}s-Mollin-Walsh conjecture」（187ページ、査読前）の序文と、5章、6章、15章、16章にもとづきます。\ref{sec:beal}章の終わりで要約した内容を、定義と数値例つきで広げたものです。証明は検証していません。
+\end{note}
+\begin{note}[この付録でできるようになること]\begin{itemize}
+  \item 多冪数と、原稿の主定理（定理1.1）の内容を説明できます。
+  \item 証明の流れを、5つの段階に分けて説明できます。
+  \item 数論的テンソル幾何が、証明のどの段階で、何のために使われているかを説明できます。
+  \item 本文で学んだ道具（置かれたテンソル、ワイヤ、半周長、和の法則、アデール的比較定理）が、原稿のどの定義に対応するかを言えます。
+\end{itemize}\end{note}
+\subsection{何が主張されているか}\label{sec:emwclaim}
+\subsubsection{多冪数}
+\begin{definition}{多冪数}{emwpowerful}
+正の整数 $m$ が\kw{多冪数}（powerful number）であるとは、$m$ を割る素数がどれも $m$ を2回以上割ることをいいます。言いかえると、素因数分解に現れる指数がすべて2以上です。1も多冪数に含めます。
+\end{definition}
+たとえば $8=2^3$、$9=3^2$、$72=2^3\cdot3^2$ は多冪数です。$12=2^2\cdot3$ は、3が1回しか現れないので多冪数ではありません。
+
+多冪数は、次の形にただ1通りに書けます。
+\begin{proposition}{多冪数の標準的な書き方}{emwrs}
+多冪数 $n$ は、正の整数 $r,s$ を使って $n=r^2s^3$ と書けます。ここで $s$ は、同じ素数で2回割れない数（平方因子をもたない数）にとれて、そのとき書き方は1通りです。$s$ は、$n$ の中で指数が奇数である素数を1つずつ掛けた数です。
+\end{proposition}
+\shoumei \step{指数を偶数と奇数に分ける} $n=\prod p^{e_p}$ とします。$e_p$ が偶数なら $p^{e_p}$ は平方数です。$e_p$ が奇数なら、多冪数なので $e_p\ge3$ で、$p^{e_p}=p^{e_p-3}\cdot p^3$ と書けて $e_p-3$ は偶数です。
+
+\step{まとめる} 指数が奇数の素数の積を $s$ とすると、$n/s^3$ は平方数です。これを $r^2$ とおきます。$s$ は指数の偶奇だけで決まるので、書き方は1通りです。\qedbox
+\begin{example}{$288$ と $289$}{emw288}
+$288$ と $289$ がどちらも多冪数であることを確かめ、$r^2s^3$ の形に書いてみましょう。
+\end{example}
+\kaitou $288=2^5\cdot3^2$ で、指数は5と2です。指数が奇数の素数は2だけなので $s=2$ で、$288=6^2\cdot2^3$ です。$289=17^2$ は平方数で、$s=1$、$r=17$ です。隣り合う2つの数が、どちらも多冪数になっています。\qedbox
+
+\subsubsection{2つは並ぶ。3つは並ぶか}
+隣り合う多冪数の組は、無限にあります。$u^2-8v^2=1$ を満たす正の整数の組 $(u,v)$ が無限にあり、そのとき $8v^2$ と $u^2$ が隣り合う多冪数になるからです。$(u,v)=(3,1),(17,6),(99,35)$ から、$(8,9)$、$(288,289)$、$(9800,9801)$ が得られます。
+
+では、3つ続けて並ぶことはあるでしょうか。Erd\H{o}s と、Mollin と Walsh（1986年）は、それぞれ独立に「ない」と予想しました。原稿の主定理は、これを含む次の主張です。
+\begin{theorem}{多冪数の3項等差数列（原論文 定理1.1、査読前）}{emwmain}
+$n>d>0$ を整数とします。$n-d$、$n$、$n+d$ がすべて多冪数なら、$d\ge3$ です。とくに、連続する3つの正の整数がすべて多冪数になることはありません。
+\end{theorem}
+$d=1$ の場合が、もとの予想です。$d=2$ の場合（1つおきに3つ並ぶ場合）も同時に否定されています。原稿は、一般の $d$ についての評価も与えています。
+\begin{theorem}{公差の下界（原論文 定理1.2(i)、査読前）}{emwgap}
+$n>d>0$ を整数とします。$n-d$、$n$、$n+d$ がすべて多冪数なら、
+\[
+  d>\frac{n^{\beta}}{52},\qquad\beta=1-\frac3{\sqrt{10}}\approx0.051
+\]
+が成り立ちます。
+\end{theorem}
+\begin{note}[abc 予想との関係]
+abc 予想を仮定すると、どんな小さな $\varepsilon>0$ についても $d$ は $n^{1/2-\varepsilon}$ の定数倍より大きい、という強い評価が出ることが知られています。原稿の指数 $0.051$ はこれより小さい値です。そのかわり、原稿は定数まで具体的に与えていて、証明は abc 予想を使わない、と述べています。
+\end{note}
+
+\subsubsection{偶数と奇数だけでわかること}
+\begin{proposition}{4で割った余りによる絞り込み}{emwparity}
+$d=1$ で3つとも多冪数なら、中央の $n$ は4の倍数です。$d=2$ で3つとも多冪数なら、中央の $n$ は奇数です。
+\end{proposition}
+\shoumei \step{偶数の多冪数は4の倍数} 偶数の多冪数は2で2回以上割れるので、4の倍数です。4で割って2余る数は多冪数ではありません。
+
+\step{$d=1$ の場合} $n$ が奇数なら、$n-1$ と $n+1$ は差が2の偶数で、どちらかは4で割って2余ります。よって $n$ は偶数で、4の倍数です。
+
+\step{$d=2$ の場合} $n$ が偶数なら、$n$ と $n+2$ は差が2の偶数で、どちらかは4で割って2余ります。よって $n$ は奇数です。\qedbox
+ここまでは初等的です。難しいのは、残った場合について「中央の数 $n$ をどこまで調べれば十分か」を決めることです。原稿はここで数論的テンソル幾何を使います。
+
+% =====================================================================
+\subsection{証明の流れ}\label{sec:emwflow}
+証明は、図\ref{fig:emwmap}の5つの段階からなります。
+\figEMWMap
+\begin{enumerate}
+  \item \textbf{1つの数に置き換える}\quad $x=n/d$ とおきます。3つの数の割り切れ方は、$x$ が $0$、$1$、$-1$ にどれだけ近いかで表せます。
+  \item \textbf{素数ごとに測る}\quad 各素数 $p$ について、その近さを $p$ 進的に測ります。両隣については、値だけでなく「一次の変化」まで測ります（\ref{sec:emwlocal}節）。
+  \item \textbf{1本の不等式にまとめる}\quad 素数ごとの情報を全部合わせて、ふつうの大きさ（高さ）と比べます。この比較が、数論的テンソル幾何の積公式から出ます（\ref{sec:emwatg}節、\ref{sec:emwproduct}節）。
+  \item \textbf{上限を得る}\quad 得られる情報のほうが費用より多いことから、中央の数に上限がつきます（\ref{sec:emwbound}節）。
+  \item \textbf{有限個を調べる}\quad 上限の範囲にある候補を計算機で列挙し、どれも3つ目が多冪数でないことを確かめます（\ref{sec:emwsearch}節）。
+\end{enumerate}
+
+% =====================================================================
+\subsection{素数ごとに何を測るか}\label{sec:emwlocal}
+\subsubsection{近さに言い換える}
+$d$ を割らない素数 $p$ を考えます。$x=n/d$ とおくと、
+\[
+  x=\frac nd,\qquad x-1=\frac{n-d}d,\qquad x+1=\frac{n+d}d
+\]
+です。$p$ が $n$ を $m$ 回割ることは、$x$ が $0$ に $p$ 進的に近いこと（$|x|_p=p^{-m}$）と同じです。同じように、$n-d$ の割り切れ方は $x$ と $1$ の近さ、$n+d$ の割り切れ方は $x$ と $-1$ の近さです。
+\begin{example}{$n=8$、$d=1$}{emw8}
+$x=8$ が $0$、$1$、$-1$ にどれだけ近いかを、素数ごとに調べてみましょう。
+\end{example}
+\kaitou $x-0=8=2^3$ なので、2進的には $0$ に近く、$|8|_2=\frac18$ です。$x+1=9=3^2$ なので、3進的には $-1$ に近く、$|9|_3=\frac19$ です。$x-1=7$ は7で1回だけ割れます。左隣の7は、この1回だけ現れる素数のために多冪数ではありません。\qedbox
+
+\subsubsection{中央と両隣で、測り方を変える}
+原稿は、補助の変数 $z$ と $\eta$ を
+\[
+  z^6-z^{-6}=2ix,\qquad\eta^2=1-x^2
+\]
+で定めます。$x=0$ の上には $z^{12}=1$ の12個の解（1の12乗根）が並びます。$x=\pm1$ の上では解が2つずつ重なります。$\eta^2=-(x-1)(x+1)$ なので、$\eta$ には両隣の情報が入っています。
+
+\textbf{中央の数}については、$z$ が12個の目標のどれかにどれだけ近いかを測ると、$n$ の素因数が重複度を込めて数えられます。
+
+\textbf{両隣}については、値だけでは足りず、\kw{一次の測定}を使います。値を少しずらしたときの変化の係数まで読む、という測り方です。$p>3$ が隣の数を $r$ 回割るとき、その係数の $p$ での割り切れ方（付値）は、原稿の計算によれば
+\[
+  \text{少なくとも}\quad\frac r2-1
+\]
+です。微分で $p^r$ が $r\,p^{r-1}$ になり、さらに $2\eta$（付値 $\frac r2$）で割るためです。
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|ccccc}
+隣の数を $p$ が割る回数 $r$ & 1 & 2 & 3 & 4 & 5\\\hline
+一次の係数の付値の下界 $\frac r2-1$ & $-\frac12$ & $0$ & $\frac12$ & $1$ & $\frac32$
+\end{tabular}
+\end{center}
+\begin{keypoint}
+$r=1$ のときだけ、下界が負になります。原稿によれば、このとき付値はちょうど $-\frac12$ で、分母に $p$ が残ります。$r\ge2$ なら分母は現れません。「隣が多冪数である」という仮定は、この表の左端の列が起きない、という形で使われます。
+\end{keypoint}
+
+% =====================================================================
+\subsection{数論的テンソル幾何の道具}\label{sec:emwatg}
+原稿の5章は「Arithmetic tensor geometry and reading increments」という題で、証明に使う道具をそろえています。その大部分は、本文で学んだものと同じです。
+
+\subsubsection{本文との対応}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{0.30\linewidth}|p{0.36\linewidth}|p{0.24\linewidth}}
+\kw{原稿5章の定義}&\kw{内容}&\kw{本文}\\\hline
+置かれたテンソルと制限（定義5.1）& 添字ごとに平面の点を決めたテンソル。各点で別々に線形写像を掛けてよい & 4章\\
+幅 $W(S)$（定義5.2）& 点の集まり $S$ の凸包の周長の半分。2点なら距離 & 7章\\
+テンソル汎関数（定義5.3）& 置かれたテンソルに実数の値を対応させる規則。3つの条件を満たす & 6章、8章\\
+ワイヤ（定義5.4）& 2点 $a,b$ のあいだの大きさ $q$ の共有。値は $\|a-b\|\log q$ & 4章、7章\\
+タップ（定義5.4）& ラベルのコピーを、指定した点に置く操作 & （新しい道具）\\
+アデール的比較定理（5.2節）& 素数ごとの値と基準の値の差の合計を、成分の大きさで抑える & 12章
+\end{tabular}
+\end{center}
+
+\subsubsection{テンソル汎関数}
+\begin{definition}{テンソル汎関数（原論文 定義5.3）}{emwfunctional}
+付値をもつ体の上で考えます。\kw{テンソル汎関数} $\Pi$ は、0でない置かれたテンソルに実数を対応させる規則で、次を満たすものです。
+\begin{enumerate}
+  \item \textbf{積で足し算}\quad テンソル積の値は、値の和です。数 $c$ の値は $-\mathrm{val}(c)$ です。
+  \item \textbf{整数的な加工で増えない}\quad 1つの点で、成分が整数的な行列を掛けても、値は増えません。
+  \item \textbf{直和の公式}\quad 点の集まり $S$ の上の直和について、$a_j=\Pi(T_j)$、$w=W(S)>0$ とすると、
+  \[
+    \Pi\Bigl(\bigoplus_jT_j\Bigr)=w\log\sum_j\exp\Bigl(\frac{a_j}w\Bigr).
+  \]
+\end{enumerate}
+\end{definition}
+(1) と (2) は、本文6章でスペクトル点に課した条件（乗法性と単調性）を対数で書いたものです。(3) の幅 $w$ は半周長にあたります。(3) からは、$m$ 個のテンソルの和の値が、最大の値から $w\log m$ までしか増えないことが出ます。これが本文8章の和の法則です。
+\begin{example}{ワイヤの値を直和の公式から求める}{emwwireex}
+2点 $a\ne b$ のあいだの大きさ $q$ のワイヤ $\sum_{i=1}^q[i]_a[i]_b$ の値を求めてみましょう。$[i]_a$ は、点 $a$ に置いた $i$ 番目の基底ベクトルです。
+\end{example}
+\kaitou ワイヤは、$q$ 個の項 $[i]_a[i]_b$ の直和です。各項は基底ベクトルの積で、値は0です。2点の幅は距離 $\|a-b\|$ です。直和の公式に $a_j=0$、$w=\|a-b\|$ を入れると、
+\[
+  \|a-b\|\log\sum_{i=1}^q\exp(0)=\|a-b\|\log q
+\]
+となります。本文の「ワイヤのコストは、距離と共有の大きさの対数の積」と同じ式です。\qedbox
+
+\subsubsection{測定をテンソルで表す：タップと深さ}
+\begin{naze}{測定をテンソルにする}
+素数ごとに「どこまで割り切れるか」を調べる作業を、1つの枠組みで比べたい、というのが動機です。原稿は、手に入るデータを1つのテンソルで表します。入力の値の割り当てごとに1つの項があり、その和をとったものです。
+\end{naze}
+\begin{itemize}
+  \item \kw{タップ}\quad 各項に、その項の「ラベル」（たとえば、ある数で割った余り）に対応する基底ベクトルを、新しい点に付け加える操作です。ラベルを書き写して、ある場所に置くことにあたります。
+  \item \kw{深さ}\quad タップを置く点の高さです。深く置くほど、細かいところまで読んだことになります。
+  \item \kw{読み取りと増分}\quad ある入力についての測定を読み取りといい、それによる値の変化を増分といいます。増分が0なら、その読み取りは手持ちのデータからすでに得られています。
+  \item \kw{窓}\quad 測定を、ある周波数の帯と、平面のある扇形に制限したものです。
+  \item \kw{テスト}\quad 入力の種類、記録するラベル、行う測定をまとめて指定したものです。
+\end{itemize}
+\figEMWWire
+タップは和をとり直せば消せるので、値を下げません。また、すでにあるタップの凸包の中にコピーを1つ増やしても、値は変わりません。$q$ 通りの値を自由にとるラベルのタップを、深さ $a$ から $h$ に上げると、増分は扇形の角度あたり $(h-a)\log q$ です。以上は、原稿の定義5.4と5章の冒頭で述べられている内容です。
+
+\subsubsection{アデール的比較定理}
+原稿の5.2節は、先行する2つの原稿の結果を次の形で使います。本文12章の定理と同じものです。
+\begin{theorem}{アデール的比較定理（原論文 式(5.1)。先行原稿の定理1.3と定理A.1、査読前）}{emwadelic}
+基準となるテンソル汎関数 $H$ と、各素数 $p$ の上の素点 $v$ ごとのテンソル汎関数 $P$（尺度 $\lambda>0$）があって、成分が数体 $K$ の代数的整数である0でないテンソル $T$ について、次が成り立ちます。
+\[
+  P(T)\le H(T),\qquad
+  \sum_p\mathbb E_{\lambda,p}\bigl[H(T)-P(T)\bigr]\le\frac{\lambda}{[K:\QQ]}\sum_{\sigma:K\to\CC}\log\|\sigma T\|_F .
+\]
+$\|\cdot\|_F$ は成分の2乗の和の平方根、$\mathbb E_{\lambda,p}$ は $p$ の上の素点についての平均です。
+\end{theorem}
+左辺は「素数ごとに、基準の値からどれだけ下がるか」の合計です。右辺はテンソルの成分のふつうの大きさです。
+\begin{example}{数 $12$ の場合}{emw12}
+$T$ が1つの整数 $c=12$ のとき、上の不等式を確かめてみましょう。
+\end{example}
+\kaitou 数 $c$ では、素数 $p$ での下がり幅は $-\lambda\log|c|_p$ です。$|12|_2=\frac14$、$|12|_3=\frac13$ で、ほかの素数では1なので、合計は $\lambda\log4+\lambda\log3=\lambda\log12$ です。右辺は $\lambda\log|12|=\lambda\log12$ で、等号が成り立ちます。これは積公式そのものです。定理\ref{thm:emwadelic}は、積公式を数からテンソルに広げたものです。\qedbox
+
+% =====================================================================
+\subsection{窓の積公式}\label{sec:emwproduct}
+原稿の6章は、前章の比較定理を、窓つきの測定に使える形に作り直します。これが証明の中心になる道具です。
+\begin{theorem}{窓の積公式（原論文 定理6.6 の要点、査読前）}{emwwindow}
+数体 $K$ を固定します。テスト $T$ に対して、基準の値 $C(T)$（尺度0での値）と、各有限素点 $v$ での値 $W_v(T)$（正の尺度での値）が定まり、次が成り立ちます。
+\begin{enumerate}
+  \item 整数的なテストでは $W_v(T)\le C(T)$ です。窓のないテストでは等号が成り立ちます。
+  \item 有限素点の有限集合 $V$ について、
+  \[
+    \sum_{v\in V}n_v\bigl(C(T)-\mathbb E_vW_v(T)\bigr)\ \le\ \text{無限素点の側の補正の合計}
+  \]
+  が成り立ちます。$n_v$ は素点の重み、$\mathbb E_v$ は平均です。右辺は、測定する値の2乗の平均などで決まります。
+\end{enumerate}
+\end{theorem}
+\figEMWBalance
+\begin{keypoint}
+(1) は「素数ごとに見ると、値は基準より下がるだけ」という主張です。(2) は「その下がり幅を全部の素数について合計しても、ふつうの大きさで決まる量を超えない」という主張です。1つの素数で大きく下げると、ほかの素数で下げられる量が減ります。数の積公式で、ある素数でたくさん割り切れる数はふつうの意味で大きくなければならないのと、同じ仕組みです。
+\end{keypoint}
+公開元の説明によれば、この定理6.6は、同じ日に公開されたビール予想の原稿の証明にも使われています。
+
+\subsubsection{一次の測定を、ふつうの窓2つから作る}
+\ref{sec:emwlocal}節で見たとおり、両隣については一次の測定が要ります。ところが、定理\ref{thm:emwwindow}が直接扱えるのは、ふつうの値についての窓です。原稿は、2つの入力の積を使ってこの差を埋めます。$\xi^2=0$ となる記号 $\xi$ を使うと、
+\[
+  (a+\xi a')(b+\xi b')=ab+\xi\,(ab'+a'b)
+\]
+です。一次の項 $ab'+a'b$ には、ふつうの値 $a$ と $b$ が1つずつ入っています。そこで、$a$ と $b$ にふつうの窓を置くと、積の一次の項が読めます。2つのずれ $a'$ と $b'$ が掛け合わされる項は、$\xi^2=0$ のために現れません。
+
+% =====================================================================
+\subsection{上限はどこから出るか}\label{sec:emwbound}
+窓の積公式から、原稿は高さの不等式（スペクトル不等式、定理3.5）を導きます。高さとは、数の大きさを対数で測ったものです。$d=1$ のとき、$z$ の高さは $\frac1{12}\log\bigl(n+\sqrt{n^2-1}\bigr)$ です。
+
+不等式には、測定に使う周波数の帯 $[a,b]$ を選ぶ自由があります。$d=1,2$ の場合、原稿は $b=\sqrt3$ を選びます。このとき、
+\begin{itemize}
+  \item 中央の数の素因数から得られる情報の係数は $2-\dfrac2b=2-\dfrac2{\sqrt3}\approx0.845$
+  \item それに対して支払う高さの係数は $\dfrac16\Bigl(\dfrac{8b}3-\dfrac1b\Bigr)=\dfrac7{6\sqrt3}\approx0.674$
+\end{itemize}
+です。どちらも $\log n$ あたりの量です。
+\begin{keypoint}
+差
+\[
+  A_0=2-\frac2{\sqrt3}-\frac7{6\sqrt3}\approx0.172
+\]
+は正です。得られる情報のほうが費用より多いので、$n$ が大きすぎると不等式が破れます。こうして中央の数に上限がつきます。
+\end{keypoint}
+指数が3以上の素数からは、追加の情報が得られます。$n=r^2s^3$ と書くと、その分は少なくとも $3A_0\log s$ です。合わせて $A_0\log(ns^3)$ が不等式に現れ、$n$ だけでなく $s$ にも上限がつきます。
+\begin{theorem}{中央の数の上限（原論文 定理15.4、査読前）}{emwcut}
+$d\in\{1,2\}$ で、$n-d$、$n$、$n+d$ がすべて多冪数とします。$n=r^2s^3$（$s$ は平方因子をもたない）と書くと、
+\[
+  ns^3<2^{112.15}\quad(d=1),\qquad ns^3<2^{127.35}\quad(d=2)
+\]
+が成り立ちます。
+\end{theorem}
+
+% =====================================================================
+\subsection{最後の有限個の検査}\label{sec:emwsearch}
+上限がついても、候補はまだ膨大です。原稿によれば、$s=1$ の場合だけでも、平方数の中央が $2^{55}$ 個より多く残ります。全部を順に調べることはできません。
+
+原稿は、右隣 $n+d$ も多冪数であることを使います。$n+d=u^2v^3$ と書き、$d(n+d)$ をある2次体の数のノルムとして表して、2つのイデアル格子の中のベクトルの探索に直します。小さいほうのベクトルを決めると、もう一方は2次または3次の方程式で決まります。
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c|c|c}
+公差 $d$ & 中央の条件 & 3つ並ぶための上限 & 探索した範囲 & 見つかった組 $(n,n+d)$\\\hline
+1 & 4の倍数 & $ns^3<2^{112.15}$ & $ns^3\le2^{114}$ & 46組\\
+2 & 奇数 & $ns^3<2^{127.35}$ & $ns^3\le3\cdot2^{126}$ & 15組
+\end{tabular}
+\end{center}
+見つかったそれぞれの組について、左隣 $n-d$ をちょうど1回だけ割る素数が示されています。そのような素数が1つあれば、左隣は多冪数ではありません。
+\begin{example}{$(288,289)$ の場合}{emw287}
+中央が $288$、右隣が $289$ のとき、左隣が多冪数でないことを確かめてみましょう。
+\end{example}
+\kaitou 左隣は $287=7\cdot41$ です。7は $287$ を割りますが、$49$ は割りません。よって $287$ は多冪数ではなく、$287,288,289$ は3つ並んだ多冪数ではありません。\qedbox
+公開元は、探索の記録と素数の証明書、それらを確かめる手順を計算補遺として公開しています。本資料では、その再実行は行っていません。
+
+% =====================================================================
+\subsection{まとめ}\label{sec:emwsummary}
+\begin{keypoint}
+数論的テンソル幾何は、この証明の中で次の3か所に使われています。
+\begin{enumerate}
+  \item \textbf{測定を表す言葉として}\quad 素数ごとの測定（どの深さまで、どの帯で読むか）を、平面に置いたテンソルとタップで表します。測定の価値は、テンソル汎関数の値の増分で測ります（原稿5章）。
+  \item \textbf{素数をまたぐ比較として}\quad アデール的比較定理から窓の積公式を作り、素数ごとの下がり幅の合計を、ふつうの大きさで抑えます（原稿5.2節、6章）。
+  \item \textbf{高さの不等式の源として}\quad 窓の積公式から高さの不等式を導き、中央の数の上限を出します（原稿3章、15章）。
+\end{enumerate}
+\end{keypoint}
+本文との関係でいえば、4章から8章の道具（置かれたテンソル、ワイヤ、半周長、値、和の法則）がそのまま定義として使われ、12章のアデール的比較定理が出発点になっています。新しく加わるのは、タップ、深さ、窓という「測定」のための道具と、一次の測定を扱う部分です。
+
+\begin{note}[確認できていること、いないこと]
+\begin{itemize}
+  \item 本資料の数値例（$288$、$289$、$287$、$9800$、$A_0\approx0.172$ など）は、本資料で計算して確かめました。
+  \item 定理の主張、表の数値、定理や章の番号は、原稿の記述と照らし合わせました。
+  \item 原稿の証明が正しいかどうかは確認していません。査読を経た結果ではありません。
+  \item 原稿の7章から14章（証明の本体）は読んでいません。\ref{sec:emwproduct}節と\ref{sec:emwbound}節の説明は、原稿の序論と4章の概略にもとづきます。
+\end{itemize}
+\end{note}
+
+\subsubsection*{用語の対応}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l|l||l|l}
+\kw{原稿の用語}&\kw{本資料の訳}&\kw{原稿の用語}&\kw{本資料の訳}\\\hline
+powerful & 多冪数 & tap & タップ\\
+placed tensor & 置かれたテンソル & depth & 深さ\\
+restriction & 制限 & reading & 読み取り\\
+width & 幅（半周長）& increment & 増分\\
+tensor functional & テンソル汎関数 & window & 窓\\
+wire & ワイヤ & test & テスト\\
+product formula & 積公式 & spectral inequality & スペクトル不等式\\
+height & 高さ & first-order coefficient & 一次の係数
+\end{tabular}
+\end{center}
+
+\subsubsection*{出典}
+\begin{itemize}
+  \item OpenAI, The Erd\H{o}s-Mollin-Walsh conjecture and gaps in powerful progressions, OpenAI Math Release preprint, 2026年12月14日版。\href{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{（GitHub の openai/math で公開）}
+  \item OpenAI, Simultaneous adelic comparison and arithmetic tensor geometry, 2026年12月14日版（原稿が定理1.3を引用）。
+  \item OpenAI, Adelic comparison for tensors and Hodge filtrations, 2026年12月11日版（原稿が定理A.1を引用）。
+\end{itemize}
+
 \end{document}
