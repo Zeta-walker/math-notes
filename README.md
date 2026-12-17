@@ -14,6 +14,7 @@ PDF: https://zeta-walker.github.io/math-notes/arithmetic-tensor-geometry-intro.p
 | 2.0 | 2026-12-15 | 127 | 記号の説明の追加、ビール予想と多重ゼータ値の反映、文体の統一 |
 | 3.0 | 2026-12-16 | 167 | 章扉と付録A（アデール、イデール、ゼータ関数）の追加、証明の見出しと図の修正、定理名の整理 |
 | 4.0 | 2026-12-16 | 167 | 表題を（学習用）に変更 |
+| 5.0 | 2026-12-17 | 214 | 全体図、記号の早見表、Schanuel 予想の解説、付録B、C、D（主定理の証明、多冪数の定理）の追加 |
 
 TeX ソース: [arithmetic-tensor-geometry-intro.tex](arithmetic-tensor-geometry-intro.tex)
 
