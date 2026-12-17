@@ -29,3 +29,16 @@ TeX ソース: [arithmetic-tensor-geometry-intro.tex](arithmetic-tensor-geometry
 英語など、ほかの言語への翻訳も自由にしていただけます。翻訳にも、上のクレジットを入れてください。
 
 Translations into English or any other language are welcome. Please include the credit above.
+## Introduction to Arithmetic Tensor Geometry (English edition)
+
+PDF: https://zeta-walker.github.io/math-notes/arithmetic-tensor-geometry-intro-en.pdf
+
+TeX source: [arithmetic-tensor-geometry-intro-en.tex](arithmetic-tensor-geometry-intro-en.tex)
+
+An English translation of the Japanese study notes above (version 5.0). The mathematics was not checked again during translation; where the two versions differ, the Japanese version is the reference. The terms of use above apply to this edition as well.
+
+### Version history
+
+| Version | Date | Pages | Notes |
+|---|---|---|---|
+| 1.0 | 2026-12-18 | 215 | English translation of version 5.0 of the Japanese notes |
