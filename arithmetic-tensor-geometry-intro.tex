@@ -1884,7 +1884,7 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
   \draw[white,opacity=0.35,line width=0.4pt] (2.5,2.75)--(18.5,2.75);
   \node[anchor=south west,inner sep=0,text=white,font=\sffamily\fontsize{11}{14}\selectfont] at (2.5,1.95) {基礎編\quad 半周長コスト・二誤差評価\qquad 応用編\quad テンソル版の積公式と3つの応用};
   \node[anchor=south west,inner sep=0,text=white,font=\sffamily\fontsize{11}{14}\selectfont] at (2.5,1.3) {発展編\quad 計算・AI・量子情報・データ分析・数学アートへの広がり};
-  \node[anchor=south east,inner sep=0,text=cvSky,font=\sffamily\fontsize{10}{13}\selectfont] at (18.5,0.95) {2026年12月17日};
+  \node[anchor=south east,inner sep=0,text=cvSky,font=\sffamily\fontsize{10}{13}\selectfont] at (18.5,0.95) {2026年12月20日};
 \end{tikzpicture}
 \end{titlepage}
 \setcounter{page}{1}}
@@ -2028,6 +2028,18 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
   \draw[wkar] (a)--(b); \draw[wkar] (b)--(c); \draw[wkar] (c)--(d); \draw[wkar] (b)--(e); \draw[wkar] (e)--(d); \draw[wkar] (f)--(d);
 \end{tikzpicture}\diagend
 \caption{2026年12月14日の4本の原稿の依存関係（各原稿の序文と案内文による）。矢印は「使う」向きです。ビール予想の原稿は、テンソルを直接ではなく、高さの不等式を通して使います。}\label{fig:bealchain}
+\end{figure}}
+\newcommand{\figBSDChain}{%
+\begin{figure}[!htb]\centering
+\diagstart\begin{tikzpicture}
+  \node[wkb=wkNavy,minimum width=42mm,minimum height=15mm] (a) at (0,0) {数論的テンソル幾何\\（定理5.8）};
+  \node[wkb=wkBlue,minimum width=42mm,minimum height=15mm] (b) at (0,-2.4) {同時アデール比較\\（定理1.3）};
+  \node[wkb=wkTeal,minimum width=44mm,minimum height=15mm] (c) at (5.6,0) {対称べきの\\リーマン予想（988ページ）};
+  \node[wkb=wkTeal,minimum width=44mm,minimum height=15mm] (d) at (5.6,-2.4) {テイト・シャファレヴィッチ群\\の有限性（606ページ）};
+  \node[wkb=wkRed,minimum width=42mm,minimum height=15mm] (e) at (11.2,-1.2) {BSD予想\\ランクの部分（896ページ）};
+  \draw[wkar] (a)--(c); \draw[wkar] (a)--(d); \draw[wkar] (b)--(c); \draw[wkar] (b)--(d); \draw[wkar] (c)--(e); \draw[wkar] (d)--(e); \draw[wkar] (c)--(d);
+\end{tikzpicture}\diagend
+\caption{BSD予想の原稿と数論的テンソル幾何の関係（各原稿の序文と案内文による）。矢印は、左の結果が右で使われることを表します。BSD予想の原稿は、テンソルを直接ではなく、中央の2本の原稿を通して使います。}\label{fig:bsdchain}
 \end{figure}}
 \newcommand{\figZagierChain}{%
 \begin{figure}[!htb]\centering
@@ -2711,7 +2723,7 @@ wkar/.style={-{Stealth[length=1.8mm]},wkNavy,semithick}}
 \end{itemize}
 証明が長い定理は、結果だけを述べて、見出しに出典（原論文の定理番号など）を記しました。「査読前」とあるものは、専門家による検証がまだ終わっていない主張です。そこは「そういうことが主張されている」と受け取って先へ進んで大丈夫です。
 
-巻末の付録には、本文を補う内容を置きました。付録\ref{sec:appadele}はアデールとゼータ関数、付録\ref{sec:appB}と付録\ref{sec:appC}は主定理の証明の解説、付録\ref{sec:appD}は多冪数の定理の解説です。
+巻末の付録には、本文を補う内容を置きました。付録\ref{sec:appadele}はアデールとゼータ関数、付録\ref{sec:appB}と付録\ref{sec:appC}は主定理の証明の解説、付録\ref{sec:appD}は多冪数の定理の解説、付録\ref{sec:appE}はBSD予想の原稿の紹介です。
 
 読む順序は目的に合わせて選べます。数論に関心のある方は\ref{sec:two}章から\ref{sec:beal}章を、AIやデータ分析で試してみたい方は\ref{sec:la}章から\ref{sec:cut}章のあと、\ref{sec:comp}章と\ref{sec:wide}章へ進むとよいでしょう。
 
@@ -6208,6 +6220,7 @@ A列に0から11を入れます。B列に \texttt{=SIN(2*PI()*A2/12)}、C列に 
   \item リーマン予想の議論は、「全員に何回も署名させる」Stepanov の方法を整数に移します。重複度を上げると主要項が消え、零点が外れているとすき間の合計が高さを超えてしまいます。
   \item abc予想の議論は、場所ごとに都合のよい表示を使って節約を集め、その合計が積公式に反することを示します。
   \item 多重ゼータ値の次元予想とビール予想では、テンソルは直接には現れません。テンソル版の積公式から導かれる比較定理や高さの不等式が、土台として使われます。
+  \item 2026年12月19日に公開されたBSD予想（ランクの部分）の原稿でも、数論的テンソル幾何の定理が、土台になる原稿を通して使われています（付録\ref{sec:appE}）。
 \end{itemize}
 どの応用でも、共通の型は\textbf{「1つのテンソルを、場所ごとに別の見方で調べ、最後に足し合わせる」}です。
 \subsection*{発展編の流れ}\label{idxwide}
@@ -6708,6 +6721,7 @@ OpenAI 名義の公開資料（2026年12月15日参照）。下の題名から�
 \item GPU内のデータ移動：Dao ほか（2022年）FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.
 \item 素数定理と誤差の式：Wolfram MathWorld, Prime Number Theorem.
 \item ビール予想と多冪数（2026年12月14日公開、査読前）：\href{https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}{Beal's conjecture and primes of order three} ／ \href{https://github.com/openai/math/tree/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026}{The Erd\H{o}s-Mollin-Walsh conjecture and gaps in powerful progressions} ／ \href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry} ／ \href{https://github.com/openai/math/tree/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}{Absolute spectral height inequalities on the projective line}
+\item BSD予想（2026年12月19日公開、査読前）：\href{https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026}{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$}（付録\ref{sec:appE}）
 \item 多重ゼータ値（2026年12月公開、査読前）：\href{https://github.com/openai/math/tree/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026}{Algebraic independence of odd zeta values} ／ \href{https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}{Monodromy and algebraic relations among periods}
 \end{itemize}
 
@@ -7505,6 +7519,146 @@ height & 高さ & first-order coefficient & 一次の係数
   \item OpenAI, The Erd\H{o}s-Mollin-Walsh conjecture and gaps in powerful progressions, OpenAI Math Release preprint, 2026年12月14日版。\href{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{（GitHub の openai/math で公開）}
   \item OpenAI, Simultaneous adelic comparison and arithmetic tensor geometry, 2026年12月14日版（原稿が定理1.3を引用）。
   \item OpenAI, Adelic comparison for tensors and Hodge filtrations, 2026年12月11日版（原稿が定理A.1を引用）。
+\end{itemize}
+
+
+% =====================================================================
+\clearpage
+\chapopener{APPENDIX\quad 付録}{E}{付録 E}{BSD予想の原稿（紹介）}{数論的テンソル幾何との関係}{2026年12月19日に公開された、バーチ・スウィンナートン=ダイアー予想の原稿を紹介します。数論的テンソル幾何がどこで使われているかが主題です。}{3}{}
+\section{BSD予想の原稿と数論的テンソル幾何（紹介）}\label{sec:appE}
+\begin{note}[この付録について]
+2026年12月19日、原論文の公開元に4本の原稿が追加されました。その1本は、バーチ・スウィンナートン=ダイアー予想（BSD予想）のうち、ランクについての部分を証明したと主張しています。この付録は、その主張と、数論的テンソル幾何との関係を紹介します。
+
+この付録は、4本の原稿の案内文、BSD予想の原稿の序文と参考文献、公開元の形式化の案内にもとづきます。4本を合わせると約2500ページあり、本体は読んでいません。証明は検証していません。原稿はどれも査読前で、専門家による検証を待つ段階にあります。
+\end{note}
+\begin{note}[この付録でできるようになること]\begin{itemize}
+  \item BSD予想（ランクの部分）が何を言っているかを、例を使って説明できます。
+  \item 12月19日の4本の原稿が、それぞれ何を主張しているかを言えます。
+  \item 数論的テンソル幾何が、どの原稿のどこで使われているかを説明できます。
+\end{itemize}\end{note}
+
+\subsection{BSD予想とは}\label{sec:bsdwhat}
+\subsubsection{楕円曲線と有理点}
+$y^2=x^3+ax+b$ の形の式で表される曲線を\kw{楕円曲線}といいます（$a,b$ は有理数で、右辺が重根をもたないものとします）。$x$ も $y$ も有理数であるような点を\kw{有理点}といいます。
+
+楕円曲線の上では、2つの点から3つ目の点を作る「足し算」ができます。2点を通る直線がもう1回曲線と交わる点をとり、$x$ 軸について折り返す、という作り方です。有理点どうしを足すと、また有理点になります。
+\begin{example}{有理点が有限個の曲線と、無限個の曲線}{bsdpoints}
+$y^2=x^3-x$ と $y^2=x^3-25x$ について、有理点を探してみましょう。
+\end{example}
+\kaitou $y^2=x^3-x$ には、$(0,0)$、$(1,0)$、$(-1,0)$ があります。有理点はこの3つ（と無限遠点）だけであることが知られています。
+
+$y^2=x^3-25x$ には、$(0,0)$、$(5,0)$、$(-5,0)$ のほかに $(-4,6)$ があります。実際、$(-4)^3-25\cdot(-4)=-64+100=36=6^2$ です。この点を何回も足していくと、次々に新しい有理点が得られ、有理点は無限個あります。\qedbox
+有理点の全体は、有限個の点から足し算で作りつくせます（モーデルの定理、1922年）。そのうち、何回足しても元に戻らない「独立な」点の最大の個数を\kw{ランク}といいます。上の例では、$y^2=x^3-x$ のランクは0、$y^2=x^3-25x$ のランクは1です。ランクが0であることと、有理点が有限個であることは同じです。
+
+\subsubsection{素数ごとに点を数える}
+ランクを求めるのは難しい問題です。バーチとスウィンナートン=ダイアーは、1960年代に、素数ごとの点の個数に注目しました。素数 $p$ について、$y^2\equiv x^3+ax+b\pmod p$ を満たす組 $(x,y)$（$0\le x,y<p$）の個数に、無限遠点の1を足したものを $N_p$ と書きます。そして $a_p=p+1-N_p$ とおきます。
+\begin{example}{$y^2=x^3-x$ を $p=5$ で数える}{bsdcount}
+$N_5$ と $a_5$ を求めてみましょう。
+\end{example}
+\kaitou $x=0,1,2,3,4$ について $x^3-x$ を5で割った余りは、順に $0,0,1,4,0$ です。$y^2$ を5で割った余りは、$y=0$ で0、$y=\pm1$ で1、$y=\pm2$ で4です。よって、$x=0,1,4$ では $y=0$ の1個ずつ、$x=2$ では $y=\pm1$ の2個、$x=3$ では $y=\pm2$ の2個で、合計7個です。無限遠点を足して $N_5=8$、$a_5=5+1-8=-2$ です。\qedbox
+この $a_p$ を全部の素数について集めて作る関数が、楕円曲線の\kw{$L$ 関数} $L(E,s)$ です。おおまかには、
+\[
+  L(E,s)=\prod_p\frac1{1-a_p\,p^{-s}+p^{1-2s}}
+\]
+という、リーマンのゼータ関数（付録\ref{sec:appadele}）によく似た形の積です（有限個の素数では形が少し変わります）。
+\begin{note}[BSD予想（ランクの部分）]
+有理数体の上の楕円曲線 $E$ について、
+\[
+  E\text{ のランク}\;=\;L(E,s)\text{ が }s=1\text{ で0になる位数}
+\]
+が成り立つ。
+\end{note}
+「$s=1$ で0になる位数」とは、$L(E,s)$ を $s=1$ のまわりで展開したとき、最初に0でない係数が現れるのが $(s-1)$ の何乗か、ということです。左辺は有理点の集まりの大きさ、右辺は素数ごとの点の個数から作った関数の性質です。「素数ごとに調べた結果を集めると、全体のことがわかる」という、本文の応用編と同じ型の主張です。
+
+この予想は、クレイ数学研究所のミレニアム懸賞問題の1つです。$L(E,s)$ が $s=1$ で0でないか、ちょうど1位の零点をもつ場合には、グロス、ザギエ、コリヴァギンらの結果によって成り立つことが知られていました。位数が2以上の場合が、長く手つかずでした。
+
+\subsection{何が主張されているか}\label{sec:bsdclaim}
+\begin{theorem}{BSD予想のランクの部分（原論文 定理1.1 にあたる主張、査読前）}{bsdrank}
+有理数体の上のすべての楕円曲線 $E$ について、$E$ のランクは、$L(E,s)$ が $s=1$ で0になる位数に等しい。
+\end{theorem}
+原稿は、2つの不等式を別々に示す、と述べています。
+\begin{itemize}
+  \item \textbf{点から零点へ}\quad 独立な有理点が $m$ 個あれば、$L(E,s)$ は $s=1$ で $m$ 位以上の零点をもつ。
+  \item \textbf{零点から点へ}\quad $L(E,s)$ が $s=1$ で $m$ 位以上の零点をもてば、独立な有理点が $m$ 個ある。
+\end{itemize}
+\begin{keypoint}
+主張されているのはランクの等式だけです。BSD予想には、最初の0でない係数の値を、周期やテイト・シャファレヴィッチ群などで表す公式も含まれます。原稿は、この係数は一般には決めていない、と明記しています。
+\end{keypoint}
+同じ日に公開された4本の原稿は、次のとおりです。ページ数は公開されているPDFのものです。
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{0.36\linewidth}|c|p{0.44\linewidth}}
+\kw{原稿}&\kw{ページ数}&\kw{主張（査読前）}\\\hline
+有理数体上の楕円曲線のBSD予想について & 896 & すべての楕円曲線で、ランクと零点の位数が等しい\\
+楕円曲線とその対称べきのリーマン予想 & 988 & 楕円曲線の $L$ 関数と、その対称べきの $L$ 関数の零点は、すべて臨界線の上にある\\
+テイト・シャファレヴィッチ群の有限性 & 606 & 数体の上のどのアーベル多様体でも、テイト・シャファレヴィッチ群は有限である\\
+正標数での因子のテイト予想 & 79 & 正標数で、因子についてのテイト予想が成り立つ。関数体の上では、BSD予想の公式の全体が成り立つ
+\end{tabular}
+\end{center}
+公開元は、証明支援系 Lean による形式化もあわせて公開しています。公開元の案内によれば、形式化の範囲には、ランクの等式、テイト・シャファレヴィッチ群の有限性、楕円曲線の $L$ 関数のリーマン予想が含まれます。対称べきへの拡張と、テイト予想の高い次元への拡張は、範囲の外とされています。
+
+\subsection{証明の考え方（序文による）}\label{sec:bsdidea}
+原稿の序文は、考え方を次のように説明しています。ここでは筋だけを紹介します。
+
+\textbf{出発点は交点の数え方です。}\quad 有限体の上の曲線では、点の個数は「対角線」と「フロベニウス写像のグラフ」の交点の数として数えられます。交点の数は、「2つの曲線の上で別々に決めた関数が、交点で一致する」という条件の個数として数え直せます。原稿は、この数え方を整数の世界に移し、たくさんの素数での条件を、同じ1つの空間の上に置きます。
+
+\textbf{点から零点へ。}\quad 独立な有理点が $m$ 個あるとします。有理点を足すと、「ある点で0になる」という条件を別の点に動かせます。条件を動かしたときに、条件が切り出す部分空間の高さがどれだけ変わるかを、上と下から評価します。上からは $m+\mathcal Q$、下からは $2m$ という評価が出て、
+\[
+  2m\le m+\mathcal Q\qquad\text{つまり}\qquad\mathcal Q\ge m
+\]
+となります。$\mathcal Q$ は素数のべきについての和で、その平均は零点の位数に近づきます。こうして $m$ は零点の位数以下になります。
+
+\textbf{零点から点へ。}\quad 逆に、零点の位数が $r$ だとします。今度は、点を見つける前に、条件を動かせる「独立な向き」が $r$ 個あることを先に取り出します。そのあと、それぞれの向きから有理点を1つずつ復元し、向きが直交することを使って、点が独立であることを示します。
+\begin{keypoint}
+どちらの向きの議論も、「同じ量を2通りに評価して比べる」という形をしています。1つは全体の高さによる評価、もう1つは素数ごとの条件を集めた評価です。本文の応用編で繰り返し見た、「素数ごとの情報の合計」と「高さ」の比較と同じ型です。
+\end{keypoint}
+
+\subsection{数論的テンソル幾何はどこで使われるか}\label{sec:bsdatg}
+BSD予想の原稿は、序文の「証明の構成」のところで、数論的テンソル幾何との関係を1か所にまとめて述べています。その内容は次のとおりです。
+\begin{itemize}
+  \item BSD予想の原稿は、対称べきの原稿とテイト・シャファレヴィッチ群の原稿の結果を使います。
+  \item その2本の原稿が使う「制限の族」という構成に、数論的テンソル幾何が使われています。引用されているのは、原論文「Arithmetic tensor geometry」の定理5.8と、「Simultaneous adelic comparison and arithmetic tensor geometry」の定理1.3です。
+  \item デデキントのゼータ関数についての原稿（\ref{sec:rh}章で扱った原稿）の定理1.1も、対称べきの原稿を通して使われます。
+\end{itemize}
+\figBSDChain
+本文との対応は次のとおりです。
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{0.34\linewidth}|p{0.34\linewidth}|p{0.22\linewidth}}
+\kw{引用されている定理}&\kw{内容}&\kw{本資料}\\\hline
+原論文の定理5.8 & 2種類の誤差を許す比べ方でも単調な値の体系が、平面の上に存在する & 付録\ref{sec:appC}（\ref{sec:cmod}節）\\
+同時アデール比較の原稿の定理1.3 & アデール的比較定理（テンソル版の積公式） & \ref{sec:adelic}章、付録\ref{sec:appD}
+\end{tabular}
+\end{center}
+つまり、BSD予想の原稿は、テンソルの議論を直接には行いません。土台にしている2本の原稿を通して、間接的に使います。\ref{sec:beal}章のビール予想の原稿と同じ構図です。
+
+土台の2本については、次のことが序文から読み取れます。
+\begin{itemize}
+  \item \textbf{対称べきの原稿}\quad 第3章の題が「アデール的比較と、指定した割り切れ方」で、「テンソルについてのアデール的比較」が証明の道しるべの1つに挙げられています。序文は、数論的テンソル幾何の役割を「たくさんの部分空間について、同時に評価を与える」ことだと説明しています。
+  \item \textbf{テイト・シャファレヴィッチ群の原稿}\quad 序文は、数論的テンソル幾何を使って、ある元の整数倍のそれぞれを「フィルトレーションのなす距離つきの錐」の1点で表す、と説明しています。2つの点がどれだけ離れているかを、距離で測るためです。
+  \item \textbf{テイト予想の原稿}\quad 案内文によれば、証明は数論的テンソル幾何を使います。反例があると、2つのメッセージを交換するのに必要な通信量が、計算量の下界より少なくてすむ方法が作れてしまう、という筋です。\ref{sec:comp}章で見た「計算の限界」の見方が、数論の証明に使われていることになります。
+\end{itemize}
+\begin{keypoint}
+この付録で確かめられたのは、「数論的テンソル幾何の2つの定理が、BSD予想の原稿の土台として引用されている」という事実までです。それらが証明の中でどう働くか、証明が正しいかは、確かめていません。
+\end{keypoint}
+
+\begin{note}[確認できていること、いないこと]
+\begin{itemize}
+  \item 例題の数値（$(-4,6)$ が曲線の上にあること、$N_5=8$、$a_5=-2$）は、本資料で計算して確かめました。
+  \item 原稿の主張、ページ数、引用されている定理の番号は、公開されている原稿と案内文に照らし合わせました。
+  \item 4本の原稿の証明は検証していません。本体は読んでいません。\ref{sec:bsdidea}節は、BSD予想の原稿の序文の要約です。
+  \item 形式化については、公開元の案内を紹介しただけで、再実行はしていません。
+  \item 原稿はどれも査読前です。ミレニアム懸賞問題が解決したと認められたわけではありません。
+\end{itemize}
+\end{note}
+
+\subsubsection*{出典}
+\begin{itemize}
+  \item OpenAI, On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$, OpenAI Math Release preprint, 2026年12月19日版。\href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{（GitHub の openai/math で公開）}
+  \item OpenAI, The Riemann hypothesis for elliptic curves over $\mathbb Q$ and their symmetric powers, 2026年12月19日版。
+  \item OpenAI, Finiteness of Tate-Shafarevich groups of abelian varieties over number fields, 2026年12月19日版。
+  \item OpenAI, The Tate conjecture for divisors in positive characteristic, 2026年12月19日版。
+  \item 4本の原稿の案内と形式化の範囲：\href{https://github.com/openai/math/blob/main/lean/docs/386.md}{公開元の案内（研究群386）}
 \end{itemize}
 
 \end{document}
