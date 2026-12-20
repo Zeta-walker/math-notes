@@ -36,7 +36,7 @@ PDF: https://zeta-walker.github.io/math-notes/arithmetic-tensor-geometry-intro-e
 
 TeX source: [arithmetic-tensor-geometry-intro-en.tex](arithmetic-tensor-geometry-intro-en.tex)
 
-An English translation of the Japanese study notes above (version 5.0). The mathematics was not checked again during translation; where the two versions differ, the Japanese version is the reference. The terms of use above apply to this edition as well.
+An English translation of the Japanese study notes above (version 6.0). The mathematics was not checked again during translation; where the two versions differ, the Japanese version is the reference. The terms of use above apply to this edition as well.
 
 ### Version history
 
