@@ -44,3 +44,17 @@ An English translation of the Japanese study notes above (version 6.0). The math
 |---|---|---|---|
 | 1.0 | 2026-12-18 | 215 | English translation of version 5.0 of the Japanese notes |
 | 2.0 | 2026-12-20 | 222 | Translation of version 6.0: Appendix E (introduction to the BSD manuscript) added; TeX source made self-contained |
+
+## 数論的テンソル幾何入門（学習用）新版
+
+PDF: https://zeta-walker.github.io/math-notes/arithmetic-tensor-geometry-intro-new-edition.pdf
+
+TeX ソース: arithmetic-tensor-geometry-intro-new-edition.tex
+
+線形代数の続きとして、数学だけで書き直した版です。第6.0版もそのまま公開しています。
+
+### 版の履歴
+
+| 版 | 日付 | ページ数 | 内容 |
+|---|---|---|---|
+| 1.0 | 2026-12-27 | 190 | 新版を公開 |
